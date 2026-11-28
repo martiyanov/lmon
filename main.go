@@ -24,7 +24,7 @@ import (
 	"github.com/martiyanov/lmon/internal/netping"
 )
 
-const version = "1.56.2"
+const version = "1.56.3"
 
 const helpTextRu = `lmon ` + version + ` — минимальный монитор сети и нагрузки.
 
@@ -2571,10 +2571,15 @@ func (u *ui) emit(rs []reading) {
 		return
 	}
 	if u.resizeWindow {
-		u.gridRows = append(u.gridRows, append([]reading(nil), rs...))
-		if len(u.gridRows) > 200 {
-			u.gridRows = u.gridRows[len(u.gridRows)-200:]
+		// Заголовок — текущий замер, строки значений — на один замер позже.
+		if u.hasPending {
+			u.gridRows = append(u.gridRows, append([]reading(nil), u.pending...))
+			if len(u.gridRows) > 200 {
+				u.gridRows = u.gridRows[len(u.gridRows)-200:]
+			}
 		}
+		u.pending = rs
+		u.hasPending = true
 		u.drawGrid(rs)
 		return
 	}
