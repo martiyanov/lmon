@@ -54,7 +54,29 @@
     <code>brew install martiyanov/tap/lmon</code>
     <code>sudo dpkg -i lmon_amd64.deb</code>
   </div>
-  <p class="links"><a href="https://github.com/martiyanov/lmon">GitHub</a> · <a href="https://github.com/martiyanov/lmon/blob/main/README.md">README</a> · <a href="#modes">modes</a> · <a href="#quick">quick start</a></p>
+  <p class="links"><a href="https://github.com/martiyanov/lmon">GitHub</a> · <a href="https://github.com/martiyanov/lmon/blob/main/README.md">README</a> · <a href="#install">install</a> · <a href="#modes">modes</a> · <a href="#quick">quick start</a></p>
+
+  <section id="install">
+    <h2>Install</h2>
+    <div class="two">
+      <div class="card"><b>macOS · Homebrew</b><pre>brew install martiyanov/tap/lmon</pre></div>
+      <div class="card"><b>Linux · Debian/Ubuntu</b><pre>curl -fsSLO https://github.com/martiyanov/lmon/releases/latest/download/lmon_amd64.deb
+sudo dpkg -i lmon_amd64.deb</pre></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <b>Windows 10/11 · PowerShell</b>
+      <p class="lead" style="font-size:15px;margin:6px 0 10px">Open Windows Terminal, close a running lmon, then run:</p>
+      <pre>$arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "amd64" }
+$tmp = Join-Path $env:TEMP "lmon-update"
+Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
+New-Item -ItemType Directory $tmp | Out-Null
+curl.exe -fsSL -o "$tmp\lmon.zip" "https://github.com/martiyanov/lmon/releases/latest/download/lmon_windows_$arch.zip"
+Expand-Archive -Path "$tmp\lmon.zip" -DestinationPath $tmp -Force
+Move-Item -Force "$tmp\lmon.exe" "$env:LOCALAPPDATA\Microsoft\WindowsApps\lmon.exe"
+lmon --version</pre>
+      <p class="note">Windows 10+; on ARM64 the script picks the right archive. Use Windows Terminal for colors and correct width.</p>
+    </div>
+  </section>
 
   <section id="modes">
     <h2>Output modes</h2>
