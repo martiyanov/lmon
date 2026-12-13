@@ -281,14 +281,13 @@ lmon --horizontal --matrix
 lmon --rain --matrix       # falling matrix values
 ```
 
-In the normal grid each value is **three different glyphs**; the zero level
-is a small random symbol centered in the cell: `·`, `.`, `,`, `'`, `` ` ``,
-`˙`, `∙`. `--compact` and `--horizontal` use one glyph; `--rain` keeps
-the width of the selected mode (three glyphs in the normal grid). At startup
-lmon chooses a random slice of a safe single-cell glyph set (ASCII, Greek,
-common math/geometric symbols); the set avoids wide, combining and control
-characters. The exact font still decides whether a glyph is drawn or shown as
-a box.
+In the normal grid each value is **three different glyphs**. The matrix
+alphabet is halfwidth katakana, digits, Latin letters and a few mirrored
+Latin forms. The zero level is a small random symbol centered in the cell
+(`·`, `.`, `,`, `'`, ``` ` ```, `˙`, `∙`, `｡`, `､`, `･`, …).
+`--compact` and `--horizontal` use one glyph; `--rain` keeps the width of
+the selected mode. Terminal fonts still decide whether a glyph is drawn or
+shown as a box.
 
 The matrix alphabet uses halfwidth katakana, digits and Latin letters, with
 a few mirrored Latin forms where the font supports them. The same bright

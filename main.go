@@ -24,7 +24,7 @@ import (
 	"github.com/martiyanov/lmon/internal/netping"
 )
 
-const version = "1.57.0"
+const version = "1.57.1"
 
 const helpTextRu = `lmon ` + version + ` — минимальный монитор сети и нагрузки.
 
@@ -2286,7 +2286,7 @@ func (u *ui) dataRow(rs []reading) string {
 				sev = 1
 			}
 			var s string
-			if severityLevel(sev) == 0 {
+			if r.v == 0 {
 				z := zeroGlyph()
 				if width >= 3 {
 					s = " " + string(z) + " "

@@ -28,7 +28,7 @@ var runeLevels = [][]rune{
 	[]rune("ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ"),
 }
 
-var zeroGlyphs = []rune{'·', '.', ',', '\'', '`', '˙', '∙'}
+var zeroGlyphs = []rune{'·', '.', ',', '\'', '`', '˙', '∙', '｡', '､', '･', 'ｦ', 'ｧ', 'ｨ', 'ｩ', 'ｪ', 'ｫ', 'ｬ', 'ｭ', 'ｮ', 'ｯ'}
 
 func zeroGlyph() rune {
 	return zeroGlyphs[rand.Intn(len(zeroGlyphs))]
@@ -84,9 +84,6 @@ func severityLevel(sev float64) int {
 
 // matrixGlyphFor — один символ для compact/horizontal/rain.
 func matrixGlyphFor(sev float64, used map[rune]bool) rune {
-	if severityLevel(sev) == 0 {
-		return zeroGlyph()
-	}
 	return runeForRow(sev, used)
 }
 
@@ -98,8 +95,8 @@ func runeForRow(sev float64, used map[rune]bool) rune {
 		return ' '
 	}
 	level := int(sev*float64(len(runeLevels)-1) + 0.5)
-	if level < 0 {
-		level = 0
+	if level < 1 {
+		level = 1 // нулевой уровень зарезервирован под настоящий ноль
 	}
 	if level >= len(runeLevels) {
 		level = len(runeLevels) - 1
@@ -249,7 +246,7 @@ func (v *gview) add(rs []reading) {
 			c.glyph = matrixGlyphFor(1, used)
 		default:
 			c.sev = r.severity()
-			if severityLevel(c.sev) == 0 {
+			if r.v == 0 {
 				c.glyph = zeroGlyph()
 			} else {
 				c.glyph = matrixGlyphFor(c.sev, used)
