@@ -1066,13 +1066,21 @@ func TestMatrixFillGlyphs(t *testing.T) {
 	}
 }
 
-func TestMatrixNoDigits(t *testing.T) {
+func TestMatrixFilmGlyphs(t *testing.T) {
 	u := &ui{matrix: true, color: true}
 	rs := []reading{{id: "N", head: "NET", v: 120, green: 50, yellow: 150, red: 300}}
 	out := u.dataRow(rs)
 	plain := strings.NewReplacer("\x1b[38;5;46m", "", "\x1b[0m", "").Replace(out)
-	if strings.ContainsAny(plain, "0123456789") {
-		t.Errorf("matrix row contains digits: %q", out)
+	allowed := map[rune]bool{}
+	for _, level := range runeLevels {
+		for _, r := range level {
+			allowed[r] = true
+		}
+	}
+	for _, r := range plain {
+		if r != ' ' && !allowed[r] {
+			t.Errorf("matrix glyph %q is outside the film set", r)
+		}
 	}
 	if !strings.Contains(out, "38;5;46") {
 		t.Errorf("matrix row is not green: %q", out)

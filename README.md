@@ -11,7 +11,7 @@
   &nbsp;
   <a href="https://martiyanov.github.io/lmon/"><img src="docs/img/screenshot-hybrid.png" width="340" alt="lmon --hybrid: digits on state-colored backgrounds"></a>
   &nbsp;
-  <a href="https://martiyanov.github.io/lmon/"><img src="docs/img/screenshot-matrix.png" width="340" alt="lmon --matrix: green cipher symbols without digits"></a>
+  <a href="https://martiyanov.github.io/lmon/"><img src="docs/img/screenshot-matrix.png" width="340" alt="lmon --matrix: green film-style glyphs (katakana, digits, Latin)"></a>
 </p>
 <p align="center"><sub>Six display modes — plain digits, color blocks (<code>--bars</code>), hybrid (<code>--hybrid</code>), compact (<code>--compact</code>), horizontal (<code>--horizontal</code>) and matrix/rain (<code>--matrix</code>, <code>--rain</code>) — real values captured on macOS. The window can shrink to the width of the indicators:</sub></p>
 <p align="center">
@@ -157,7 +157,7 @@ sysfs (`hwmon` / `thermal_zone`), no extra tools required.
 lmon                    # run forever, one line per second
 lmon 20                 # print 20 lines and exit
 lmon --bars                 # color blocks instead of digits
-lmon --matrix               # green cipher matrix, no digits
+lmon --matrix               # film-style katakana/digits/Latin
 lmon --rain --matrix        # same, values fall down
 lmon                       # full-width table, hybrid by default
 lmon --config ~/.config/lmon/config  # explicit config
@@ -273,7 +273,7 @@ block per card (`G0`, `G1`, `T0`, `T1`).
 cipher glyphs instead of digits.
 
 ```sh
-lmon --matrix              # normal grid, no digits
+lmon --matrix              # film-style katakana/digits/Latin
 lmon --bars --matrix
 lmon --hybrid --matrix
 lmon --compact --matrix    # one glyph per parameter
@@ -290,8 +290,11 @@ common math/geometric symbols); the set avoids wide, combining and control
 characters. The exact font still decides whether a glyph is drawn or shown as
 a box.
 
-Digit-free, same bright green for every glyph; repeats inside one value are
-avoided. Reels: [Russian `media/reel-benefit-ru.mp4`](media/reel-benefit-ru.mp4) · [English `media/reel-benefit-en.mp4`](media/reel-benefit-en.mp4) · [matrix teaser](media/reel-matrix.mp4).
+The matrix alphabet uses halfwidth katakana, digits and Latin letters, with
+a few mirrored Latin forms where the font supports them. The same bright
+green is used for every glyph; repeats inside one value are avoided. The
+terminal cannot geometrically mirror arbitrary glyphs, so mirroring is
+approximated by the selected forms. Reels: [Russian `media/reel-benefit-ru.mp4`](media/reel-benefit-ru.mp4) · [English `media/reel-benefit-en.mp4`](media/reel-benefit-en.mp4) · [matrix teaser](media/reel-matrix.mp4).
 
 ### Rain direction
 
@@ -489,7 +492,7 @@ header and the cell above it at the same time. `--once` is unchanged.
 | `--horizontal` | `LMON_HORIZONTAL` | off | horizontal color timeline (TUI) |
 | `--resize-window` | `LMON_RESIZE_WINDOW` | **on** | responsive table: fills width, headers on one line |
 | `--rain` | `LMON_RAIN` | off | direction: new values on top, falling down (works with the selected mode) |
-| `--matrix` | `LMON_MATRIX` | off | matrix style: green, no digits, random safe cipher glyphs, zero = small centered symbol (any mode) |
+| `--matrix` | `LMON_MATRIX` | off | matrix style: green katakana/digits/Latin film alphabet, zero = small centered symbol (any mode) |
 | `--mono` | `LMON_MONO` | off | monochrome fill (`· ░ ▒ ▓ █`); also automatic with `NO_COLOR` |
 | `--labels` | `LMON_LABELS` | `short` | horizontal labels: `full` or `short` |
 | `--hybrid` | — | **on** | digits on the state-colored background (deprecated: default) |

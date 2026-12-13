@@ -24,7 +24,7 @@ import (
 	"github.com/martiyanov/lmon/internal/netping"
 )
 
-const version = "1.56.3"
+const version = "1.57.0"
 
 const helpTextRu = `lmon ` + version + ` — минимальный монитор сети и нагрузки.
 
@@ -94,8 +94,8 @@ const helpTextRu = `lmon ` + version + ` — минимальный монито
   --rain --matrix — падающие значения в формате matrix. При старте набор
                   символов выбирается случайно из безопасных; нулевой
                   уровень — ·/./,/… по центру, иначе три разных символа.
-  --matrix      — матричный стиль: зелёный, без цифр; случайный безопасный
-                  набор при старте. Ноль — ·/./,/… иначе три разных символа.
+  --matrix      — матричный стиль: зелёный, катакана/цифры/латиница;
+                  ноль — ·/./,/… иначе три разных символа.
 
 Набор колонок:
   --cols NG,CSB  — свой набор и порядок (каждая буква — колонка,
@@ -157,7 +157,7 @@ const helpTextRu = `lmon ` + version + ` — минимальный монито
   lmon --rain          — цифры падают вниз
   lmon --rain --bars   — блоки падают вниз
   lmon --rain --matrix — падающие символы по визуальному весу
-  lmon --matrix        — обычный режим без цифр, только заполнение
+  lmon --matrix        — катакана/цифры/латиница в стиле фильма
   lmon --mono --bars   — ч/б заполнение без цвета
   lmon --compact --matrix — по одному символу заполнения
   lmon --horizontal --labels full   # полные подписи
@@ -335,11 +335,11 @@ Display modes:
                   time flows right; --labels full|short selects labels.
   --rain        — direction: header stays on top, new values appear
                   under it and fall down; symbols/colors unchanged.
-  --rain --matrix — falling matrix values. A random safe glyph set is chosen
-                  at startup; level zero is ·/./ centered, otherwise three
-                  different glyphs.
-  --matrix      — matrix style: green, no digits; random safe glyph set at
-                  startup. Zero is ·/./,/… otherwise three different glyphs.
+  --rain --matrix — falling matrix values: halfwidth katakana, digits and
+                  Latin letters; level zero is ·/./ centered, otherwise
+                  three different glyphs.
+  --matrix      — matrix style: green katakana/digits/Latin; zero is
+                  ·/./,/… otherwise three different glyphs.
 
 Column set:
   --cols NG,CSB  — your own set and order (each letter is a column;
@@ -2294,7 +2294,7 @@ func (u *ui) dataRow(rs []reading) string {
 					s = string(z)
 				}
 			} else if width >= 3 {
-				// три разных символа уровня, без цифр
+				// три разных символа уровня из матричного набора
 				s = string([]rune{
 					runeForRow(sev, used),
 					runeForRow(sev, used),

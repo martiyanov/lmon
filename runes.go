@@ -19,13 +19,13 @@ import (
 // поэтому одно и то же значение каждый раз выглядит немного иначе.
 var runeLevels = [][]rune{
 	{'.', ',', '·', '\'', '`'},
-	{':', ';', '!', 'i', 'l', 'I', '|'},
-	{'-', '=', '_', '~', '+', '×', '÷'},
-	{'+', '*', '^', 'x', 'X', 'v', '±'},
-	{'#', '%', '&', '$', '@', '§', '¤'},
-	{'λ', 'π', 'Σ', 'µ', 'σ', 'φ', 'γ', 'δ'},
-	{'Ψ', 'Ω', 'Ξ', 'Φ', 'Θ', 'Δ', 'Λ', 'Π'},
-	{'W', 'M', '@', '%', '&', '∞', '∑', '√'},
+	[]rune("ｦｧｨｩｪｫｬｭｮｯｰ｡｢｣､･"),
+	[]rune("0123456789[]/\\<>|_+-=*"),
+	[]rune("ABCDEFGHIJKLM"),
+	[]rune("NOPQRSTUVWXYZⱯƎƧ"),
+	[]rune("abcdefghijklm"),
+	[]rune("nopqrstuvwxyz"),
+	[]rune("ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ"),
 }
 
 var zeroGlyphs = []rune{'·', '.', ',', '\'', '`', '˙', '∙'}
@@ -40,29 +40,13 @@ var matrixSetOnce sync.Once
 // проверенного набора символов и раскладывает его по уровням.
 func initMatrixSet() {
 	matrixSetOnce.Do(func() {
-		base := make([]rune, 0, 64)
-		seen := map[rune]bool{}
+		// Набор уже состоит из безопасных одноклеточных символов;
+		// перемешиваем варианты, чтобы каждый запуск выглядел иначе.
 		for _, level := range runeLevels {
-			for _, r := range level {
-				if !seen[r] {
-					seen[r] = true
-					base = append(base, r)
-				}
-			}
+			rand.Shuffle(len(level), func(i, j int) {
+				level[i], level[j] = level[j], level[i]
+			})
 		}
-		n := 32
-		if len(base) < n {
-			return
-		}
-		start := rand.Intn(len(base) - n + 1)
-		part := base[start : start+n]
-		groups := make([][]rune, 8)
-		for i := range groups {
-			lo := i * len(part) / len(groups)
-			hi := (i + 1) * len(part) / len(groups)
-			groups[i] = append([]rune(nil), part[lo:hi]...)
-		}
-		runeLevels = groups
 	})
 }
 
