@@ -81,6 +81,14 @@ set -g @plugin 'martiyanov/lmon-tmux'
 `prefix + l` opens lmon in a popup. Optional status-line segment: set
 `@lmon-status 'on'`. Source and options: [martiyanov/lmon-tmux](https://github.com/martiyanov/lmon-tmux).
 
+**Omarchy (Quickshell plugin)**:
+
+```sh
+omarchy plugin add https://github.com/martiyanov/omarchy-lmon.git --enable
+```
+
+Requires `lmon` in PATH. The plugin repository is [martiyanov/omarchy-lmon](https://github.com/martiyanov/omarchy-lmon).
+
 **Other Linux**:
 
 ```sh

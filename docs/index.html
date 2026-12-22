@@ -80,6 +80,11 @@ lmon --version</pre>
       <b>tmux · TPM</b>
       <pre>set -g @plugin 'martiyanov/lmon-tmux'</pre>
       <p class="note">prefix + l открывает lmon в popup. Опциональный сегмент статусбара: <code>set -g @lmon-status 'on'</code>.</p>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <b>Omarchy · shell plugin</b>
+      <pre>omarchy plugin add https://github.com/martiyanov/omarchy-lmon.git --enable</pre>
+      <p class="note">Bar-widget + panel: запускает `lmon --once --json`, открывает TUI в терминале. Нужен установленный lmon.</p>
     </div>    </div>
   </section>
 

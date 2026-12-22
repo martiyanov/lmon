@@ -81,6 +81,14 @@ set -g @plugin 'martiyanov/lmon-tmux'
 Исходник и опции: [martiyanov/lmon-tmux](https://github.com/martiyanov/lmon-tmux).
 Для сегмента в статусбаре: `set -g @lmon-status 'on'`.
 
+**Omarchy (Quickshell-плагин)**:
+
+```sh
+omarchy plugin add https://github.com/martiyanov/omarchy-lmon.git --enable
+```
+
+Нужен установленный `lmon` в PATH. Репозиторий плагина: [martiyanov/omarchy-lmon](https://github.com/martiyanov/omarchy-lmon).
+
 ### Windows 10/11
 
 1. Правый клик по «Пуск» → «Терминал» (или PowerShell).
