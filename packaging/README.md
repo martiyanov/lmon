@@ -14,7 +14,7 @@ lintian lmon_1.57.1-1_amd64.changes
   [mentors.debian.net](https://mentors.debian.net/) → ревью и спонсор.
 - Ubuntu: новый пакет приходит из Debian; для быстрого тестирования —
   [PPA](https://launchpad.net/ubuntu/+ppas) через `dput`.
-- Перед отправкой замените `Maintainer` на реальные имя/почту и подпишите
+- Перед отправкой `Maintainer` уже содержит martiyanov@gmail.com; подпишите
   изменения GPG-ключом.
 
 Нужны внешние аккаунты: Debian contributor/mentors и Launchpad. Автор

@@ -1,7 +1,7 @@
 Source: lmon
 Section: utils
 Priority: optional
-Maintainer: martiyanov <martiyanov@users.noreply.github.com>
+Maintainer: martiyanov <martiyanov@gmail.com>
 Build-Depends: debhelper-compat (= 13), dh-golang, golang-go, gcc
 Standards-Version: 4.6.2
 Homepage: https://github.com/martiyanov/lmon

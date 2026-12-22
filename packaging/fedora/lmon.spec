@@ -32,5 +32,5 @@ install -Dpm0755 lmon %{buildroot}%{_bindir}/lmon
 %{_bindir}/lmon
 
 %changelog
-* Tue Dec 22 2026 martiyanov <martiyanov@users.noreply.github.com> - 1.57.2-1
+* Tue Dec 22 2026 martiyanov <martiyanov@gmail.com> - 1.57.2-1
 - Initial Fedora package.

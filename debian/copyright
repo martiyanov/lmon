@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: lmon
-Upstream-Contact: martiyanov <martiyanov@users.noreply.github.com>
+Upstream-Contact: martiyanov <martiyanov@gmail.com>
 Source: https://github.com/martiyanov/lmon
 
 Files: *

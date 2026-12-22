@@ -2,12 +2,12 @@ Subject: ITP: lmon -- minimal terminal system monitor
 
 Package: wnpp
 Severity: wishlist
-Owner: martiyanov <REPLACE_WITH_REAL_EMAIL>
+Owner: martiyanov <martiyanov@gmail.com>
 X-Debbugs-Cc: debian-devel@lists.debian.org
 
 * Package name    : lmon
   Version         : 1.57.2
-  Upstream Author : martiyanov <REPLACE_WITH_REAL_EMAIL>
+  Upstream Author : martiyanov <martiyanov@gmail.com>
 * URL             : https://github.com/martiyanov/lmon
 * License         : Expat
   Programming Lang: Go
