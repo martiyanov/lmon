@@ -1,0 +1,11 @@
+#!/usr/bin/make -f
+export DH_GOPKG := github.com/martiyanov/lmon
+
+%:
+	dh $@ --with golang
+
+override_dh_auto_build:
+	dh_auto_build -- -mod=vendor
+
+override_dh_auto_install:
+	install -Dm755 lmon debian/lmon/usr/bin/lmon

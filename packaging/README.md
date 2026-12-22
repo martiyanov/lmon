@@ -1,0 +1,53 @@
+# Пакеты lmon для дистрибутивов
+
+## Debian / Ubuntu
+
+Корневой каталог `debian/` — исходный пакет для Debian (и базы для Ubuntu).
+
+```sh
+# из клона lmon
+gbp buildpackage -us -uc       # или dpkg-buildpackage -us -uc
+lintian lmon_1.57.1-1_amd64.changes
+```
+
+- Debian: [ITP/RFS](https://www.debian.org/devel/wnpp/) → загрузка на
+  [mentors.debian.net](https://mentors.debian.net/) → ревью и спонсор.
+- Ubuntu: новый пакет приходит из Debian; для быстрого тестирования —
+  [PPA](https://launchpad.net/ubuntu/+ppas) через `dput`.
+- Перед отправкой замените `Maintainer` на реальные имя/почту и подпишите
+  изменения GPG-ключом.
+
+Нужны внешние аккаунты: Debian contributor/mentors и Launchpad. Автор
+репозитория их не имеет; заявка без них не отправляется.
+
+## Fedora / RHEL
+
+`packaging/fedora/lmon.spec` — заготовка для Fedora package review / COPR.
+Соберите `rpmbuild -ba packaging/fedora/lmon.spec` в Fedora-окружении,
+затем подайте review bugzilla / COPR.
+
+## Arch / Omarchy
+
+- `packaging/aur/lmon-bin/PKGBUILD` — AUR-рецепт (бинарный релиз).
+  Опубликовать: `git clone ssh://aur@aur.archlinux.org/lmon-bin.git`.
+- `omarchy-pkg/lmon/` — отдельный рецепт для omarchy-pkgs, не смешивать с AUR.
+
+## Другие каналы
+
+- **openSUSE OBS**: собирает Debian/Ubuntu/Fedora-рецепты; завести проект
+  в OBS и подключить `debian/`/`lmon.spec`.
+- **NixOS/nixpkgs**: нужен отдельный `buildGoModule`-пакет и `vendorHash`;
+  не подготовлен, так как для хеша нужен nix.
+- **Alpine**: нужен APKBUILD и MR в aports; можно собрать из того же
+  source tarball с `vendor/`.
+- **WinGet**: для Windows-пользователей можно добавить манифест
+  `martiyanov.lmon`; это отдельный канал, не Linux-репозиторий.
+- **Snap/Flatpak**: не лучший первый канал для TUI, которому нужен доступ
+  к системным датчикам и ping.
+
+## Что проверять перед отправкой
+
+1. Имя пакета свободно (`lmon`; в Debian/Ubuntu поиск не нашёл пакет).
+2. `debian/changelog` актуален, `debian/copyright` соответствует MIT.
+3. `go test ./...` и `go build -mod=vendor` проходят на Linux.
+4. `preview.png`/описание пакета честно отражают TUI, а не только `.deb`.

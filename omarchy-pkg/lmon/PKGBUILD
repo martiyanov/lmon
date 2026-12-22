@@ -1,6 +1,6 @@
 # Maintainer: martiyanov <https://github.com/martiyanov>
 pkgname=lmon
-pkgver=1.57.1
+pkgver=1.57.2
 pkgrel=1
 pkgdesc="Minimal terminal computer monitor: network, CPU, memory, temperature and disk"
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ depends=('glibc')
 options=('!debug' '!strip')
 source_x86_64=("lmon_linux_amd64.tar.gz::${url}/releases/download/v${pkgver}/lmon_linux_amd64.tar.gz")
 source_aarch64=("lmon_linux_arm64.tar.gz::${url}/releases/download/v${pkgver}/lmon_linux_arm64.tar.gz")
-sha256sums_x86_64=('73e030f69a2156634ae573bfd870c8017432b18420bf094b652bc928b485d470')
-sha256sums_aarch64=('68b7bacf61f20783cda6457ddbbd193cac23b76ecba33e9843c603efbae1e29f')
+sha256sums_x86_64=('d3b45b59baf43babb7919b0f11886e1cd3b5cea53649979103d41d3770c24fdc')
+sha256sums_aarch64=('1c53bda6b2b1e30212a238651f65dc4f9e6c973842b3ad55fe78dc9bf813f8be')
 
 package() {
   install -Dm755 "${srcdir}/lmon" "${pkgdir}/usr/bin/lmon"

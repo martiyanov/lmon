@@ -1,0 +1,2 @@
+Build with dpkg-buildpackage. The Go modules are vendored in vendor/ so the
+package builds offline; dh-golang handles the Go build.

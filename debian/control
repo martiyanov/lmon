@@ -1,0 +1,23 @@
+Source: lmon
+Section: utils
+Priority: optional
+Maintainer: martiyanov <martiyanov@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), dh-golang, golang-go
+Standards-Version: 4.6.2
+Homepage: https://github.com/martiyanov/lmon
+Vcs-Git: https://github.com/martiyanov/lmon.git
+Vcs-Browser: https://github.com/martiyanov/lmon
+Rules-Requires-Root: no
+XS-Go-Import-Path: github.com/martiyanov/lmon
+
+Package: lmon
+Architecture: any
+Depends: ${misc:Depends}
+Description: minimal terminal system monitor
+ lmon is a lightweight terminal monitor for Linux and macOS. It shows
+ network latency, gateway latency, CPU usage, load average, memory, swap,
+ temperature and disk usage as a single color-coded table.
+ .
+ It supports a plain numeric mode, colored blocks, a hybrid mode, a compact
+ view, horizontal and matrix/rain styles, a JSON output and configurable
+ profiles.
