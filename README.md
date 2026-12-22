@@ -72,6 +72,15 @@ sudo dpkg -i lmon_amd64.deb
 On ARM machines use `lmon_arm64.deb`. Fedora/RHEL: pick the `.rpm` asset
 from the [releases page](https://github.com/martiyanov/lmon/releases).
 
+**tmux (TPM)**:
+
+```tmux
+set -g @plugin 'martiyanov/lmon-tmux'
+```
+
+`prefix + l` opens lmon in a popup. Optional status-line segment: set
+`@lmon-status 'on'`. Source and options: [martiyanov/lmon-tmux](https://github.com/martiyanov/lmon-tmux).
+
 **Other Linux**:
 
 ```sh
@@ -540,6 +549,7 @@ lmon --gpu-power --nvme --disk-io --net-rate --psi --system
 lmon --cpu-power --nvme-smart  # root-only metrics
 lmon --all                          # all supported columns at once
 tmux: set -g status-right '#(lmon --once --cols=NGMC)'
+# or the TPM plugin: https://github.com/martiyanov/lmon-tmux
 ```
 
 The first line after start may show an inflated ping: the Wi-Fi radio

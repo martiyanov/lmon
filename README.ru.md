@@ -70,6 +70,17 @@ sudo mv lmon /usr/local/bin/
 
 Есть Homebrew? Тогда всё в одну команду: `brew install martiyanov/tap/lmon`.
 
+### tmux
+
+TPM-плагин (popup по `prefix + l`):
+
+```tmux
+set -g @plugin 'martiyanov/lmon-tmux'
+```
+
+Исходник и опции: [martiyanov/lmon-tmux](https://github.com/martiyanov/lmon-tmux).
+Для сегмента в статусбаре: `set -g @lmon-status 'on'`.
+
 ### Windows 10/11
 
 1. Правый клик по «Пуск» → «Терминал» (или PowerShell).
