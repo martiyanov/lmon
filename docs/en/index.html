@@ -75,7 +75,12 @@ Expand-Archive -Path "$tmp\lmon.zip" -DestinationPath $tmp -Force
 Move-Item -Force "$tmp\lmon.exe" "$env:LOCALAPPDATA\Microsoft\WindowsApps\lmon.exe"
 lmon --version</pre>
       <p class="note">Windows 10+; on ARM64 the script picks the right archive. Use Windows Terminal for colors and correct width.</p>
-    </div>
+
+    <div class="card" style="margin-top:12px">
+      <b>tmux · TPM</b>
+      <pre>set -g @plugin 'martiyanov/lmon-tmux'</pre>
+      <p class="note">prefix + l opens lmon in a popup. Optional status-line segment: <code>set -g @lmon-status 'on'</code>.</p>
+    </div>    </div>
   </section>
 
   <section id="modes">
