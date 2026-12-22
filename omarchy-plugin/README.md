@@ -7,9 +7,8 @@ panel on click. It is intentionally thin: lmon remains the source of truth.
 - panel: `lmon --once --json` rows with colors;
 - button: open the full lmon TUI in the Omarchy terminal.
 
-This directory is a **draft plugin repository**. Move its contents to the
-root of a public GitHub repository (suggested: `martiyanov/omarchy-lmon`),
-then submit it to the marketplace.
+Public repository: [martiyanov/omarchy-lmon](https://github.com/martiyanov/omarchy-lmon).
+Marketplace listing is submitted at [issue #19306](https://github.com/omacom/omarchy-plugin-marketplace/issues/19306).
 
 ## Dependencies
 
