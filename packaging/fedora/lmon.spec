@@ -21,7 +21,7 @@ styles, JSON output and configurable profiles.
 %autosetup -n lmon-%{version}
 
 %build
-%gobuild -mod=vendor -o lmon .
+GO111MODULE=on go build -trimpath -buildmode=pie -mod=vendor -o lmon .
 
 %install
 install -Dpm0755 lmon %{buildroot}%{_bindir}/lmon
