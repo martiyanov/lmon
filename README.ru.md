@@ -70,6 +70,23 @@ sudo mv lmon /usr/local/bin/
 
 Есть Homebrew? Тогда всё в одну команду: `brew install martiyanov/tap/lmon`.
 
+### Fedora 44/45 (COPR)
+
+```sh
+sudo dnf copr enable stef2k/lmon
+sudo dnf install lmon
+```
+
+Для RHEL/Rocky/CentOS можно взять `.rpm` из
+[releases](https://github.com/martiyanov/lmon/releases).
+
+### Ubuntu 24.04 (PPA, сборка пока в очереди)
+
+```sh
+sudo add-apt-repository ppa:symsym/lmon
+sudo apt update && sudo apt install lmon
+```
+
 ### tmux
 
 TPM-плагин (popup по `prefix + l`):

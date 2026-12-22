@@ -69,8 +69,24 @@ curl -fsSLO https://github.com/martiyanov/lmon/releases/latest/download/lmon_amd
 sudo dpkg -i lmon_amd64.deb
 ```
 
-On ARM machines use `lmon_arm64.deb`. Fedora/RHEL: pick the `.rpm` asset
-from the [releases page](https://github.com/martiyanov/lmon/releases).
+On ARM machines use `lmon_arm64.deb`.
+
+**Fedora 44/45 · COPR** (x86_64, aarch64):
+
+```sh
+sudo dnf copr enable stef2k/lmon
+sudo dnf install lmon
+```
+
+RHEL/Rocky/CentOS: pick the `.rpm` asset from the
+[releases page](https://github.com/martiyanov/lmon/releases).
+
+**Ubuntu 24.04 · PPA** (build queued):
+
+```sh
+sudo add-apt-repository ppa:symsym/lmon
+sudo apt update && sudo apt install lmon
+```
 
 **tmux (TPM)**:
 
