@@ -25,9 +25,9 @@ lintian lmon_1.57.1-1_amd64.changes
 
 ## Fedora / RHEL
 
-`packaging/fedora/lmon.spec` — заготовка для Fedora package review / COPR.
-Соберите `rpmbuild -ba packaging/fedora/lmon.spec` в Fedora-окружении,
-затем подайте review bugzilla / COPR.
+`packaging/fedora/lmon.spec` собирается в Fedora 45 (`rpmbuild --rebuild`).
+COPR-проект: https://copr.fedorainfracloud.org/coprs/stef2k/lmon/ —
+build #11577699 для Fedora 44/45 x86_64+aarch64 загружен 22.12.2026.
 
 ## Arch / Omarchy
 
