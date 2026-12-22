@@ -54,3 +54,11 @@ lintian lmon_1.57.1-1_amd64.changes
 2. `debian/changelog` актуален, `debian/copyright` соответствует MIT.
 3. `go test ./...` и `go build -mod=vendor` проходят на Linux.
 4. `preview.png`/описание пакета честно отражают TUI, а не только `.deb`.
+
+## Проверка 22.12.2026
+
+- `packaging/aur/lmon-bin` и `omarchy-pkg/lmon`: успешно собраны `makepkg`
+  в Arch-контейнере; `.SRCINFO` сверен с `makepkg --printsrcinfo`.
+- Debian: `.deb` собран в `debian:trixie` (`DEB_BUILD_OPTIONS=nocheck`);
+  `lintian` ругается только на `initial-upload-closes-no-bugs` (закроется
+  номером ITP) и `shared-library-lacks-prerequisites`; man-страница ставится.

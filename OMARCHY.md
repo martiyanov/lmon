@@ -233,3 +233,14 @@ Omarchy 4.5/4.6 и `omarchy-shell shell rescanPlugins` в Linux-ВМ.
 - [Upstream watches](https://github.com/omacom/omarchy-pkgs/blob/master/docs/upstream-sources.md)
 - [Contest site](https://contest.omarchy.org/)
 - [Second contest winners](https://omarchy.org/news/2026/12/the-second-plugin-competition-winners/)
+
+## Статус публикации
+
+- Плагин: [martiyanov/omarchy-lmon](https://github.com/martiyanov/omarchy-lmon),
+  заявка [marketplace#19306](https://github.com/omacom/omarchy-plugin-marketplace/issues/19306)
+  — `validated`, ожидает ревью/listing.
+- Пакет: PR [omarchy-pkgs#6359](https://github.com/omacom/omarchy-pkgs/pull/6359).
+- tmux: [martiyanov/lmon-tmux](https://github.com/martiyanov/lmon-tmux),
+  PR в список [tmux-plugins/list#144](https://github.com/tmux-plugins/list/pull/144).
+- Анонс: [lmon discussions#2](https://github.com/martiyanov/lmon/discussions/2).
+- Оба Arch-рецепта собраны в контейнере; Debian-пакет собран в `debian:trixie`.
