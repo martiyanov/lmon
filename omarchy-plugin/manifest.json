@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.martiyanov.lmon",
+  "name": "lmon — system pulse",
+  "version": "1.0.0",
+  "author": "martiyanov",
+  "description": "Minimal terminal-grade system diagnostics in the Omarchy bar.",
+  "kinds": ["bar-widget", "panel"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml",
+    "panel": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "lmon",
+    "description": "System pulse from lmon",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "cols": "NGCMTUS",
+      "interval": 3
+    },
+    "schema": [
+      { "key": "cols", "type": "string", "label": "Columns", "defaultValue": "NGCMTUS" },
+      { "key": "interval", "type": "integer", "label": "Poll interval (seconds)", "min": 1, "max": 60, "step": 1, "defaultValue": 3 }
+    ]
+  }
+}

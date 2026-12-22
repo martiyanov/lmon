@@ -1,0 +1,19 @@
+# Maintainer: martiyanov <https://github.com/martiyanov>
+pkgname=lmon
+pkgver=1.57.1
+pkgrel=1
+pkgdesc="Minimal terminal computer monitor: network, CPU, memory, temperature and disk"
+arch=('x86_64' 'aarch64')
+url="https://github.com/martiyanov/lmon"
+license=('MIT')
+depends=('glibc')
+options=('!debug' '!strip')
+source_x86_64=("lmon_linux_amd64.tar.gz::${url}/releases/download/v${pkgver}/lmon_linux_amd64.tar.gz")
+source_aarch64=("lmon_linux_arm64.tar.gz::${url}/releases/download/v${pkgver}/lmon_linux_arm64.tar.gz")
+sha256sums_x86_64=('73e030f69a2156634ae573bfd870c8017432b18420bf094b652bc928b485d470')
+sha256sums_aarch64=('68b7bacf61f20783cda6457ddbbd193cac23b76ecba33e9843c603efbae1e29f')
+
+package() {
+  install -Dm755 "${srcdir}/lmon" "${pkgdir}/usr/bin/lmon"
+  install -Dm644 "${srcdir}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
