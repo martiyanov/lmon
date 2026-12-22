@@ -1,11 +1,12 @@
 #!/usr/bin/make -f
 export DH_GOPKG := github.com/martiyanov/lmon
+export GO111MODULE := on
 
 %:
 	dh $@ --with golang
 
 override_dh_auto_build:
-	go build -trimpath -mod=vendor -o lmon .
+	CGO_ENABLED=1 go build -trimpath -buildmode=pie -mod=vendor -o lmon .
 
 override_dh_auto_install:
 	install -Dm755 lmon debian/lmon/usr/bin/lmon

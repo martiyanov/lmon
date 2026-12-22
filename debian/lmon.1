@@ -1,0 +1,46 @@
+.TH LMON 1 "2026-12-22" "lmon 1.57.2" "User Commands"
+.SH NAME
+lmon \- minimal terminal system monitor
+.SH SYNOPSIS
+.B lmon
+.RI [ OPTIONS ]
+.SH DESCRIPTION
+.B lmon
+shows network latency, gateway latency, CPU usage, load average, memory,
+swap, CPU temperature and disk usage as a compact color-coded table.
+It is a terminal-first quick diagnostic tool, not a full process manager.
+.PP
+Run it directly for the live TUI, or use
+.B \-\-once
+for status bars and scripts.
+.SH OPTIONS
+.TP
+.B \-\-once
+Print one line of values and exit.
+.TP
+.B \-\-json
+With
+.BR \-\-once ,
+print machine-readable JSON.
+.TP
+.B \-\-cols IDS
+Choose columns, for example
+.BR NGCMTUS .
+.TP
+.BR \-\-matrix ", " \-\-rain
+Use the green matrix/rain cipher style.
+.TP
+.BR \-\-compact ", " \-\-horizontal
+Use the compact single-glyph or horizontal layout.
+.TP
+.B \-\-help
+Show the full option list.
+.SH FILES
+.TP
+.I ~/.config/lmon/config
+User configuration.
+.SH SEE ALSO
+.BR top (1),
+.BR htop (1).
+.SH AUTHOR
+The lmon authors. Upstream: https://github.com/martiyanov/lmon
