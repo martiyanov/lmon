@@ -20,6 +20,9 @@ lintian lmon_1.57.1-1_amd64.changes
 Нужны внешние аккаунты: Debian contributor/mentors и Launchpad. Автор
 репозитория их не имеет; заявка без них не отправляется.
 
+Готовый текст ITP: `packaging/ITP-lmon.txt`.
+Инструкция для PPA: `packaging/ubuntu-ppa.md`.
+
 ## Fedora / RHEL
 
 `packaging/fedora/lmon.spec` — заготовка для Fedora package review / COPR.

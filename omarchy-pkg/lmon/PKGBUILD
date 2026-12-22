@@ -10,8 +10,8 @@ depends=('glibc')
 options=('!debug' '!strip')
 source_x86_64=("lmon_linux_amd64.tar.gz::${url}/releases/download/v${pkgver}/lmon_linux_amd64.tar.gz")
 source_aarch64=("lmon_linux_arm64.tar.gz::${url}/releases/download/v${pkgver}/lmon_linux_arm64.tar.gz")
-sha256sums_x86_64=('d3b45b59baf43babb7919b0f11886e1cd3b5cea53649979103d41d3770c24fdc')
-sha256sums_aarch64=('1c53bda6b2b1e30212a238651f65dc4f9e6c973842b3ad55fe78dc9bf813f8be')
+sha256sums_x86_64=('90aa18c613a5eaae639eed290eafcf9ed937049b16cabd288dbc06c372722e2f')
+sha256sums_aarch64=('c9f9bff1e9157663de98abf12830e7fee5fb489ca11daf560e0897824c8eea99')
 
 package() {
   install -Dm755 "${srcdir}/lmon" "${pkgdir}/usr/bin/lmon"

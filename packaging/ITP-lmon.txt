@@ -1,0 +1,23 @@
+Subject: ITP: lmon -- minimal terminal system monitor
+
+Package: wnpp
+Severity: wishlist
+Owner: martiyanov <REPLACE_WITH_REAL_EMAIL>
+X-Debbugs-Cc: debian-devel@lists.debian.org
+
+* Package name    : lmon
+  Version         : 1.57.2
+  Upstream Author : martiyanov <REPLACE_WITH_REAL_EMAIL>
+* URL             : https://github.com/martiyanov/lmon
+* License         : Expat
+  Programming Lang: Go
+  Description     : minimal terminal system monitor
+
+lmon is a lightweight terminal monitor for Linux and macOS. It shows
+network latency, gateway latency, CPU usage, load average, memory, swap,
+temperature and disk usage as a single color-coded table. It supports
+plain digits, colored blocks, hybrid, compact, horizontal and matrix/rain
+styles, JSON output and configurable profiles.
+
+The package builds from the vendored Go sources and installs /usr/bin/lmon.
+The Debian packaging is in the upstream repository under debian/.
