@@ -1,0 +1,34 @@
+Subject: RFS: lmon/1.57.2-1 [ITP] -- minimal terminal system monitor
+
+Package: sponsorship-requests
+Severity: wishlist
+
+Dear mentors,
+
+I am looking for a sponsor for my package "lmon":
+
+ * Package name    : lmon
+   Version         : 1.57.2-1
+   Upstream Author : martiyanov <martiyanov@gmail.com>
+ * URL             : https://github.com/martiyanov/lmon
+ * License         : Expat
+   Section         : utils
+ * Vcs             : https://github.com/martiyanov/lmon
+
+It builds those binary packages:
+  lmon - minimal terminal system monitor
+
+To access further information about this package, please visit the
+following URL:
+
+  https://mentors.debian.net/package/lmon/
+
+Alternatively, one can download the package with dget using this command:
+
+  dget -x https://mentors.debian.net/debian/pool/main/l/lmon/lmon_1.57.2-1.dsc
+
+Changes since the last upload:
+  * Initial packaging. (Closes: #1158732)
+
+Regards,
+Stepan Martianov
