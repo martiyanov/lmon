@@ -62,3 +62,5 @@ lintian lmon_1.57.1-1_amd64.changes
 - Debian: `.deb` собран в `debian:trixie` (`DEB_BUILD_OPTIONS=nocheck`);
   `lintian` ругается только на `initial-upload-closes-no-bugs` (закроется
   номером ITP); man-страница ставится, PIE-бинарь динамически слинкован с libc.
+- Ubuntu 24.04: тот же source package собран в `ubuntu:24.04`; lintian —
+  только `initial-upload-closes-no-bugs`.
