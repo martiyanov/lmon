@@ -1,0 +1,18 @@
+pkgbase = lmon-bin
+	pkgdesc = Minimal terminal system monitor: network, CPU, memory, temperature and disk
+	pkgver = 1.57.2
+	pkgrel = 1
+	url = https://github.com/martiyanov/lmon
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = lmon
+	depends = glibc
+	options = !strip
+	options = !debug
+	source_x86_64 = lmon-linux-amd64.tar.gz::https://github.com/martiyanov/lmon/releases/download/v1.57.2/lmon_linux_amd64.tar.gz
+	sha256sums_x86_64 = 90aa18c613a5eaae639eed290eafcf9ed937049b16cabd288dbc06c372722e2f
+	source_aarch64 = lmon-linux-aarch64.tar.gz::https://github.com/martiyanov/lmon/releases/download/v1.57.2/lmon_linux_arm64.tar.gz
+	sha256sums_aarch64 = c9f9bff1e9157663de98abf12830e7fee5fb489ca11daf560e0897824c8eea99
+
+pkgname = lmon-bin
