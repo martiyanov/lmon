@@ -61,4 +61,4 @@ lintian lmon_1.57.1-1_amd64.changes
   в Arch-контейнере; `.SRCINFO` сверен с `makepkg --printsrcinfo`.
 - Debian: `.deb` собран в `debian:trixie` (`DEB_BUILD_OPTIONS=nocheck`);
   `lintian` ругается только на `initial-upload-closes-no-bugs` (закроется
-  номером ITP) и `shared-library-lacks-prerequisites`; man-страница ставится.
+  номером ITP); man-страница ставится, PIE-бинарь динамически слинкован с libc.
