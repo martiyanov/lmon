@@ -69,4 +69,8 @@ lintian lmon_1.57.1-1_amd64.changes
 
 - Debian ITP bug: [#1158732](https://bugs.debian.org/1158732).
 - Mentors account: martiyanov@gmail.com; GPG key fingerprint `09F8 F482 1CCE 0BCE 5AB4  47D1 4C8D C406 37B7 3B30`.
-- Signed source package `lmon 1.57.2-1` uploaded to mentors.debian.net on 2026-12-22.
+- Signed source package `lmon 1.57.2-1` uploaded to mentors.debian.net on 2026-12-22:
+  https://mentors.debian.net/package/lmon/
+- RFS-запрос отправлен на submit@bugs.debian.org (Bug#1158732 в теме ITP).
+- Ubuntu PPA: https://launchpad.net/~symsym/+archive/ubuntu/lmon
+  (`lmon 1.57.2-1ubuntu1`, `noble`; source uploaded, build pending).
