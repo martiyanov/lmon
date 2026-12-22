@@ -45,9 +45,9 @@ from `lmon --once --json --no-hints`. No ANSI output is parsed.
 - `cols` — lmon columns, default `NGCMTUS`.
 - `interval` — poll interval in seconds, default `3`.
 
-The plugin only runs `lmon --once --json --no-hints --cols ...`; it does not
-use sudo, network credentials, or the shell. The TUI button uses the standard
-Omarchy floating-terminal launcher.
+The plugin only runs `lmon --once --json --no-hints --cols ...`; it needs no
+network credentials, privileged access, or shell configuration. The TUI button
+uses the standard Omarchy floating-terminal launcher.
 
 ## Compatibility
 
