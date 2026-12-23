@@ -258,7 +258,7 @@ def surfaces_section(lang):
     <div class="roadmap">
       <span class="label">дальше</span>
       <div class="road-item"><h3>Windows · установщик</h3><p>Пробная версия уже выложена. Дальше — установщик, подпись и автообновление.</p><span class="state state--soon">предпросмотр</span></div>
-      <div class="road-item"><h3>macOS · Mac App Store</h3><p>Песочница, подпись и проверка Apple — после первого релиза на GitHub.</p><span class="state state--soon">позже</span></div>
+      <div class="road-item"><h3>macOS · Mac App Store</h3><p>Версия 1.0 отправлена на проверку Apple 23 декабря 2026.</p><span class="state state--soon">на проверке</span></div>
     </div>
   </div>
 </section>'''
@@ -276,7 +276,7 @@ def surfaces_section(lang):
     <div class="roadmap">
       <span class="label">next</span>
       <div class="road-item"><h3>Windows · installer</h3><p>Public preview is out. Next: installer, signing and auto-update.</p><span class="state state--soon">preview</span></div>
-      <div class="road-item"><h3>macOS · Mac App Store</h3><p>App Sandbox, signing and review — after the first GitHub release.</p><span class="state state--soon">later</span></div>
+      <div class="road-item"><h3>macOS · Mac App Store</h3><p>Version 1.0 was submitted for Apple review on 23 December 2026.</p><span class="state state--soon">in review</span></div>
     </div>
   </div>
 </section>'''
@@ -298,7 +298,7 @@ def macos_section(lang):
         <p>Пять сегментов на показатель, одна подсказка при наведении и подробности по клику. Показатели и их порядок можно выбрать в настройках.</p>
         <ul><li>macOS 14+ · Apple Silicon и Intel</li><li>lmon 1.57.3 уже внутри</li><li>бесплатно, MIT, открытый код</li></ul>
         <div class="macos-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon-mac/releases/download/v0.1.0/lmon-0.1.0-macOS-universal.zip">Скачать для macOS <span aria-hidden="true">↓</span></a><a class="button button--ghost" href="https://github.com/martiyanov/lmon-mac/releases/tag/v0.1.0">Что нового</a></div>
-        <p class="macos-note">Первая сборка подписана локально и пока не проверена Apple. При первом запуске macOS может попросить подтвердить открытие. Инструкция — в <a href="https://github.com/martiyanov/lmon-mac#install-from-github-release">README</a>. В Mac App Store приложение появится позже.</p>
+        <p class="macos-note">Первая сборка подписана локально и пока не проверена Apple. При первом запуске macOS может попросить подтвердить открытие. Инструкция — в <a href="https://github.com/martiyanov/lmon-mac#install-from-github-release">README</a>. Версия для Mac App Store сейчас проходит проверку Apple.</p>
       </div>
     </div>
   </div>
@@ -317,7 +317,7 @@ def macos_section(lang):
         <p>Five segments per indicator, one tooltip for the whole group, details on click. Choose indicators and their order in Settings.</p>
         <ul><li>macOS 14+ · Apple Silicon and Intel</li><li>lmon 1.57.3 is already inside</li><li>free, MIT, open source</li></ul>
         <div class="macos-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon-mac/releases/download/v0.1.0/lmon-0.1.0-macOS-universal.zip">Download for macOS <span aria-hidden="true">↓</span></a><a class="button button--ghost" href="https://github.com/martiyanov/lmon-mac/releases/tag/v0.1.0">What's new</a></div>
-        <p class="macos-note">This first build is ad-hoc signed and not notarised: macOS may ask you to approve the first launch. See the <a href="https://github.com/martiyanov/lmon-mac#install-from-github-release">README</a>. Mac App Store — later.</p>
+        <p class="macos-note">This first build is ad-hoc signed and not notarised: macOS may ask you to approve the first launch. See the <a href="https://github.com/martiyanov/lmon-mac#install-from-github-release">README</a>. The Mac App Store version is currently in review.</p>
       </div>
     </div>
   </div>

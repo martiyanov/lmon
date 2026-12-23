@@ -28,6 +28,12 @@
 
 - [ ] **macOS: Mac App Store — после первого GitHub Release.** *(владелец,
   23.12.2026)*
+  **Статус 23.12.2026:** версия 1.0 (build 0.1.0 (1)) отправлена в App Review,
+  статус **Waiting for Review**, App Store ID 6851254412. App Sandbox включён;
+  встроенный lmon — helper-бандл `com.martiyanov.lmon.helper` с
+  app-sandbox + network.client/server. В App Store-сборке C° недоступна
+  (AppleSMC blocked), дефолтные колонки `NGCLMUS`. Осталось дождаться ревью
+  и ответить на замечания; после одобрения обновить сайт/README.
   Цель — выпустить `lmon-mac` (SwiftUI menu bar app) в Mac App Store.
   Локальный MVP и репозиторий — `/Users/a123/Проекты/lmon-mac`
   (SwiftUI `MenuBarExtra`, единый tooltip, попап-мини-lmon, Settings).
