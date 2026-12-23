@@ -16,18 +16,81 @@
         panel.classList.toggle('is-active', panel.getAttribute('data-panel') === mode);
       });
     };
+
+    var modeTabs = document.querySelector('.mode-tabs');
+    var modePanels = document.querySelector('.mode-panels');
+    var autoplayToggle = document.querySelector('[data-mode-autoplay]');
+    var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var userPaused = !!(reduceMotion && reduceMotion.matches);
+    var hold = false;
+    var timer = null;
+
+    var updateToggle = function () {
+      if (!autoplayToggle) return;
+      autoplayToggle.textContent = userPaused
+        ? autoplayToggle.getAttribute('data-label-play')
+        : autoplayToggle.getAttribute('data-label-pause');
+      autoplayToggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+    };
+    var stopTimer = function () {
+      if (timer) { window.clearInterval(timer); timer = null; }
+    };
+    var startTimer = function () {
+      stopTimer();
+      updateToggle();
+      if (userPaused || hold || document.hidden || (reduceMotion && reduceMotion.matches)) return;
+      timer = window.setInterval(function () {
+        if (hold || userPaused || document.hidden) return;
+        var active = 0;
+        tabs.forEach(function (tab, index) {
+          if (tab.getAttribute('aria-selected') === 'true') active = index;
+        });
+        select(tabs[(active + 1) % tabs.length].getAttribute('data-mode'), false);
+      }, 5000);
+    };
+
     tabs.forEach(function (tab, i) {
       tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
-      tab.addEventListener('click', function () { select(tab.getAttribute('data-mode'), false); });
+      tab.addEventListener('click', function () {
+        select(tab.getAttribute('data-mode'), false);
+        startTimer();
+      });
       tab.addEventListener('keydown', function (e) {
         var next = null;
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
         if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
         if (e.key === 'Home') next = tabs[0];
         if (e.key === 'End') next = tabs[tabs.length - 1];
-        if (next) { e.preventDefault(); select(next.getAttribute('data-mode'), true); }
+        if (next) {
+          e.preventDefault();
+          select(next.getAttribute('data-mode'), true);
+          startTimer();
+        }
       });
     });
+
+    if (autoplayToggle) {
+      autoplayToggle.addEventListener('click', function () {
+        userPaused = !userPaused;
+        startTimer();
+      });
+    }
+    if (modePanels) {
+      modePanels.addEventListener('mouseenter', function () { hold = true; stopTimer(); });
+      modePanels.addEventListener('mouseleave', function () { hold = false; startTimer(); });
+    }
+    if (modeTabs) {
+      modeTabs.addEventListener('focusin', function () { hold = true; stopTimer(); });
+      modeTabs.addEventListener('focusout', function (e) {
+        if (!e.relatedTarget || !modeTabs.contains(e.relatedTarget)) { hold = false; startTimer(); }
+      });
+    }
+    document.addEventListener('visibilitychange', startTimer);
+    if (reduceMotion) {
+      if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', startTimer);
+      else if (reduceMotion.addListener) reduceMotion.addListener(startTimer);
+    }
+    startTimer();
   }
 
   function fallbackCopy(text) {
