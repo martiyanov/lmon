@@ -26,6 +26,11 @@ func CPUSample() (cpuPercent, iowaitPercent int) {
 	if !prevHave {
 		prevCPU = [3]uint64{busy, idle, iowait}
 		prevHave = true
+		total := busy + idle + iowait
+		if total == 0 {
+			return -1, -1
+		}
+		return int(busy * 100 / total), int(iowait * 100 / total)
 	}
 	dBusy := busy - prevCPU[0]
 	dIdle := idle - prevCPU[1]

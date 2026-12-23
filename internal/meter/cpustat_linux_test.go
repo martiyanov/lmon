@@ -25,6 +25,17 @@ intr 123456789
 	}
 }
 
+func TestCPUSampleFirstCall(t *testing.T) {
+	prevHave = false
+	cpu, iowait := CPUSample()
+	if cpu < 0 || cpu > 100 {
+		t.Fatalf("first CPU sample = %d, want 0..100", cpu)
+	}
+	if iowait < 0 || iowait > 100 {
+		t.Fatalf("first iowait sample = %d, want 0..100", iowait)
+	}
+}
+
 func TestParseSwapMemInfo(t *testing.T) {
 	sample := `MemTotal:       16384000 kB
 SwapTotal:       2097148 kB
