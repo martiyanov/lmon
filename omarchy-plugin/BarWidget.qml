@@ -7,16 +7,21 @@ BarWidget {
   id: root
   moduleName: "io.github.martiyanov.lmon"
 
+  implicitWidth: button.implicitWidth
+  implicitHeight: button.implicitHeight
+
   property var payload: null
   property string lastError: ""
   property double lastUpdate: 0
 
   readonly property string columns: String(setting("cols", "NGCMTUS"))
   readonly property int pollMs: Math.max(1000, Number(setting("interval", 3)) * 1000)
+  readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
 
   readonly property var cols: payload && Array.isArray(payload.columns) ? payload.columns : []
 
   readonly property string stateGlyph: {
+    if (lastError !== "") return "●"
     var worst = "ok"
     for (var i = 0; i < cols.length; i++) {
       var s = String(cols[i].state || "ok")
@@ -28,7 +33,7 @@ BarWidget {
     return "○"
   }
 
-  readonly property string summaryText: {
+  readonly property string summaryLabel: {
     if (lastError !== "") return "lmon !"
     if (!payload) return "lmon"
     var cpu = null
@@ -37,7 +42,7 @@ BarWidget {
       if (cols[i].id === "C") cpu = cols[i]
       if (cols[i].id === "M") mem = cols[i]
     }
-    var text = "lmon " + stateGlyph
+    var text = "lmon"
     if (cpu && cpu.value !== null && cpu.value !== undefined) text += " " + String(cpu.value) + "%"
     if (mem && mem.value !== null && mem.value !== undefined) text += " " + String(mem.value) + "%"
     return text
@@ -67,15 +72,26 @@ BarWidget {
   }
 
   function togglePanel() {
-    if (root.bar && root.bar.shell && typeof root.bar.shell.toggle === "function") {
-      if (root.bar.shell.toggle("io.github.martiyanov.lmon", "{}")) return
-    }
-    if (root.bar && typeof root.bar.run === "function") {
-      root.bar.run("omarchy-shell shell toggle io.github.martiyanov.lmon")
-      return
-    }
-    Util.execArgv(["omarchy-shell", "shell", "toggle", "io.github.martiyanov.lmon"])
+    if (panelLoader.item) panelLoader.item.toggle()
   }
+
+  function open() {
+    if (panelLoader.item) panelLoader.item.open("{}")
+  }
+
+  function close() {
+    if (panelLoader.item) panelLoader.item.close()
+  }
+
+  function injectPanel() {
+    var target = panelLoader.item
+    if (!target) return
+    if ("bar" in target) target.bar = root.bar
+    if ("anchorItem" in target) target.anchorItem = button
+    if ("hostWidget" in target) target.hostWidget = root
+  }
+
+  onBarChanged: injectPanel()
 
   Timer {
     interval: root.pollMs
@@ -98,14 +114,27 @@ BarWidget {
   }
 
   BarIconButton {
+    id: button
     anchors.fill: parent
     bar: root.bar
-    text: root.summaryText
+    text: root.stateGlyph
+    labelText: root.summaryLabel
     active: root.lastError !== "" || root.stateGlyph === "●"
     tooltipText: root.tooltip
     onPressed: function(button) {
       if (button === Qt.LeftButton) root.togglePanel()
       else root.refresh()
+    }
+  }
+
+  Loader {
+    id: panelLoader
+    active: true
+    source: Qt.resolvedUrl("Panel.qml")
+    visible: false
+    onLoaded: {
+      root.injectPanel()
+      Qt.callLater(root.injectPanel)
     }
   }
 }

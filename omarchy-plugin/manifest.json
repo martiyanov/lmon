@@ -2,13 +2,12 @@
   "schemaVersion": 1,
   "id": "io.github.martiyanov.lmon",
   "name": "lmon — system pulse",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "martiyanov",
   "description": "Minimal terminal-grade system diagnostics in the Omarchy bar.",
-  "kinds": ["bar-widget", "panel"],
+  "kinds": ["bar-widget"],
   "entryPoints": {
-    "barWidget": "BarWidget.qml",
-    "panel": "Panel.qml"
+    "barWidget": "BarWidget.qml"
   },
   "barWidget": {
     "displayName": "lmon",

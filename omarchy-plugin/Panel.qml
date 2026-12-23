@@ -5,7 +5,9 @@ import qs.Ui
 
 Item {
   id: root
-  property var shell: null
+  property var bar: null
+  property var anchorItem: null
+  property var hostWidget: null
   property var manifest: null
   property bool opened: false
   property var rows: []
@@ -25,10 +27,13 @@ Item {
     probe.running = false
   }
 
+  function toggle() {
+    if (root.opened) root.close()
+    else root.open("{}")
+  }
+
   function dismiss() {
-    if (root.shell && typeof root.shell.hide === "function")
-      root.shell.hide((root.manifest && root.manifest.id) || "io.github.martiyanov.lmon")
-    else root.close()
+    root.close()
   }
 
   function refresh() {
@@ -82,10 +87,18 @@ Item {
     }
   }
 
-  Rectangle {
-    visible: root.opened
-    width: root.panelWidth
-    height: root.panelHeight
+  KeyboardPanel {
+    id: popup
+    anchorItem: root.anchorItem
+    bar: root.bar
+    owner: root.hostWidget || root
+    open: root.opened
+    contentWidth: root.panelWidth
+    contentHeight: root.panelHeight
+
+    Rectangle {
+      width: parent.width
+      height: parent.height
     color: "#111713"
     border.color: "#243027"
     border.width: 1
@@ -166,4 +179,5 @@ Item {
       font.pixelSize: 11
     }
   }
+}
 }
