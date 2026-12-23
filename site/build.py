@@ -46,7 +46,7 @@ def head(lang, title, desc, path, graph_desc, page_type="website"):
 <link rel="alternate" hreflang="x-default" href="{DOMAIN + en_path}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="martiyanov">
-<meta name="theme-color" content="#f1eee4">
+<meta name="theme-color" content="#0e1511">
 <meta property="og:type" content="{page_type}">
 <meta property="og:site_name" content="lmon">
 <meta property="og:locale" content="{'ru_RU' if lang2 == 'ru' else 'en_US'}">
@@ -584,7 +584,7 @@ def not_found():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 — lmon</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f1eee4">
+<meta name="theme-color" content="#0e1511">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/minimal.css?v=2">
 </head>
