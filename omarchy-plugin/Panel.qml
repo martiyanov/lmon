@@ -52,7 +52,11 @@ Item {
   }
 
   function valueText(col) {
-    if (!col || col.value === null || col.value === undefined) return "·"
+    if (!col) return "·"
+    var state = String(col.state || "blank")
+    if (state === "no_reply") return "..."
+    if (state === "no_sensor" || state === "blank") return "·"
+    if (col.value === null || col.value === undefined) return "·"
     var s = String(col.value)
     if (isPercent(col.id)) return s + "%"
     var id = String(col.id).toUpperCase()
