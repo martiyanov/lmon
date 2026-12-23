@@ -150,7 +150,7 @@
 
 ## Продвижение
 
-- [ ] **GitHub About + Topics** (владелец вставляет в веб-интерфейсе):
+- [x] **GitHub About + Topics** — заполнено 23.12.2026 через `gh repo edit`: у lmon есть описание, homepage и темы; у lmon-mac добавлены homepage/темы, у остальных — homepage на лендинг. (было: владелец вставляет в веб-интерфейсе):
   описание `lmon — lightweight terminal system monitor: ping, CPU, memory,
   temps, GPU. Go, single binary, macOS/Linux/Windows`;
   топики: cli, terminal, monitoring, system-monitor, go, golang, macos,
@@ -166,6 +166,13 @@
 - [ ] **PR в awesome-tui / awesome-cli-apps**.
 
 ## Сделано
+
+- [x] **Сайт: русская редактура и автослайдер.** *(23.12.2026)*
+  Русская версия переписана: без калек «поверхности/дашборд/бинарник/tooltip/taskbar»,
+  короткие фразы, обычная речь. Шесть настоящих скриншотов lmon в разделе «Виды»
+  меняются сами раз в 5 секунд: пауза при наведении и фокусе, кнопка «Пауза»,
+  prefers-reduced-motion. Старый GitHub Pages (docs/) теперь редиректит на
+  lmon.martiyanov.com; README и JSON-LD связаны с lmon-mac и lmon-windows.
 
 > Пачка 1 (v1.8.1): GTW-заголовок, RUN по ядрам, --thresholds,
 > значения без градуса; сайт и README обновлены.
