@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поддержать lmon — донаты в TON</title>
+<meta name="description" content="Поддержать разработку lmon: добровольные донаты в TON и USDT на сети TON. lmon остаётся бесплатным и открытым, без телеметрии.">
+<link rel="canonical" href="https://lmon.martiyanov.com/donate/">
+<link rel="alternate" hreflang="ru" href="https://lmon.martiyanov.com/donate/">
+<link rel="alternate" hreflang="en" href="https://lmon.martiyanov.com/en/donate/">
+<link rel="alternate" hreflang="x-default" href="https://lmon.martiyanov.com/en/donate/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="martiyanov">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="lmon">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://lmon.martiyanov.com/donate/">
+<meta property="og:title" content="Поддержать lmon — донаты в TON">
+<meta property="og:description" content="Поддержать разработку lmon: добровольные донаты в TON и USDT на сети TON. lmon остаётся бесплатным и открытым, без телеметрии.">
+<meta property="og:image" content="https://lmon.martiyanov.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#0b0f0d; --panel:#111713; --line:#243027; --ink:#d9e6dc; --dim:#7f9185; --green:#7ee787; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:64px 22px 40px; }
+  .brand { color:var(--green); font:700 18px var(--mono); letter-spacing:.04em; }
+  h1 { font-size:clamp(38px,7vw,68px); line-height:1.03; letter-spacing:-.04em; margin:18px 0; }
+  h1 em { color:var(--green); font-style:normal; }
+  .lead { color:var(--dim); font-size:18px; max-width:620px; }
+  .install { display:flex; gap:8px; flex-wrap:wrap; margin:24px 0 6px; }
+  .install code { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font:14px var(--mono); color:var(--ink); }
+  .links { color:var(--dim); font-size:14px; margin-top:10px; }
+  a { color:var(--green); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  section { margin-top:56px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.12em; color:var(--dim); font-weight:600; margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  figure { background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:11px 12px; font:13px var(--mono); color:var(--dim); }
+  figcaption b { color:var(--ink); font-weight:600; display:block; margin-bottom:2px; }
+  pre { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; overflow:auto; font:14px/1.7 var(--mono); color:#b7d3bd; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .card p { color:var(--dim); font-size:14px; }
+  .card b { color:var(--green); font:600 13px var(--mono); }
+  .surfaces .card { display:flex; flex-direction:column; gap:8px; }
+  .status { color:var(--green); font:600 10px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+  .status.soon { color:var(--dim); }
+  footer { border-top:1px solid var(--line); margin-top:56px; padding-top:18px; color:var(--dim); font-size:13px; display:flex; gap:14px; flex-wrap:wrap; }
+  @media (max-width:640px) { main { padding-top:40px; } .two { grid-template-columns:1fr; } }
+  .donate-hero h1 { margin-bottom:14px; }
+  .donate-note { color:var(--dim); font-size:14px; margin-top:14px; max-width:760px; }
+  .donate-hero { display:flex; gap:22px; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; margin-top:20px; }
+  .donate-hero img { width:184px; height:184px; border-radius:8px; background:#fff; padding:8px; flex:none; }
+  .donate-hero .support-copy { flex:1; }
+  .donate-hero .donate-row { margin-top:14px; }
+  .donate-hero code { font-size:14px; padding:12px; }
+  .donate-hero .copy-btn { padding:12px 16px; font-size:14px; }
+  @media (max-width:640px) { .donate-hero { flex-direction:column; } }
+  .support-card { display:flex; gap:18px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .donate-hero h1 { margin-bottom:14px; }
+  .donate-note { color:var(--dim); font-size:14px; margin-top:14px; max-width:760px; }
+  .donate-hero { display:flex; gap:22px; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; margin-top:20px; }
+  .donate-hero img { width:184px; height:184px; border-radius:8px; background:#fff; padding:8px; flex:none; }
+  .donate-hero .support-copy { flex:1; }
+  .donate-hero .donate-row { margin-top:14px; }
+  .donate-hero code { font-size:14px; padding:12px; }
+  .donate-hero .copy-btn { padding:12px 16px; font-size:14px; }
+  @media (max-width:640px) { .donate-hero { flex-direction:column; } }
+  .support-card img { width:132px; height:132px; border-radius:8px; background:#fff; padding:6px; flex:none; }
+  .support-copy { min-width:0; flex:1; }
+  .donate-row { display:flex; gap:8px; flex-wrap:wrap; align-items:stretch; margin:10px 0; }
+  .donate-row code { flex:1; min-width:200px; word-break:break-all; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font:13px var(--mono); color:var(--ink); }
+  .copy-btn { border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--green); padding:8px 12px; font:13px var(--mono); cursor:pointer; }
+  .copy-btn:hover { border-color:var(--green); }
+  @media (max-width:640px) { .support-card { flex-direction:column; align-items:flex-start; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Поддержать lmon — донаты в TON",
+  "url": "https://lmon.martiyanov.com/donate/",
+  "inLanguage": "ru",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "lmon",
+    "url": "https://lmon.martiyanov.com/"
+  },
+  "description": "Добровольная поддержка разработки lmon в TON."
+}
+</script>
+</head>
+<body>
+<main>
+  <div class="brand">lmon</div>
+  <h1>Поддержать <em>lmon.</em></h1>
+  <p class="lead">lmon бесплатный, открытый и без телеметрии. Если он помогает вам каждый день, его можно поддержать — добровольно и без обязательств.</p>
+  <p class="links"><a href="../">← На главную</a> · <a href="../en/donate/">English</a></p>
+
+  <section id="ton">
+    <h2>TON</h2>
+    <div class="donate-hero">
+      <img src="../img/donate-ton.png" width="184" height="184" alt="QR-код TON-адреса lmon">
+      <div class="support-copy">
+        <b>Кошелёк TON</b>
+        <p class="note">TON и USDT в сети TON. Отправляйте только в сети TON.</p>
+        <div class="donate-row"><code id="ton-address">UQBK5vbqkwy_DPyRUkKeNhTxgf7wzl4Bp2k0BHIntrowGBVi</code><button type="button" class="copy-btn" data-copy="ton-address" data-copied="Скопировано">Скопировать</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>На что идут донаты</h2>
+    <p class="lead">На время разработки, тестовые среды macOS и Windows, домен и сертификат для подписи приложений. Донат не является оплатой услуги и не покупает подписку: lmon остаётся бесплатным и открытым.</p>
+  </section>
+
+  <section>
+    <h2>Другие способы</h2>
+    <p class="lead">DonationAlerts — для карт и СБП. Ссылка появится здесь, когда страница будет готова.</p>
+  </section>
+
+  <footer>
+    <span>lmon · MIT · macOS · Linux · Windows</span>
+    <a href="../">Главная</a>
+    <a href="https://github.com/martiyanov/lmon">GitHub</a>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var value = document.getElementById(button.getAttribute('data-copy')).textContent;
+    function done() { var old = button.textContent; button.textContent = button.getAttribute('data-copied'); setTimeout(function () { button.textContent = old; }, 1500); }
+    function fallback() { var r=document.createRange(); r.selectNodeContents(document.getElementById(button.getAttribute('data-copy'))); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges(); done(); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(value).then(done).catch(fallback); else fallback();
+  });
+});
+</script>
+</body>
+</html>
