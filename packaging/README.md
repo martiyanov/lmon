@@ -74,7 +74,8 @@ sudo dnf install lmon
 
 ## ITP
 
-- Debian ITP bug: [#1158732](https://bugs.debian.org/1158732).
+- Debian ITP bug: [#1158732](https://bugs.debian.org/1158732) — **закрыт мейнтейнером 22.12.2026** вместе с RFS #1158734; повторно не отправлять без исправления замечаний и без спонсора. Пакет остаётся на Mentors как история.
+- Исправлено после закрытия: `debian/copyright` теперь содержит BSD-3-Clause для `vendor/golang.org/x/sys`, а не только MIT.
 - Mentors account: martiyanov@gmail.com; GPG key fingerprint `09F8 F482 1CCE 0BCE 5AB4  47D1 4C8D C406 37B7 3B30`.
 - Signed source package `lmon 1.57.2-1` uploaded to mentors.debian.net on 2026-12-22:
   https://mentors.debian.net/package/lmon/
