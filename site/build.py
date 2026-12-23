@@ -76,8 +76,8 @@ def header(lang):
     home = "/" if ru else "/en/"
     pre = "" if ru else "/"
     tr = {
-        "ru": dict(nav=[("why", "Зачем"), ("modes", "Режимы"), ("surfaces", "Поверхности"), ("install", "Установка")], gh="GitHub ↗", lang="EN", langhref="/en/", langcode="en", support="Поддержать", supporthref="/donate/"),
-        "en": dict(nav=[("why", "Why"), ("modes", "Modes"), ("surfaces", "Surfaces"), ("install", "Install")], gh="GitHub ↗", lang="RU", langhref="/", langcode="ru", support="Support", supporthref="/en/donate/"),
+        "ru": dict(nav=[("why", "Зачем"), ("modes", "Режимы"), ("surfaces", "Поверхности"), ("macos", "macOS"), ("install", "Установка")], gh="GitHub ↗", lang="EN", langhref="/en/", langcode="en", support="Поддержать", supporthref="/donate/"),
+        "en": dict(nav=[("why", "Why"), ("modes", "Modes"), ("surfaces", "Surfaces"), ("macos", "macOS"), ("install", "Install")], gh="GitHub ↗", lang="RU", langhref="/", langcode="ru", support="Support", supporthref="/en/donate/"),
     }[lang]
     nav = "".join(f'<a href="{pre}#{k}">{v}</a>' for k, v in tr["nav"])
     return f'''<header class="site-header">
@@ -107,7 +107,7 @@ def footer(lang):
         return '''<footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><a class="footer-brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">lmon</a><p class="footer-tag">Один взгляд — и всё понятно. Бесплатно, открыто, без телеметрии.</p></div>
-    <div><h2 class="footer-head">Продукт</h2><ul class="footer-links"><li><a href="#modes">Режимы</a></li><li><a href="#surfaces">Поверхности</a></li><li><a href="#install">Установка</a></li></ul></div>
+    <div><h2 class="footer-head">Продукт</h2><ul class="footer-links"><li><a href="#modes">Режимы</a></li><li><a href="#surfaces">Поверхности</a></li><li><a href="#macos">macOS</a></li><li><a href="#install">Установка</a></li></ul></div>
     <div><h2 class="footer-head">Код</h2><ul class="footer-links"><li><a href="https://github.com/martiyanov/lmon">GitHub</a></li><li><a href="https://github.com/martiyanov/lmon/releases">Релизы</a></li><li><a href="https://github.com/martiyanov/lmon/blob/main/README.ru.md">README</a></li></ul></div>
     <div><h2 class="footer-head">Ещё</h2><ul class="footer-links"><li><a href="/donate/">Поддержать lmon</a></li><li><a href="https://github.com/martiyanov/lmon-tmux">tmux plugin</a></li><li><a href="/en/" lang="en">English</a></li></ul></div>
   </div>
@@ -116,7 +116,7 @@ def footer(lang):
     return '''<footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><a class="footer-brand" href="/en/"><img src="/favicon.svg" width="28" height="28" alt="">lmon</a><p class="footer-tag">See what’s happening at a glance. Free, open, telemetry-free.</p></div>
-    <div><h2 class="footer-head">Product</h2><ul class="footer-links"><li><a href="#modes">Modes</a></li><li><a href="#surfaces">Surfaces</a></li><li><a href="#install">Install</a></li></ul></div>
+    <div><h2 class="footer-head">Product</h2><ul class="footer-links"><li><a href="#modes">Modes</a></li><li><a href="#surfaces">Surfaces</a></li><li><a href="#macos">macOS</a></li><li><a href="#install">Install</a></li></ul></div>
     <div><h2 class="footer-head">Code</h2><ul class="footer-links"><li><a href="https://github.com/martiyanov/lmon">GitHub</a></li><li><a href="https://github.com/martiyanov/lmon/releases">Releases</a></li><li><a href="https://github.com/martiyanov/lmon/blob/main/README.md">README</a></li></ul></div>
     <div><h2 class="footer-head">More</h2><ul class="footer-links"><li><a href="/en/donate/">Support lmon</a></li><li><a href="https://github.com/martiyanov/lmon-tmux">tmux plugin</a></li><li><a href="/" lang="ru">Русский</a></li></ul></div>
   </div>
@@ -257,8 +257,8 @@ def surfaces_section(lang):
     </div>
     <div class="roadmap">
       <span class="label">дальше</span>
-      <div class="road-item"><h3>macOS · menu bar</h3><p>Нативные пятисегментные шкалы в строке меню — из того же <code>lmon --once --json</code>.</p><span class="state state--soon">проектируется</span></div>
-      <div class="road-item"><h3>Windows · tray / taskbar</h3><p>Системный трей и компактные шкалы. Официального taskbar-toolbar API в Windows 11 нет.</p><span class="state state--soon">исследуем</span></div>
+      <div class="road-item"><h3>Windows · tray / taskbar</h3><p>Системный трей и компактные шкалы. Официального taskbar-toolbar API в Windows 11 нет.</p><span class="state state--soon">следующий</span></div>
+      <div class="road-item"><h3>macOS · Mac App Store</h3><p>App Sandbox, подпись и ревью — после первого GitHub-релиза.</p><span class="state state--soon">позже</span></div>
     </div>
   </div>
 </section>'''
@@ -275,8 +275,50 @@ def surfaces_section(lang):
     </div>
     <div class="roadmap">
       <span class="label">next</span>
-      <div class="road-item"><h3>macOS · menu bar</h3><p>Native five-segment gauges in the menu bar — from the same <code>lmon --once --json</code>.</p><span class="state state--soon">in design</span></div>
-      <div class="road-item"><h3>Windows · tray / taskbar</h3><p>System tray and compact gauges. Windows 11 has no official taskbar-toolbar API.</p><span class="state state--soon">researching</span></div>
+      <div class="road-item"><h3>Windows · tray / taskbar</h3><p>System tray and compact gauges. Windows 11 has no official taskbar-toolbar API.</p><span class="state state--soon">next</span></div>
+      <div class="road-item"><h3>macOS · Mac App Store</h3><p>App Sandbox, signing and review — after the first GitHub release.</p><span class="state state--soon">later</span></div>
+    </div>
+  </div>
+</section>'''
+
+
+def macos_section(lang):
+    if lang == "ru":
+        return '''<section class="section" id="macos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index">04 / macos</span>
+      <div><h2 class="section-title">Тот же взгляд —<br><em>в строке меню.</em></h2><p class="section-lede">lmon для macOS показывает выбранные показатели в menu bar. Наведение — один tooltip со всеми значениями, клик — мини-lmon: цвет, форма, цифры. lmon уже встроен в приложение.</p></div>
+    </div>
+    <div class="macos-release">
+      <figure class="macos-shot"><img src="/assets/img/macos-popup.png" width="720" height="714" loading="lazy" alt="Попап lmon для macOS: одна колонка показателей, восемь сегментов, цвет и цифры"></figure>
+      <div class="macos-copy">
+        <span class="state state--live">v0.1.0 · GitHub Release</span>
+        <h3>lmon в menu bar</h3>
+        <p>Пять сегментов на индикатор, один tooltip на весь блок и подробности по клику. Выберите показатели и их порядок в настройках.</p>
+        <ul><li>macOS 14+ · Apple Silicon и Intel</li><li>lmon 1.57.3 уже внутри</li><li>бесплатно, MIT, исходники открыты</li></ul>
+        <div class="macos-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon-mac/releases/download/v0.1.0/lmon-0.1.0-macOS-universal.zip">Скачать для macOS <span aria-hidden="true">↓</span></a><a class="button button--ghost" href="https://github.com/martiyanov/lmon-mac/releases/tag/v0.1.0">Что нового</a></div>
+        <p class="macos-note">Первая версия подписана ad-hoc и пока не нотаризована: при первом запуске macOS может попросить подтвердить открытие. Инструкция — в <a href="https://github.com/martiyanov/lmon-mac#install-from-github-release">README</a>. Mac App Store — позже.</p>
+      </div>
+    </div>
+  </div>
+</section>'''
+    return '''<section class="section" id="macos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index">04 / macos</span>
+      <div><h2 class="section-title">That same glance —<br><em>in your menu bar.</em></h2><p class="section-lede">lmon for macOS puts the indicators you choose in your menu bar. Hover for one tooltip with every value; click for a mini-lmon: colour, shape, digits. lmon is bundled inside the app.</p></div>
+    </div>
+    <div class="macos-release">
+      <figure class="macos-shot"><img src="/assets/img/macos-popup.png" width="720" height="714" loading="lazy" alt="lmon for macOS popup: one column of metrics, eight segments, colour and numbers"></figure>
+      <div class="macos-copy">
+        <span class="state state--live">v0.1.0 · GitHub Release</span>
+        <h3>lmon in your menu bar</h3>
+        <p>Five segments per indicator, one tooltip for the whole group, details on click. Choose indicators and their order in Settings.</p>
+        <ul><li>macOS 14+ · Apple Silicon and Intel</li><li>lmon 1.57.3 is already inside</li><li>free, MIT, open source</li></ul>
+        <div class="macos-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon-mac/releases/download/v0.1.0/lmon-0.1.0-macOS-universal.zip">Download for macOS <span aria-hidden="true">↓</span></a><a class="button button--ghost" href="https://github.com/martiyanov/lmon-mac/releases/tag/v0.1.0">What's new</a></div>
+        <p class="macos-note">This first build is ad-hoc signed and not notarised: macOS may ask you to approve the first launch. See the <a href="https://github.com/martiyanov/lmon-mac#install-from-github-release">README</a>. Mac App Store — later.</p>
+      </div>
     </div>
   </div>
 </section>'''
@@ -288,7 +330,7 @@ def install_section(lang):
         return '''<section class="section" id="install">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-index">04 / установка</span>
+      <span class="section-index">05 / установка</span>
       <div><h2 class="section-title">В свой угол —<br><em>за одну команду.</em></h2><p class="section-lede">lmon — один бинарник. Выберите платформу; остальные варианты и подробности — в README.</p></div>
     </div>
     <div class="install-grid">
@@ -315,7 +357,7 @@ lmon --version</code></pre></details><div class="install-foot"><small>Windows Te
     return '''<section class="section" id="install">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-index">04 / install</span>
+      <span class="section-index">05 / install</span>
       <div><h2 class="section-title">Into your corner —<br><em>in one command.</em></h2><p class="section-lede">lmon is one binary. Choose your platform; other options and details live in the README.</p></div>
     </div>
     <div class="install-grid">
@@ -389,7 +431,7 @@ def hero(lang):
 
 def build_home(lang):
     ru = lang == "ru"
-    intro = hero(lang) + why_section(lang) + modes_section(lang) + surfaces_section(lang) + install_section(lang) + '\n</main>\n' + footer(lang) + '\n<script src="/assets/site.js"></script>\n</body>\n</html>\n'
+    intro = hero(lang) + why_section(lang) + modes_section(lang) + surfaces_section(lang) + macos_section(lang) + install_section(lang) + '\n</main>\n' + footer(lang) + '\n<script src="/assets/site.js"></script>\n</body>\n</html>\n'
     if ru:
         h = head("ru", "lmon — один взгляд, и всё понятно", "lmon показывает нужные показатели прямо в терминале и баре: сначала цвет, потом форма, цифры — если хочется точности. Настраиваемые индикаторы, macOS, Linux, Windows.", "/", "lmon показывает нужные показатели в терминале и баре: сначала цвет, потом форма, цифры — если хочется точности. Настраиваемый bar-виджет Omarchy и tmux-плагин.")
         return h + header("ru") + intro

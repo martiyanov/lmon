@@ -99,7 +99,7 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/en/"><img src="/favicon.svg" width="30" height="30" alt="">lmon</a>
-    <nav class="site-nav" aria-label="Sections"><a href="/#why">Why</a><a href="/#modes">Modes</a><a href="/#surfaces">Surfaces</a><a href="/#install">Install</a></nav>
+    <nav class="site-nav" aria-label="Sections"><a href="/#why">Why</a><a href="/#modes">Modes</a><a href="/#surfaces">Surfaces</a><a href="/#macos">macOS</a><a href="/#install">Install</a></nav>
     <div class="header-actions">
       <a class="gh" href="https://github.com/martiyanov/lmon">GitHub ↗</a>
       <a class="lang" href="/" lang="ru">RU</a>
@@ -177,14 +177,32 @@
     </div>
     <div class="roadmap">
       <span class="label">next</span>
-      <div class="road-item"><h3>macOS · menu bar</h3><p>Native five-segment gauges in the menu bar — from the same <code>lmon --once --json</code>.</p><span class="state state--soon">in design</span></div>
-      <div class="road-item"><h3>Windows · tray / taskbar</h3><p>System tray and compact gauges. Windows 11 has no official taskbar-toolbar API.</p><span class="state state--soon">researching</span></div>
+      <div class="road-item"><h3>Windows · tray / taskbar</h3><p>System tray and compact gauges. Windows 11 has no official taskbar-toolbar API.</p><span class="state state--soon">next</span></div>
+      <div class="road-item"><h3>macOS · Mac App Store</h3><p>App Sandbox, signing and review — after the first GitHub release.</p><span class="state state--soon">later</span></div>
+    </div>
+  </div>
+</section><section class="section" id="macos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index">04 / macos</span>
+      <div><h2 class="section-title">That same glance —<br><em>in your menu bar.</em></h2><p class="section-lede">lmon for macOS puts the indicators you choose in your menu bar. Hover for one tooltip with every value; click for a mini-lmon: colour, shape, digits. lmon is bundled inside the app.</p></div>
+    </div>
+    <div class="macos-release">
+      <figure class="macos-shot"><img src="/assets/img/macos-popup.png" width="720" height="714" loading="lazy" alt="lmon for macOS popup: one column of metrics, eight segments, colour and numbers"></figure>
+      <div class="macos-copy">
+        <span class="state state--live">v0.1.0 · GitHub Release</span>
+        <h3>lmon in your menu bar</h3>
+        <p>Five segments per indicator, one tooltip for the whole group, details on click. Choose indicators and their order in Settings.</p>
+        <ul><li>macOS 14+ · Apple Silicon and Intel</li><li>lmon 1.57.3 is already inside</li><li>free, MIT, open source</li></ul>
+        <div class="macos-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon-mac/releases/download/v0.1.0/lmon-0.1.0-macOS-universal.zip">Download for macOS <span aria-hidden="true">↓</span></a><a class="button button--ghost" href="https://github.com/martiyanov/lmon-mac/releases/tag/v0.1.0">What's new</a></div>
+        <p class="macos-note">This first build is ad-hoc signed and not notarised: macOS may ask you to approve the first launch. See the <a href="https://github.com/martiyanov/lmon-mac#install-from-github-release">README</a>. Mac App Store — later.</p>
+      </div>
     </div>
   </div>
 </section><section class="section" id="install">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-index">04 / install</span>
+      <span class="section-index">05 / install</span>
       <div><h2 class="section-title">Into your corner —<br><em>in one command.</em></h2><p class="section-lede">lmon is one binary. Choose your platform; other options and details live in the README.</p></div>
     </div>
     <div class="install-grid">
@@ -212,7 +230,7 @@ lmon --version</code></pre></details><div class="install-foot"><small>Windows Te
 <footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><a class="footer-brand" href="/en/"><img src="/favicon.svg" width="28" height="28" alt="">lmon</a><p class="footer-tag">See what’s happening at a glance. Free, open, telemetry-free.</p></div>
-    <div><h2 class="footer-head">Product</h2><ul class="footer-links"><li><a href="#modes">Modes</a></li><li><a href="#surfaces">Surfaces</a></li><li><a href="#install">Install</a></li></ul></div>
+    <div><h2 class="footer-head">Product</h2><ul class="footer-links"><li><a href="#modes">Modes</a></li><li><a href="#surfaces">Surfaces</a></li><li><a href="#macos">macOS</a></li><li><a href="#install">Install</a></li></ul></div>
     <div><h2 class="footer-head">Code</h2><ul class="footer-links"><li><a href="https://github.com/martiyanov/lmon">GitHub</a></li><li><a href="https://github.com/martiyanov/lmon/releases">Releases</a></li><li><a href="https://github.com/martiyanov/lmon/blob/main/README.md">README</a></li></ul></div>
     <div><h2 class="footer-head">More</h2><ul class="footer-links"><li><a href="/en/donate/">Support lmon</a></li><li><a href="https://github.com/martiyanov/lmon-tmux">tmux plugin</a></li><li><a href="/" lang="ru">Русский</a></li></ul></div>
   </div>

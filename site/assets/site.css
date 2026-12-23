@@ -343,6 +343,21 @@ button { font: inherit; }
 .road-item h3 { margin: 0 0 6px; font-family: var(--display); font-size: 24px; font-weight: 500; line-height: 1.1; }
 .road-item p { margin: 0 0 10px; color: var(--ink-soft); font-size: 13px; }
 
+
+.macos-release { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(22px, 3vw, 42px); border: 1px solid var(--night-line); border-radius: 28px; background: var(--night); color: var(--night-ink); box-shadow: var(--shadow); }
+.macos-shot { display: flex; justify-content: center; margin: 0; }
+.macos-shot img { display: block; width: min(100%, 360px); height: auto; border: 1px solid var(--night-line); border-radius: 18px; box-shadow: 0 24px 54px rgba(0, 0, 0, .35); }
+.macos-copy .state { width: fit-content; margin-bottom: 16px; }
+.macos-copy h3 { margin: 0 0 14px; font-family: var(--display); font-size: clamp(34px, 3.6vw, 54px); font-weight: 500; line-height: 1; letter-spacing: -.035em; }
+.macos-copy p { margin: 0 0 16px; max-width: 53ch; color: var(--night-muted); font-size: 15px; }
+.macos-copy ul { display: grid; gap: 7px; margin: 0 0 22px; padding-left: 20px; color: var(--night-muted); font-size: 14px; }
+.macos-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+.macos-release .button--solid { background: var(--green-bright); border-color: var(--green-bright); color: var(--night); }
+.macos-release .button--solid:hover { background: var(--paper-high); border-color: var(--paper-high); color: var(--ink); }
+.macos-release .button--ghost { border-color: var(--night-line); color: var(--night-ink); }
+.macos-note { margin: 0 !important; color: var(--night-muted) !important; font: 500 11px/1.55 var(--mono) !important; letter-spacing: .01em; }
+.macos-note a { color: var(--green-bright); }
+
 .install-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .install-card { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-high); }
 .install-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -445,6 +460,8 @@ details[open] > summary { margin-bottom: 12px; }
   .roadmap > .label { grid-column: 1 / -1; padding-bottom: 8px; }
   .road-item:first-of-type { border-left: 0; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
+  .macos-release { grid-template-columns: 1fr; }
+  .macos-shot img { width: min(100%, 330px); }
   .section-head, .quote-inner { grid-template-columns: 1fr; gap: 8px; }
   .section-index { margin-top: 0; }
   .quote-source { margin-top: 4px; }
