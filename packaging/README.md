@@ -27,8 +27,8 @@ lintian lmon_1.57.1-1_amd64.changes
 
 `packaging/fedora/lmon.spec` собирается в Fedora 45 (`rpmbuild --rebuild`).
 COPR-проект: https://copr.fedorainfracloud.org/coprs/stef2k/lmon/ —
-build #11577699 для Fedora 44/45 x86_64+aarch64 **успешно собран** 22.12.2026;
-пакет есть в primary metadata всех четырёх репозиториев.
+build #11581348 для Fedora 44/45 x86_64+aarch64 **успешно собран** 23.12.2026;
+пакет lmon 1.57.3 есть в primary metadata всех четырёх репозиториев.
 
 Установка:
 ```sh
@@ -82,3 +82,4 @@ sudo dnf install lmon
 - RFS-запрос: https://bugs.debian.org/1158734 (Bug#1158732 — ITP).
 - Ubuntu PPA: https://launchpad.net/~symsym/+archive/ubuntu/lmon
   (`lmon 1.57.2-1ubuntu1`, `noble`; source uploaded, build pending).
+  PPA остаётся на 1.57.2: новый source 1.57.3 туда не загружали, пока очередь не разберётся.

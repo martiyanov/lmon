@@ -1,5 +1,5 @@
 Name:           lmon
-Version:        1.57.2
+Version:        1.57.3
 Release:        1%{?dist}
 Summary:        Minimal terminal system monitor
 License:        MIT
@@ -32,5 +32,8 @@ install -Dpm0755 lmon %{buildroot}%{_bindir}/lmon
 %{_bindir}/lmon
 
 %changelog
+* Wed Dec 23 2026 martiyanov <martiyanov@gmail.com> - 1.57.3-1
+- Linux: accurate first CPU sample for --once (250 ms delta).
+
 * Tue Dec 22 2026 martiyanov <martiyanov@gmail.com> - 1.57.2-1
 - Initial Fedora package.

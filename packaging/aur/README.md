@@ -15,7 +15,7 @@ git clone ssh://aur@aur.archlinux.org/lmon-bin.git
 cp packaging/aur/lmon-bin/PKGBUILD packaging/aur/lmon-bin/.SRCINFO lmon-bin/
 cd lmon-bin
 git add PKGBUILD .SRCINFO
-git commit -m "Initial import: lmon-bin 1.57.2"
+git commit -m "Initial import: lmon-bin 1.57.3"
 git push
 ```
 
