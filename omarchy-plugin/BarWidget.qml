@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell.Io
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 BarWidget {
   id: root
@@ -13,9 +14,16 @@ BarWidget {
 
   readonly property string barItems: String(setting("items", "CM"))
   readonly property string panelCols: String(setting("cols", "NGLMTC"))
-  readonly property string barStyle: String(setting("style", "text")).toLowerCase() === "blocks" ? "blocks" : "text"
+  readonly property string barStyle: String(setting("style", "blocks")).toLowerCase() === "text" ? "text" : "blocks"
   readonly property int pollMs: Math.max(1000, Number(setting("interval", 5)) * 1000)
   readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
+
+  readonly property int segmentCount: 5
+  readonly property int gaugeWidth: Math.max(5, Math.round(root.barSize * 0.27))
+  readonly property real gaugeHeight: Math.max(root.segmentCount, root.barSize - Style.space(8))
+  readonly property int gaugeGap: Math.max(2, Style.space(4))
+  readonly property int segmentGap: Math.max(1, Style.space(1))
+  readonly property real segmentHeight: (root.gaugeHeight - (root.segmentCount - 1) * root.segmentGap) / root.segmentCount
 
   readonly property var percentIds: ({ C: true, M: true, S: true, U: true, I: true, P: true, B: true, F: true })
 
@@ -79,28 +87,45 @@ BarWidget {
   }
 
   function itemText(col) {
-    var head = root.barStyle === "text" ? String(col.head || col.id) : String(col.id || col.head)
+    var head = String(col.head || col.id)
     if (root.lastError !== "" || !root.payload) return head + " ·"
-    var state = String(col.state || "blank")
-    if (root.barStyle === "blocks" && isPercent(col.id)) {
-      if (state === "no_reply") return head + " ..."
-      if (state === "no_sensor" || state === "blank" || col.value === null || col.value === undefined)
-        return head + " ·"
-      var filled = Math.max(0, Math.min(3, Math.round(Number(col.value) / 100 * 3)))
-      var cells = ""
-      for (var i = 0; i < 3; i++) cells += (i < filled ? "█" : "░")
-      return head + " " + cells
-    }
     return head + " " + valueText(col)
   }
 
-  function stateColor(state) {
-    if (state === "critical" || state === "no_reply") {
-      return root.bar && root.bar.urgent ? root.bar.urgent : "#ff6b6b"
+  function gaugeFraction(col) {
+    if (!col || root.lastError !== "") return 0
+    var state = String(col.state || "blank")
+    if (state === "no_sensor" || state === "blank") return 0
+    if (state === "no_reply") return 1
+    if (isPercent(col.id)) {
+      if (col.value === null || col.value === undefined) return 0
+      return Math.max(0, Math.min(1, Number(col.value) / 100))
     }
-    if (state === "warning") return "#ffd166"
-    if (state === "no_sensor" || state === "blank") return "#7f9185"
-    return "#7ee787"
+    if (state === "critical") return 1
+    if (state === "warning") return 0.66
+    return 0.33
+  }
+
+  function gaugeFilled(col) {
+    return Math.max(0, Math.min(root.segmentCount, Math.round(gaugeFraction(col) * root.segmentCount)))
+  }
+
+  function stateColor(state) {
+    if (state === "critical" || state === "no_reply") return Commons.Color.urgent
+    if (state === "warning") return Commons.Color.warning
+    if (state === "no_sensor" || state === "blank") return Commons.Color.muted
+    return Commons.Color.accent
+  }
+
+  function gaugeColor(col) {
+    if (root.lastError !== "") return Commons.Color.urgent
+    if (!col) return Commons.Color.muted
+    return stateColor(String(col.state || "blank"))
+  }
+
+  function gaugeTrack(col) {
+    var c = root.lastError !== "" ? Commons.Color.urgent : Commons.Color.foreground
+    return Qt.rgba(c.r, c.g, c.b, root.lastError !== "" ? 0.30 : 0.18)
   }
 
   function itemColor(col) {
@@ -210,30 +235,90 @@ BarWidget {
     }
   }
 
-  Row {
-    id: barRow
-    spacing: 6
+  Loader {
+    id: barContent
+    active: true
+    sourceComponent: root.barStyle === "blocks" ? gaugeRow : textRow
+  }
 
-    Repeater {
-      model: root.barRows
-      delegate: WidgetButton {
-        required property var modelData
-        bar: root.bar
-        text: root.itemText(modelData)
-        foreground: root.itemColor(modelData)
-        fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
-        horizontalMargin: 3
-        tooltipText: root.itemTooltip(modelData)
-        onPressed: function(button) {
-          if (button === Qt.LeftButton) root.togglePanel()
-          else root.refresh()
+  Component {
+    id: gaugeRow
+
+    Row {
+      spacing: root.gaugeGap
+
+      Repeater {
+        model: root.barRows
+        delegate: WidgetButton {
+          id: gauge
+          required property var modelData
+          readonly property int filled: root.gaugeFilled(modelData)
+
+          bar: root.bar
+          text: ""
+          hasVisualContent: true
+          keepSpace: true
+          fixedWidth: root.gaugeWidth
+          fixedHeight: root.barSize
+          tooltipText: root.itemTooltip(modelData)
+          onPressed: function(button) {
+            if (button === Qt.LeftButton) root.togglePanel()
+          }
+
+          Item {
+            anchors.centerIn: parent
+            z: -1
+            width: root.gaugeWidth
+            height: root.gaugeHeight
+
+            Column {
+              anchors.fill: parent
+              spacing: root.segmentGap
+
+              Repeater {
+                model: root.segmentCount
+                delegate: Rectangle {
+                  width: parent.width
+                  height: root.segmentHeight
+                  radius: Math.min(root.segmentHeight / 2, 1.5)
+                  color: index >= root.segmentCount - gauge.filled
+                    ? root.gaugeColor(gauge.modelData)
+                    : root.gaugeTrack(gauge.modelData)
+                }
+              }
+            }
+          }
         }
       }
     }
   }
 
-  implicitWidth: Math.max(1, barRow.childrenRect.width)
-  implicitHeight: Math.max(1, barRow.childrenRect.height)
+  Component {
+    id: textRow
+
+    Row {
+      spacing: 6
+
+      Repeater {
+        model: root.barRows
+        delegate: WidgetButton {
+          required property var modelData
+          bar: root.bar
+          text: root.itemText(modelData)
+          foreground: root.itemColor(modelData)
+          fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
+          horizontalMargin: 3
+          tooltipText: root.itemTooltip(modelData)
+          onPressed: function(button) {
+            if (button === Qt.LeftButton) root.togglePanel()
+          }
+        }
+      }
+    }
+  }
+
+  implicitWidth: barContent.item ? Math.max(1, barContent.item.childrenRect.width) : 1
+  implicitHeight: barContent.item ? Math.max(1, barContent.item.childrenRect.height) : 1
 
   Loader {
     id: panelLoader

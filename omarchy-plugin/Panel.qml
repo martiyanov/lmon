@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Item {
@@ -13,9 +14,9 @@ Item {
   property string error: ""
   property string columns: "NGLMTC"
 
-  readonly property int panelWidth: 360
-  readonly property int panelPad: 14
-  readonly property int cellGap: 4
+  readonly property int panelWidth: Style.space(360)
+  readonly property int panelPad: Style.spacing.popupPadding
+  readonly property int cellGap: Style.spacing.sm
   readonly property var percentIds: ({ C: true, M: true, S: true, U: true, I: true, P: true, B: true, F: true })
 
   readonly property var rows: {
@@ -63,12 +64,14 @@ Item {
   }
 
   function stateColor(state) {
-    if (state === "critical" || state === "no_reply") {
-      return root.bar && root.bar.urgent ? root.bar.urgent : "#ff6b6b"
-    }
-    if (state === "warning") return "#ffd166"
-    if (state === "no_sensor" || state === "blank") return "#7f9185"
-    return "#7ee787"
+    if (state === "critical" || state === "no_reply") return Commons.Color.urgent
+    if (state === "warning") return Commons.Color.warning
+    if (state === "no_sensor" || state === "blank") return Commons.Color.muted
+    return Commons.Color.accent
+  }
+
+  function tint(color, alpha) {
+    return Qt.rgba(color.r, color.g, color.b, alpha)
   }
 
   function open(payloadJson) {
@@ -129,18 +132,19 @@ Item {
               anchors.left: parent.left
               anchors.verticalCenter: parent.verticalCenter
               text: "lmon"
-              color: "#9fb4a5"
-              font.family: "monospace"
-              font.pixelSize: 12
+              color: Commons.Color.popups.text
+              font.family: Style.font.family
+              font.pixelSize: Style.font.body
               font.letterSpacing: 1
             }
 
             Text {
               anchors.right: parent.right
               anchors.verticalCenter: parent.verticalCenter
-              text: "✕"
-              color: "#7f9185"
-              font.pixelSize: 15
+              text: "×"
+              color: root.tint(Commons.Color.popups.text, 0.55)
+              font.family: Style.font.family
+              font.pixelSize: Style.font.title
               MouseArea {
                 anchors.fill: parent
                 cursorShape: Qt.PointingHandCursor
@@ -152,7 +156,7 @@ Item {
           Rectangle {
             width: parent.width
             height: 1
-            color: "#243027"
+            color: root.tint(Commons.Color.popups.text, 0.14)
           }
 
           Flow {
@@ -175,9 +179,9 @@ Item {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     text: String(modelData.head || modelData.id || "")
-                    color: "#7f9185"
-                    font.family: "monospace"
-                    font.pixelSize: 9
+                    color: root.tint(Commons.Color.popups.text, 0.55)
+                    font.family: Style.font.family
+                    font.pixelSize: Style.font.caption
                     elide: Text.ElideRight
                   }
 
@@ -186,8 +190,8 @@ Item {
                     horizontalAlignment: Text.AlignHCenter
                     text: root.valueText(modelData)
                     color: root.stateColor(String(modelData.state || "blank"))
-                    font.family: "monospace"
-                    font.pixelSize: 16
+                    font.family: Style.font.family
+                    font.pixelSize: Style.font.title
                     font.bold: true
                   }
                 }
@@ -199,64 +203,44 @@ Item {
             visible: root.rows.length === 0
             width: parent.width
             text: root.error !== "" ? "lmon: " + root.error : "lmon: waiting for sample"
-            color: root.error !== "" ? root.stateColor("critical") : "#7f9185"
-            font.family: "monospace"
-            font.pixelSize: 11
+            color: root.error !== "" ? root.stateColor("critical") : Commons.Color.muted
+            font.family: Style.font.family
+            font.pixelSize: Style.font.bodySmall
             wrapMode: Text.Wrap
           }
 
           Item {
             width: parent.width
-            height: 26
+            height: Style.spacing.controlHeight
 
             Rectangle {
               id: tuiButton
               anchors.left: parent.left
               anchors.verticalCenter: parent.verticalCenter
               height: parent.height
-              width: tuiLabel.implicitWidth + 18
-              radius: 4
-              color: "#18251d"
-              border.color: "#2a4031"
+              width: tuiLabel.implicitWidth + Style.spacing.controlPaddingX * 2
+              radius: Math.min(Style.cornerRadius, Style.space(6))
+              color: root.tint(Commons.Color.accent, tuiHover.containsMouse ? 0.22 : 0.10)
+              border.width: 1
+              border.color: root.tint(Commons.Color.accent, 0.55)
 
               Text {
                 id: tuiLabel
                 anchors.centerIn: parent
-                text: "Open lmon TUI"
-                color: "#7ee787"
-                font.family: "monospace"
-                font.pixelSize: 11
+                text: "lmon →"
+                color: Commons.Color.accent
+                font.family: Style.font.family
+                font.pixelSize: Style.font.bodySmall
               }
 
               MouseArea {
+                id: tuiHover
                 anchors.fill: parent
+                hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: root.openTerminal()
               }
             }
-
-            Text {
-              anchors.right: parent.right
-              anchors.verticalCenter: parent.verticalCenter
-              text: "Enter"
-              color: "#6f8377"
-              font.family: "monospace"
-              font.pixelSize: 9
-            }
-          }
-
-          TextEdit {
-            width: parent.width
-            height: contentHeight
-            text: "Configure: omarchy bar set io.github.martiyanov.lmon style blocks"
-            readOnly: true
-            selectByMouse: true
-            wrapMode: TextEdit.WordWrap
-            color: "#7f9185"
-            selectionColor: "#355b43"
-            selectedTextColor: "#d9e6dc"
-            font.family: "monospace"
-            font.pixelSize: 9
           }
         }
       }

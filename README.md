@@ -104,7 +104,7 @@ omarchy plugin add https://github.com/martiyanov/omarchy-lmon.git --enable
 ```
 
 Requires `lmon` in PATH. The plugin repository is [martiyanov/omarchy-lmon](https://github.com/martiyanov/omarchy-lmon).
-By default the bar shows `CPU 27%  MEM 58%`. Configure it live with `omarchy bar set io.github.martiyanov.lmon style blocks` (or `items CLM`, `cols NGLMTC`, `interval 5`); the canonical settings are stored in `~/.config/omarchy/shell.json`.
+By default the bar shows two theme-coloured graphical gauges for CPU and memory (five vertical segments, filled bottom-up). Hover a gauge for its name/value; click opens the compact lmon popup. Configure live with `omarchy bar set io.github.martiyanov.lmon items CLM` (default `CM`), `cols NGLMTC`, `interval 5`, or `style text` for an optional numeric mode; canonical settings live in `~/.config/omarchy/shell.json`.
 
 **Other Linux**:
 

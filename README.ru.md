@@ -105,7 +105,7 @@ omarchy plugin add https://github.com/martiyanov/omarchy-lmon.git --enable
 ```
 
 Нужен установленный `lmon` в PATH. Репозиторий плагина: [martiyanov/omarchy-lmon](https://github.com/martiyanov/omarchy-lmon).
-По умолчанию в баре показываются `CPU 27%  MEM 58%`. Настройка на лету: `omarchy bar set io.github.martiyanov.lmon style blocks` (или `items CLM`, `cols NGLMTC`, `interval 5`); канонический конфиг лежит в `~/.config/omarchy/shell.json`.
+По умолчанию в баре две цветные графические шкалы CPU и MEM (пять вертикальных сегментов, заполнение снизу вверх). Наведи на шкалу — появится название и значение; клик откроет компактный попап lmon. Настройка на лету: `omarchy bar set io.github.martiyanov.lmon items CLM` (по умолчанию `CM`), `cols NGLMTC`, `interval 5`; `style text` — необязательный числовой режим. Канонический конфиг — `~/.config/omarchy/shell.json`.
 
 ### Windows 10/11
 

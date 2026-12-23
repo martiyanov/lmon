@@ -156,10 +156,12 @@ first-party каталог. Обычный путь сообщества — mar
   "schemaVersion": 1,
   "id": "io.github.martiyanov.lmon",
   "name": "lmon — system pulse",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "martiyanov",
   "description": "Minimal terminal-grade system diagnostics in the Omarchy bar.",
-  "kinds": ["bar-widget"],
+  "kinds": [
+    "bar-widget"
+  ],
   "entryPoints": {
     "barWidget": "BarWidget.qml"
   },
@@ -171,15 +173,41 @@ first-party каталог. Обычный путь сообщества — mar
     "defaultSection": "right",
     "defaults": {
       "items": "CM",
-      "style": "text",
+      "style": "blocks",
       "cols": "NGLMTC",
       "interval": 5
     },
     "schema": [
-      { "key": "items", "type": "string", "label": "Bar items", "description": "lmon column letters, e.g. CM or CLM", "defaultValue": "CM" },
-      { "key": "style", "type": "string", "label": "Bar style", "description": "text or blocks", "defaultValue": "text" },
-      { "key": "cols", "type": "string", "label": "Panel columns", "description": "lmon columns shown in the popup", "defaultValue": "NGLMTC" },
-      { "key": "interval", "type": "integer", "label": "Poll interval (seconds)", "min": 1, "max": 60, "step": 1, "defaultValue": 5 }
+      {
+        "key": "items",
+        "type": "string",
+        "label": "Bar items",
+        "description": "lmon column letters, e.g. CM or CLM",
+        "defaultValue": "CM"
+      },
+      {
+        "key": "style",
+        "type": "string",
+        "label": "Bar style",
+        "description": "blocks (graphical, default) or text",
+        "defaultValue": "blocks"
+      },
+      {
+        "key": "cols",
+        "type": "string",
+        "label": "Panel columns",
+        "description": "lmon columns shown in the popup",
+        "defaultValue": "NGLMTC"
+      },
+      {
+        "key": "interval",
+        "type": "integer",
+        "label": "Poll interval (seconds)",
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "defaultValue": 5
+      }
     ]
   }
 }
