@@ -48,11 +48,9 @@ BarWidget {
   }
 
   function tokens(raw) {
-    var parts = String(raw || "").split(/[,\s+]+/)
+    var parts = String(raw || "").toUpperCase().replace(/[^A-Z0-9]+/g, "")
     var out = []
-    for (var i = 0; i < parts.length; i++) {
-      if (parts[i] !== "") out.push(parts[i])
-    }
+    for (var i = 0; i < parts.length; i++) out.push(parts.charAt(i))
     return out
   }
 
@@ -168,7 +166,7 @@ BarWidget {
     var target = panelLoader.item
     if (!target) return
     if ("bar" in target) target.bar = root.bar
-    if ("anchorItem" in target) target.anchorItem = button
+    if ("anchorItem" in target) target.anchorItem = root
     if ("hostWidget" in target) target.hostWidget = root
     syncPanel()
   }
@@ -206,7 +204,9 @@ BarWidget {
       onStreamFinished: root.apply(String(text || ""))
     }
     onExited: function(exitCode) {
-      if (exitCode !== 0) root.fail("lmon exited with " + String(exitCode))
+      // lmon may exit non-zero for warning/critical states; a valid JSON body
+      // is still a successful reading. Only fail when no payload was parsed.
+      if (exitCode !== 0 && root.payload === null) root.fail("lmon exited with " + String(exitCode))
     }
   }
 

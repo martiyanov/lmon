@@ -39,11 +39,9 @@ Item {
   readonly property real cellWidth: Math.max(30, Math.floor((panelWidth - panelPad * 2 - (perRow - 1) * cellGap) / perRow))
 
   function tokens(raw) {
-    var parts = String(raw || "").split(/[,\s+]+/)
+    var parts = String(raw || "").toUpperCase().replace(/[^A-Z0-9]+/g, "")
     var out = []
-    for (var i = 0; i < parts.length; i++) {
-      if (parts[i] !== "") out.push(parts[i])
-    }
+    for (var i = 0; i < parts.length; i++) out.push(parts.charAt(i))
     return out
   }
 
@@ -253,7 +251,7 @@ Item {
             text: "Configure: omarchy bar set io.github.martiyanov.lmon style blocks"
             readOnly: true
             selectByMouse: true
-            wrapMode: TextEdit.WrapAnywhere
+            wrapMode: TextEdit.WordWrap
             color: "#7f9185"
             selectionColor: "#355b43"
             selectedTextColor: "#d9e6dc"
