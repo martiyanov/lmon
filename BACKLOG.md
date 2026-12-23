@@ -10,7 +10,7 @@
 
 ## Продукт / UI
 
-- [ ] **macOS: первый GitHub Release `lmon-mac` — до Mac App Store.**
+- [x] **macOS: первый GitHub Release `lmon-mac` — до Mac App Store.** *(сделано 23.12.2026: https://github.com/martiyanov/lmon-mac/releases/tag/v0.1.0)*
   *(владелец, 23.12.2026: сначала GitHub-релиз, потом магазин)*
   Локальный репозиторий `/Users/a123/Проекты/lmon-mac` уже содержит MVP:
   SwiftUI menu bar, единый tooltip, попап-мини-lmon, Settings, universal
@@ -48,7 +48,7 @@
   и выложить Windows-версию.
 
 
-- [ ] **Сайт: рассказать о macOS-приложении после релиза.** *(владелец, 23.12.2026)*
+- [x] **Сайт: рассказать о macOS-приложении после релиза.** *(сделано 23.12.2026: секция #macos на RU/EN, задеплоено на VDS)* *(владелец, 23.12.2026)*
   Не анонсировать раньше, чем появится скачиваемый GitHub Release. После
   релиза macOS-версии добавить на `lmon.martiyanov.com` (RU и EN) заметный
   блок про menu bar-приложение: короткое описание, скриншоты меню-бара и
@@ -122,6 +122,10 @@
 - [ ] **B3: GetBestRoute2 на Windows** — выбор шлюза при нескольких
   маршрутах; делать только при подтверждённом реальном кейсе.
 - [ ] **Windows: тесты на WIN10-GATE и WIN11-GATE (pole, KVM/QEMU).**
+  **MVP:** локальный `/Users/a123/Проекты/lmon-windows` (WinForms, `csc.exe`)
+  — tray-иконка NCM, bottom-up, единый tooltip, попап, embedded lmon; живые
+  тесты на WIN10, snapshot на WIN11. Осталось: per-app pin на Win10,
+  релиз и документация; см. `README.md` в lmon-windows.
   Стенды созданы 23.12.2026 и доступны с Mac: `ssh win10` — Windows 10
   Home x64 22H2 (19045.3803); `ssh win11` — Windows 11 Home x64 24H2
   (26100.4349). QEMU/KVM на `pole` (192.168.1.40), 4 vCPU / 4 ГБ RAM.
