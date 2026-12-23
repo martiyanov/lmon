@@ -1,6 +1,6 @@
 pkgbase = lmon-bin
 	pkgdesc = Minimal terminal system monitor: network, CPU, memory, temperature and disk
-	pkgver = 1.57.3
+	pkgver = 1.57.4
 	pkgrel = 1
 	url = https://github.com/martiyanov/lmon
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = lmon-bin
 	provides = lmon
 	options = !strip
 	options = !debug
-	source_x86_64 = lmon-1.57.3-linux-amd64.tar.gz::https://github.com/martiyanov/lmon/releases/download/v1.57.3/lmon_linux_amd64.tar.gz
-	sha256sums_x86_64 = cd02af503391aea1ffc0a082e45958447baa4639c5f98073fb947da4c3afcd50
-	source_aarch64 = lmon-1.57.3-linux-arm64.tar.gz::https://github.com/martiyanov/lmon/releases/download/v1.57.3/lmon_linux_arm64.tar.gz
-	sha256sums_aarch64 = 7cb1c081c0fb2924e047fd893cb8afd265e915a761c09d793296fc5edfe1784f
+	source_x86_64 = lmon-1.57.4-linux-amd64.tar.gz::https://github.com/martiyanov/lmon/releases/download/v1.57.4/lmon_linux_amd64.tar.gz
+	sha256sums_x86_64 = 2664d5831d8cd987d92c082aa6088af6f8169da05233474c4e321f62ff2c21bd
+	source_aarch64 = lmon-1.57.4-linux-arm64.tar.gz::https://github.com/martiyanov/lmon/releases/download/v1.57.4/lmon_linux_arm64.tar.gz
+	sha256sums_aarch64 = 4dbf66f2327e362d67bbfe319fad15b87c60e2034d3e13edab804a85cf6b2a0f
 
 pkgname = lmon-bin

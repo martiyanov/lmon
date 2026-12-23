@@ -1,5 +1,5 @@
 Name:           lmon
-Version:        1.57.3
+Version:        1.57.4
 Release:        1%{?dist}
 Summary:        Minimal terminal system monitor
 License:        MIT
@@ -32,6 +32,9 @@ install -Dpm0755 lmon %{buildroot}%{_bindir}/lmon
 %{_bindir}/lmon
 
 %changelog
+* Wed Dec 23 2026 martiyanov <martiyanov@gmail.com> - 1.57.4-1
+- Matrix: fill all columns, freeze glyphs per sample.
+
 * Wed Dec 23 2026 martiyanov <martiyanov@gmail.com> - 1.57.3-1
 - Linux: accurate first CPU sample for --once (250 ms delta).
 
