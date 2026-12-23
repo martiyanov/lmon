@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lmon — показатели компьютера в одной строке</title>
-<meta name="description" content="lmon показывает сеть, процессор, память, температуру и диск в терминале, строке меню macOS и на панели задач Windows. Бесплатно, с открытым кодом, без телеметрии.">
+<meta name="description" content="lmon показывает сеть, процессор, память, температуру и диск в терминале, строке меню macOS и на панели задач Windows. Бесплатная утилита с открытым исходным кодом по лицензии MIT.">
 <link rel="canonical" href="https://lmon.martiyanov.com/">
 <link rel="alternate" hreflang="ru" href="https://lmon.martiyanov.com/">
 <link rel="alternate" hreflang="en" href="https://lmon.martiyanov.com/en/">
@@ -18,17 +18,17 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://lmon.martiyanov.com/">
 <meta property="og:title" content="lmon — показатели компьютера в одной строке">
-<meta property="og:description" content="lmon показывает сеть, процессор, память, температуру и диск в терминале, строке меню macOS и на панели задач Windows. Бесплатно, с открытым кодом, без телеметрии.">
+<meta property="og:description" content="lmon показывает сеть, процессор, память, температуру и диск в терминале, строке меню macOS и на панели задач Windows. Бесплатная утилита с открытым исходным кодом по лицензии MIT.">
 <meta property="og:image" content="https://lmon.martiyanov.com/assets/img/og.png">
 <meta property="og:image:alt" content="lmon — показатели компьютера">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="lmon — показатели компьютера в одной строке">
-<meta name="twitter:description" content="lmon показывает сеть, процессор, память, температуру и диск в терминале, строке меню macOS и на панели задач Windows. Бесплатно, с открытым кодом, без телеметрии.">
+<meta name="twitter:description" content="lmon показывает сеть, процессор, память, температуру и диск в терминале, строке меню macOS и на панели задач Windows. Бесплатная утилита с открытым исходным кодом по лицензии MIT.">
 <meta name="twitter:image" content="https://lmon.martiyanov.com/assets/img/og.png">
 <meta name="google-site-verification" content="CVZHTLVwa7RO7exBkYoDkDrB0W9i4xlwwCCE9oTEMdk" />
 <meta name="msvalidate.01" content="8B7FB3EC596461F8845664FC7CC901B8" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/minimal.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -100,12 +100,12 @@
 <a class="skip-link" href="#main">К содержанию</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">lmon</a>
-    <nav class="site-nav" aria-label="Разделы"><a href="#why">Зачем</a><a href="#modes">Виды</a><a href="#surfaces">Где работает</a><a href="#macos">macOS</a><a href="#windows">Windows</a><a href="#install">Установка</a></nav>
+    <a class="brand" href="/"><img src="/favicon.svg" width="24" height="24" alt="">lmon</a>
+    <nav class="site-nav" aria-label="Разделы"><a href="#modes">Виды</a><a href="#metrics">Показатели</a><a href="#install">Установка</a></nav>
     <div class="header-actions">
       <a class="gh" href="https://github.com/martiyanov/lmon">GitHub ↗</a>
       <a class="lang" href="/en/" lang="en">EN</a>
-      <a class="button button--solid button--small" href="/donate/">Поддержать</a>
+      <a class="support-link" href="/donate/">Поддержать</a>
     </div>
   </div>
 </header>
@@ -113,121 +113,64 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">lmon · v1.57.3</p>
-      <h1>Один взгляд —<br><em>и всё понятно.</em></h1>
-      <p class="hero-lede">lmon показывает, всё ли в порядке с компьютером: сеть, процессор, память, температуру и диск. В терминале или в строке меню — одна строка. Цвет сразу говорит о главном, цифры — если нужно точнее.</p>
-      <div class="hero-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.3">Скачать lmon 1.57.3 <span aria-hidden="true">↓</span></a><a class="button" href="#install">Установить <span aria-hidden="true">→</span></a></div>
+      <p class="eyebrow">lmon 1.57.3</p>
+      <h1>Показатели компьютера<br>в одной строке</h1>
+      <p class="hero-lede">Сеть, процессор, память, температура и диск — в терминале, строке меню macOS или на панели задач Windows. Бесплатно. Исходный код открыт.</p>
+      <div class="hero-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.3">Скачать</a><a class="button" href="#install">Установка</a></div>
       <ul class="hero-meta"><li>macOS</li><li>Linux</li><li>Windows</li><li>MIT</li></ul>
     </div>
     <div class="hero-visual">
       <figure class="shot">
-        <span class="shot-badge" aria-hidden="true">раз в секунду</span>
-        <img src="/assets/img/screenshot-hybrid.png" width="309" height="310" alt="Окно терминала lmon --hybrid --cpu: цветные столбцы сети, нагрузки, памяти и температуры">
-        <figcaption><span>настоящий вывод lmon</span><span>lmon --hybrid --cpu</span></figcaption>
+        <img src="/assets/img/screenshot-hybrid.png" width="404" height="274" alt="Окно терминала lmon --hybrid: цветные столбцы сети, нагрузки, памяти и температуры">
+        <figcaption><span>lmon в терминале</span><span>режим --hybrid</span></figcaption>
       </figure>
     </div>
   </div>
 </section>
-<div class="tape" aria-hidden="true"><div class="tape-track"><div class="tape-line">ЦВЕТ → ФОРМА → ЦИФРЫ <span>·</span> СВОИ ПОКАЗАТЕЛИ <span>·</span> СВОЙ ПОРЯДОК <span>·</span> ОДИН ВЗГЛЯД <span>·</span> MIT <span>·</span> </div><div class="tape-line">ЦВЕТ → ФОРМА → ЦИФРЫ <span>·</span> СВОИ ПОКАЗАТЕЛИ <span>·</span> СВОЙ ПОРЯДОК <span>·</span> ОДИН ВЗГЛЯД <span>·</span> MIT <span>·</span> </div></div></div>
-
-<section class="section" id="why">
+<section class="section" id="modes">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-index">01 / зачем</span>
-      <div><h2 class="section-title">Без графиков —<br><em>сразу видно.</em></h2><p class="section-lede">lmon показывает состояние компьютера в одной строке. Цвет сразу говорит, всё ли в порядке. Цифры можно посмотреть, если понадобятся.</p></div>
-    </div>
-    <dl class="numbers" aria-label="lmon в четырёх числах">
-  <div class="number"><dt>1</dt><dd>строка на весь статус</dd></div>
-  <div class="number"><dt>1 с</dt><dd>между обновлениями</dd></div>
-  <div class="number"><dt>≈1 МБ</dt><dd>один файл без зависимостей</dd></div>
-  <div class="number"><dt>0</dt><dd>фоновых служб и сбора статистики</dd></div>
-</dl>
-    <div class="dark-panel">
-      <p class="eyebrow">как это устроено</p>
-      <div class="principles" style="margin-top:24px">
-        <article class="principle"><span class="n">01 / простота</span><h3>Один файл.</h3><p>Около 1 МБ, без зависимостей, фоновых служб и базы данных. lmon — небольшая утилита, а не система мониторинга.</p></article>
-        <article class="principle"><span class="n">02 / цвет</span><h3>Цвет вместо цифр.</h3><p>Зелёный — всё в порядке, жёлтый — стоит присмотреться, красный — пора разбираться. Цифры есть в подсказке при наведении.</p></article>
-        <article class="principle"><span class="n">03 / честность</span><h3>Не измерено — не показано.</h3><p>Если датчика нет, вместо числа будет точка. Если система не умеет такое измерять, столбец просто скрывается.</p></article>
-      </div>
-      <div class="manifesto">
-        <blockquote>«Запустил в углу экрана — и <em>боковым зрением</em> видишь, всё ли в порядке».</blockquote>
-        <div class="manifesto-trail"><p>Графиков, истории, аккаунта и облака здесь нет. lmon намеренно маленький и делает одну работу.</p><ul class="trail"><li>без телеметрии</li><li>без подписки</li><li>MIT</li></ul></div>
-      </div>
-    </div>
-  </div>
-</section><section class="section" id="modes">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-index">02 / виды</span>
-      <div><h2 class="section-title">Одна программа —<br><em>шесть видов.</em></h2><p class="section-lede">По умолчанию lmon показывает цифры. Можно оставить только цвет, убрать подписи, включить компактный вид или матрицу. Показатели при этом не меняются.</p></div>
+      <h2 class="section-title">Виды вывода</h2>
+      <p class="section-lede">Режим выбирается при запуске. Показатели и их порядок при этом не меняются.</p>
     </div>
     <div class="modes-layout">
-      <div class="mode-tabs" role="tablist" aria-label="Режимы вывода lmon"><button class="mode-tab" type="button" role="tab" id="tab-digits" aria-controls="panel-digits" aria-selected="true" data-mode="digits"><span>lmon<small>Цифры и цвет состояния</small></span></button><button class="mode-tab" type="button" role="tab" id="tab-bars" aria-controls="panel-bars" aria-selected="false" data-mode="bars"><span>lmon --bars<small>Только цвет, без цифр</small></span></button><button class="mode-tab" type="button" role="tab" id="tab-hybrid" aria-controls="panel-hybrid" aria-selected="false" data-mode="hybrid"><span>lmon --hybrid<small>Цифры на цветном фоне</small></span></button><button class="mode-tab" type="button" role="tab" id="tab-compact" aria-controls="panel-compact" aria-selected="false" data-mode="compact"><span>lmon --compact<small>Минимум места</small></span></button><button class="mode-tab" type="button" role="tab" id="tab-matrix" aria-controls="panel-matrix" aria-selected="false" data-mode="matrix"><span>lmon --matrix<small>Катакана, цифры и латиница</small></span></button><button class="mode-tab" type="button" role="tab" id="tab-rain" aria-controls="panel-rain" aria-selected="false" data-mode="rain"><span>lmon --rain --matrix<small>Знаки падают вниз</small></span></button></div>
-      <div class="mode-stage"><div class="mode-panels"><figure class="mode-panel is-active" role="tabpanel" id="panel-digits" aria-labelledby="tab-digits" data-panel="digits"><img src="/assets/img/screenshot-digits.png" width="309" height="310" alt="lmon: цифры и цвет состояния" loading="eager"><figcaption><b>lmon</b><span>Цифры и цвет состояния</span></figcaption></figure><figure class="mode-panel" role="tabpanel" id="panel-bars" aria-labelledby="tab-bars" data-panel="bars"><img src="/assets/img/screenshot-blocks.png" width="309" height="310" alt="lmon --bars: цветные блоки без цифр" loading="lazy"><figcaption><b>lmon --bars</b><span>Только цвет, без цифр</span></figcaption></figure><figure class="mode-panel" role="tabpanel" id="panel-hybrid" aria-labelledby="tab-hybrid" data-panel="hybrid"><img src="/assets/img/screenshot-hybrid.png" width="309" height="310" alt="lmon --hybrid: цифры на цветном фоне" loading="lazy"><figcaption><b>lmon --hybrid</b><span>Цифры на цветном фоне</span></figcaption></figure><figure class="mode-panel" role="tabpanel" id="panel-compact" aria-labelledby="tab-compact" data-panel="compact"><img src="/assets/img/screenshot-compact.png" width="309" height="310" alt="lmon --compact: компактные цветные ячейки" loading="lazy"><figcaption><b>lmon --compact</b><span>Минимум места</span></figcaption></figure><figure class="mode-panel" role="tabpanel" id="panel-matrix" aria-labelledby="tab-matrix" data-panel="matrix"><img src="/assets/img/screenshot-matrix.png" width="309" height="310" alt="lmon --matrix: матричный вывод" loading="lazy"><figcaption><b>lmon --matrix</b><span>Катакана, цифры и латиница</span></figcaption></figure><figure class="mode-panel" role="tabpanel" id="panel-rain" aria-labelledby="tab-rain" data-panel="rain"><img src="/assets/img/screenshot-rain.png" width="309" height="310" alt="lmon --rain --matrix: падающая матрица" loading="lazy"><figcaption><b>lmon --rain --matrix</b><span>Знаки падают вниз</span></figcaption></figure></div><div class="mode-autoplay-row"><button class="mode-autoplay" type="button" data-mode-autoplay data-label-pause="Пауза" data-label-play="Включить автопоказ" aria-pressed="false">Пауза</button><span class="mode-autoplay-hint">Кадры меняются сами. Наведите курсор, чтобы остановить.</span></div><p class="mode-note">Все виды включаются параметром запуска. Полный список — в <code>lmon --help</code>. На скриншотах — настоящий вывод lmon.</p></div>
+      <div class="mode-tabs" role="tablist" aria-label="Режимы вывода lmon"><button class="mode-tab" type="button" role="tab" id="tab-digits" aria-controls="panel-digits" aria-selected="true" data-mode="digits">lmon --plain<small>Цифры без цветного фона</small></button><button class="mode-tab" type="button" role="tab" id="tab-bars" aria-controls="panel-bars" aria-selected="false" data-mode="bars">lmon --bars<small>Цветные шкалы без цифр</small></button><button class="mode-tab" type="button" role="tab" id="tab-hybrid" aria-controls="panel-hybrid" aria-selected="false" data-mode="hybrid">lmon --hybrid<small>Цифры на цветном фоне</small></button><button class="mode-tab" type="button" role="tab" id="tab-compact" aria-controls="panel-compact" aria-selected="false" data-mode="compact">lmon --compact<small>Минимум места</small></button><button class="mode-tab" type="button" role="tab" id="tab-matrix" aria-controls="panel-matrix" aria-selected="false" data-mode="matrix">lmon --matrix<small>Символы катаканы, цифры и латинские буквы</small></button><button class="mode-tab" type="button" role="tab" id="tab-rain" aria-controls="panel-rain" aria-selected="false" data-mode="rain">lmon --rain --matrix<small>Падающие символы</small></button></div>
+      <div class="mode-stage"><div class="mode-panels"><figure class="mode-panel is-active" role="tabpanel" id="panel-digits" aria-labelledby="tab-digits" data-panel="digits"><img src="/assets/img/screenshot-digits.png" width="404" height="274" alt="lmon --plain: цифры без цветного фона" loading="eager"><figcaption><b>lmon --plain</b><span>Цифры без цветного фона</span></figcaption></figure><figure class="mode-panel" role="tabpanel" id="panel-bars" aria-labelledby="tab-bars" data-panel="bars"><img src="/assets/img/screenshot-blocks.png" width="404" height="274" alt="lmon --bars: цветные шкалы без цифр" loading="lazy"><figcaption><b>lmon --bars</b><span>Цветные шкалы без цифр</span></figcaption></figure><figure class="mode-panel" role="tabpanel" id="panel-hybrid" aria-labelledby="tab-hybrid" data-panel="hybrid"><img src="/assets/img/screenshot-hybrid.png" width="404" height="274" alt="lmon --hybrid: цифры на цветном фоне" loading="lazy"><figcaption><b>lmon --hybrid</b><span>Цифры на цветном фоне</span></figcaption></figure><figure class="mode-panel" role="tabpanel" id="panel-compact" aria-labelledby="tab-compact" data-panel="compact"><img src="/assets/img/screenshot-compact.png" width="404" height="274" alt="lmon --compact: компактные цветные ячейки" loading="lazy"><figcaption><b>lmon --compact</b><span>Минимум места</span></figcaption></figure><figure class="mode-panel" role="tabpanel" id="panel-matrix" aria-labelledby="tab-matrix" data-panel="matrix"><img src="/assets/img/screenshot-matrix.png" width="404" height="274" alt="lmon --matrix: матричный вывод" loading="lazy"><figcaption><b>lmon --matrix</b><span>Символы катаканы, цифры и латинские буквы</span></figcaption></figure><figure class="mode-panel" role="tabpanel" id="panel-rain" aria-labelledby="tab-rain" data-panel="rain"><img src="/assets/img/screenshot-rain.png" width="404" height="274" alt="lmon --rain --matrix: падающая матрица" loading="lazy"><figcaption><b>lmon --rain --matrix</b><span>Падающие символы</span></figcaption></figure></div><div class="mode-autoplay-row"><button class="mode-autoplay" type="button" data-mode-autoplay data-label-pause="Пауза" data-label-play="Включить автопоказ" aria-pressed="false">Пауза</button><span class="mode-autoplay-hint">Скриншоты сменяются автоматически. Наведите на них курсор, чтобы остановить смену.</span></div><p class="mode-note">Все параметры — в <code>lmon --help</code>.</p></div>
     </div>
   </div>
-</section><section class="section" id="surfaces">
+</section><section class="section" id="metrics">
   <div class="wrap">
-    <div class="section-head">
-      <span class="section-index">03 / где работает</span>
-      <div><h2 class="section-title">Тот же lmon —<br><em>в разных местах.</em></h2><p class="section-lede">lmon можно запустить в терминале, добавить в tmux или Omarchy, поставить приложением на macOS или Windows. Везде — одни и те же данные, меняется только место.</p></div>
-    </div>
-    <div class="surfaces">
-      <article class="surface"><span class="state state--live">v1.57.3</span><h3>Терминал</h3><p>Версия для терминала на macOS, Linux и Windows. Цвет, цифры, профили, вывод в JSON и код возврата для скриптов.</p><a class="arrow" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.3">Релиз</a></article>
-      <article class="surface"><span class="state state--live">TPM</span><h3>tmux</h3><p>Всплывающее окно по сочетанию <code>prefix + l</code>. При желании можно добавить сегмент в строку состояния. Внутри — тот же lmon.</p><a class="arrow" href="https://github.com/martiyanov/lmon-tmux">lmon-tmux</a></article>
-      <article class="surface surface--omarchy"><span class="state state--live">Виджет</span><h3>Omarchy</h3><img src="/assets/img/omarchy-preview.png" width="1080" height="650" alt="Превью lmon для Omarchy: настраиваемые индикаторы и попап" loading="lazy"><p>Настраиваемые показатели в строке Omarchy. По умолчанию две шкалы, остальные можно добавить. При наведении — цифры, по клику — небольшое окно.</p><a class="arrow" href="https://plugins.omarchy.org/plugin.html?id=io.github.martiyanov.lmon">Omarchy Marketplace</a></article>
-    </div>
-    <div class="roadmap">
-      <span class="label">дальше</span>
-      <div class="road-item"><h3>Windows · установщик</h3><p>Пробная версия уже выложена. Дальше — установщик, подпись и автообновление.</p><span class="state state--soon">предпросмотр</span></div>
-      <div class="road-item"><h3>macOS · Mac App Store</h3><p>Версия 1.0 отправлена на проверку Apple 23 декабря 2026.</p><span class="state state--soon">на проверке</span></div>
-    </div>
+    <div class="section-head"><h2 class="section-title">Что показывает</h2><p class="section-lede">Набор и порядок колонок можно менять.</p></div>
+    <dl class="metric-grid" aria-label="Показатели lmon"><div class="metric-row"><dt>NET</dt><dd>Задержка до 8.8.8.8, мс</dd></div><div class="metric-row"><dt>GTW</dt><dd>Задержка до шлюза, мс</dd></div><div class="metric-row"><dt>CPU</dt><dd>Загрузка процессора, %</dd></div><div class="metric-row"><dt>RUN</dt><dd>Сколько задач в среднем ждут процессор</dd></div><div class="metric-row"><dt>MEM</dt><dd>Занятая память, %</dd></div><div class="metric-row"><dt>C°</dt><dd>Температура процессора, °C</dd></div><div class="metric-row"><dt>DSK</dt><dd>Занятость диска, %</dd></div><div class="metric-row"><dt>SWP</dt><dd>Занятость файла подкачки, %</dd></div></dl>
+    <p class="metric-note">Зелёный — в норме. Жёлтый — стоит проверить. Красный — выше порога. Точка вместо числа — показатель недоступен. Три точки — нет ответа.</p>
   </div>
-</section><section class="section" id="macos">
+</section><section class="section" id="apps">
   <div class="wrap">
-    <div class="section-head">
-      <span class="section-index">04 / macos</span>
-      <div><h2 class="section-title">Тот же lmon —<br><em>в строке меню.</em></h2><p class="section-lede">Приложение для macOS показывает выбранные показатели в строке меню. Наведите курсор, чтобы увидеть все значения. Щёлкните, чтобы открыть небольшое окно lmon. Внутри уже есть lmon.</p></div>
+    <div class="section-head"><h2 class="section-title">Приложения</h2><p class="section-lede">Помимо терминальной версии, есть приложения lmon для macOS и Windows.</p></div>
+    <div class="apps-grid">
+      <article class="app-card" id="macos">
+        <h3>macOS</h3>
+        <p>Показатели в строке меню. Наведите курсор — увидите значения. Нажмите — откроются окно lmon и настройки.</p>
+        <p class="app-meta">0.1.0 · macOS 14+ · Apple Silicon и Intel</p>
+        <p class="app-note">Версия для Mac App Store сейчас проходит проверку Apple. Температура процессора в ней недоступна: macOS ограничивает доступ к датчику.</p>
+        <p class="app-actions"><a href="https://github.com/martiyanov/lmon-mac/releases/tag/v0.1.0">Скачать</a><a href="https://github.com/martiyanov/lmon-mac">Инструкция</a></p>
+      </article>
+      <article class="app-card" id="windows">
+        <h3>Windows</h3>
+        <p>Windows 11: шкалы в панели задач рядом с погодой. Windows 10: те же шкалы в области уведомлений. Наведите курсор — увидите значения. Нажмите, чтобы открыть окно lmon, перейти к настройкам или запустить терминальную версию.</p>
+        <p class="app-meta">0.1.0 · Windows 10 и 11</p>
+        <p class="app-note">Сборка не подписана — Windows может показать предупреждение. После обновления Windows виджет в панели задач может перестать работать.</p>
+        <p class="app-actions"><a href="https://github.com/martiyanov/lmon-windows/releases/tag/v0.1.0">Скачать</a><a href="https://github.com/martiyanov/lmon-windows">Инструкция</a></p>
+      </article>
     </div>
-    <div class="macos-release">
-      <figure class="macos-shot"><img src="/assets/img/macos-popup.png" width="720" height="714" loading="lazy" alt="Попап lmon для macOS: одна колонка показателей, восемь сегментов, цвет и цифры"></figure>
-      <div class="macos-copy">
-        <span class="state state--live">v0.1.0 · релиз на GitHub</span>
-        <h3>lmon в строке меню</h3>
-        <p>Пять сегментов на показатель, одна подсказка при наведении и подробности по клику. Показатели и их порядок можно выбрать в настройках.</p>
-        <ul><li>macOS 14+ · Apple Silicon и Intel</li><li>lmon 1.57.3 уже внутри</li><li>бесплатно, MIT, открытый код</li></ul>
-        <div class="macos-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon-mac/releases/download/v0.1.0/lmon-0.1.0-macOS-universal.zip">Скачать для macOS <span aria-hidden="true">↓</span></a><a class="button button--ghost" href="https://github.com/martiyanov/lmon-mac/releases/tag/v0.1.0">Что нового</a></div>
-        <p class="macos-note">Первая сборка подписана локально и пока не проверена Apple. При первом запуске macOS может попросить подтвердить открытие. Инструкция — в <a href="https://github.com/martiyanov/lmon-mac#install-from-github-release">README</a>. Версия для Mac App Store сейчас проходит проверку Apple.</p>
-      </div>
-    </div>
-  </div>
-</section><section class="section" id="windows">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-index">05 / windows</span>
-      <div><h2 class="section-title">Тот же lmon —<br><em>и в Windows.</em></h2><p class="section-lede">В Windows 11 шкалы стоят в панели задач, рядом с погодой. В Windows 10 они находятся в области уведомлений. На панели — только цвет и форма, а цифры и подробности — в подсказке и небольшом окне.</p></div>
-    </div>
-    <div class="macos-release windows-release">
-      <figure class="macos-shot"><img src="/assets/img/windows-taskbar.png" width="1920" height="105" loading="lazy" alt="Шкалы lmon в панели задач Windows 11 рядом с погодой"></figure>
-      <div class="macos-copy">
-        <span class="state state--live">v0.1.0 · релиз на GitHub</span>
-        <h3>lmon для Windows</h3>
-        <p>Windows 11: виджет в панели задач, без цифр и подписей. Windows 10: он же в области уведомлений. При наведении появляется подсказка со значениями, по клику — небольшое окно lmon: настройки, все показатели и кнопка запуска терминала.</p>
-        <ul><li>Windows 11 · виджет панели задач</li><li>Windows 10 · область уведомлений</li><li>lmon 1.57.3 уже внутри</li></ul>
-        <div class="macos-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon-windows/releases/download/v0.1.0/lmon-windows-0.1.0.zip">Скачать для Windows <span aria-hidden="true">↓</span></a><a class="button button--ghost" href="https://github.com/martiyanov/lmon-windows/releases/tag/v0.1.0">Что нового</a></div>
-        <p class="macos-note">Ранняя версия: сборка не подписана, поэтому SmartScreen может показать предупреждение. Виджет для Windows 11 использует открытую библиотеку Deskband11Lib и недокументированную возможность панели задач — после обновления Windows он может перестать работать. Инструкция — в <a href="https://github.com/martiyanov/lmon-windows#readme">README</a>.</p>
-      </div>
-    </div>
+    <p class="also">Ещё: <a href="https://github.com/martiyanov/lmon-tmux">tmux</a> — окно открывается сочетанием <code>prefix + l</code>; <a href="https://plugins.omarchy.org/plugin.html?id=io.github.martiyanov.lmon">Omarchy</a> — виджет в строке состояния.</p>
   </div>
 </section><section class="section" id="install">
   <div class="wrap">
-    <div class="section-head">
-      <span class="section-index">06 / установка</span>
-      <div><h2 class="section-title">Как установить<br><em>lmon.</em></h2><p class="section-lede">lmon — одна программа. Выберите систему; другие способы установки, ARM-сборки и Ubuntu PPA — в README.</p></div>
-    </div>
+    <div class="section-head"><h2 class="section-title">Установка</h2><p class="section-lede">Выберите систему. Другие способы, ARM-сборки и Ubuntu PPA — в <a href="https://github.com/martiyanov/lmon/blob/main/README.ru.md">README</a>.</p></div>
     <div class="install-grid">
       <article class="install-card"><div class="install-top"><h3>macOS</h3><span class="via">Homebrew</span></div><pre><code id="cmd-macos">brew install martiyanov/tap/lmon</code></pre><div class="install-foot"><button class="copy" type="button" data-copy="cmd-macos" data-copied="Скопировано">Копировать</button><small>Intel и Apple Silicon</small></div></article>
-      <article class="install-card"><div class="install-top"><h3>Linux</h3><span class="via">Debian / Ubuntu</span></div><pre><code id="cmd-deb">curl -fsSLO https://github.com/martiyanov/lmon/releases/latest/download/lmon_amd64.deb
+      <article class="install-card"><div class="install-top"><h3>Linux</h3><span class="via">Debian и Ubuntu</span></div><pre><code id="cmd-deb">curl -fsSLO https://github.com/martiyanov/lmon/releases/latest/download/lmon_amd64.deb
 sudo dpkg -i lmon_amd64.deb</code></pre><div class="install-foot"><button class="copy" type="button" data-copy="cmd-deb" data-copied="Скопировано">Копировать</button><small>Пакет .deb для amd64</small></div></article>
       <article class="install-card"><div class="install-top"><h3>Fedora</h3><span class="via">COPR · 44/45</span></div><pre><code id="cmd-fedora">sudo dnf copr enable stef2k/lmon
 sudo dnf install lmon</code></pre><div class="install-foot"><button class="copy" type="button" data-copy="cmd-fedora" data-copied="Скопировано">Копировать</button><small>x86_64 и aarch64</small></div></article>
@@ -239,22 +182,15 @@ curl.exe -fsSL -o "$tmp\lmon.zip" "https://github.com/martiyanov/lmon/releases/l
 Expand-Archive -Path "$tmp\lmon.zip" -DestinationPath $tmp -Force
 Move-Item -Force "$tmp\lmon.exe" "$env:LOCALAPPDATA\Microsoft\WindowsApps\lmon.exe"
 lmon --version</code></pre></details><div class="install-foot"><small>Цвета лучше видны в Windows Terminal</small></div></article>
-      <article class="install-card"><div class="install-top"><h3>tmux</h3><span class="via">TPM</span></div><pre><code id="cmd-tmux">set -g @plugin 'martiyanov/lmon-tmux'</code></pre><div class="install-foot"><button class="copy" type="button" data-copy="cmd-tmux" data-copied="Скопировано">Копировать</button><small>Окно по prefix + l · <code>@lmon-status 'on'</code> — сегмент в строке состояния</small></div></article>
-      <article class="install-card"><div class="install-top"><h3>Omarchy</h3><span class="via">Плагин Omarchy</span></div><pre><code id="cmd-omarchy">omarchy plugin add https://github.com/martiyanov/omarchy-lmon.git --enable</code></pre><div class="install-foot"><button class="copy" type="button" data-copy="cmd-omarchy" data-copied="Скопировано">Копировать</button><small>Нужен установленный lmon</small></div></article>
     </div>
-    <p class="install-more">Другие системы, ARM-сборки и Ubuntu PPA — в <a href="https://github.com/martiyanov/lmon/blob/main/README.ru.md">README</a>. Всё бесплатно, исходный код открыт.</p>
-    <div class="quick-lines"><h3>Первые команды</h3><ul><li><span>$</span> lmon</li><li><span>$</span> lmon --bars</li><li><span>$</span> lmon --once --json</li></ul></div>
+    <p class="install-more">Дополнительно: <a href="https://github.com/martiyanov/lmon-tmux">tmux-плагин</a> и <a href="https://plugins.omarchy.org/plugin.html?id=io.github.martiyanov.lmon">виджет для Omarchy</a>. </p>
   </div>
 </section>
 </main>
-<footer class="site-footer"><div class="wrap">
-  <div class="footer-grid">
-    <div><a class="footer-brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">lmon</a><p class="footer-tag">Один взгляд — и всё понятно. Бесплатно, с открытым кодом, без сбора статистики.</p></div>
-    <div><h2 class="footer-head">Разделы</h2><ul class="footer-links"><li><a href="#modes">Виды</a></li><li><a href="#surfaces">Где работает</a></li><li><a href="#macos">macOS</a></li><li><a href="#windows">Windows</a></li><li><a href="#install">Установка</a></li></ul></div>
-    <div><h2 class="footer-head">Код</h2><ul class="footer-links"><li><a href="https://github.com/martiyanov/lmon">GitHub</a></li><li><a href="https://github.com/martiyanov/lmon/releases">Релизы</a></li><li><a href="https://github.com/martiyanov/lmon/blob/main/README.ru.md">README</a></li></ul></div>
-    <div><h2 class="footer-head">Другое</h2><ul class="footer-links"><li><a href="/donate/">Поддержать lmon</a></li><li><a href="/privacy/">Конфиденциальность</a></li><li><a href="https://github.com/martiyanov/lmon-tmux">Плагин для tmux</a></li><li><a href="/en/" lang="en">English</a></li></ul></div>
-  </div>
-  <div class="footer-bottom"><span>© 2026 martiyanov · MIT</span><span>macOS · Linux · Windows</span></div>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <a class="footer-brand" href="/"><img src="/favicon.svg" width="22" height="22" alt="">lmon</a>
+  <nav class="footer-links" aria-label="Ссылки в подвале"><a href="#modes">Виды</a><a href="#install">Установка</a><a href="https://github.com/martiyanov/lmon">GitHub</a><a href="https://github.com/martiyanov/lmon/blob/main/README.ru.md">README</a><a href="/donate/">Поддержать</a><a href="/privacy/">Конфиденциальность</a><a href="/en/" lang="en">English</a></nav>
+  <span class="footer-copy">© 2026 martiyanov · MIT</span>
 </div></footer>
 <script src="/assets/site.js"></script>
 </body>

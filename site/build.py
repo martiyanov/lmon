@@ -1,6 +1,7 @@
 """Build the lmon site (RU + EN). Run: python3 build.py"""
 from pathlib import Path
 import json
+import minimal_home
 
 ROOT = Path(__file__).resolve().parent
 DOMAIN = "https://lmon.martiyanov.com"
@@ -62,7 +63,7 @@ def head(lang, title, desc, path, graph_desc, page_type="website"):
 <meta name="google-site-verification" content="CVZHTLVwa7RO7exBkYoDkDrB0W9i4xlwwCCE9oTEMdk" />
 <meta name="msvalidate.01" content="8B7FB3EC596461F8845664FC7CC901B8" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/minimal.css">
 <script>document.documentElement.classList.add('js')</script>
 {ldblock}{METRIKA}
 </head>
@@ -74,25 +75,24 @@ def head(lang, title, desc, path, graph_desc, page_type="website"):
 def header(lang):
     ru = lang == "ru"
     home = "/" if ru else "/en/"
-    pre = "" if ru else "/"
-    tr = {
-        "ru": dict(nav=[("why", "Зачем"), ("modes", "Виды"), ("surfaces", "Где работает"), ("macos", "macOS"), ("windows", "Windows"), ("install", "Установка")], gh="GitHub ↗", lang="EN", langhref="/en/", langcode="en", support="Поддержать", supporthref="/donate/"),
-        "en": dict(nav=[("why", "Why"), ("modes", "Modes"), ("surfaces", "Surfaces"), ("macos", "macOS"), ("windows", "Windows"), ("install", "Install")], gh="GitHub ↗", lang="RU", langhref="/", langcode="ru", support="Support", supporthref="/en/donate/"),
-    }[lang]
-    nav = "".join(f'<a href="{pre}#{k}">{v}</a>' for k, v in tr["nav"])
+    if ru:
+        nav = '<a href="#modes">Виды</a><a href="#metrics">Показатели</a><a href="#install">Установка</a>'
+        gh = "GitHub ↗"; lang_label = "EN"; lang_href = "/en/"; lang_code = "en"; support = "Поддержать"; support_href = "/donate/"
+    else:
+        nav = '<a href="#modes">Modes</a><a href="#metrics">Metrics</a><a href="#install">Install</a>'
+        gh = "GitHub ↗"; lang_label = "RU"; lang_href = "/"; lang_code = "ru"; support = "Support"; support_href = "/en/donate/"
     return f'''<header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{home}"><img src="/favicon.svg" width="30" height="30" alt="">lmon</a>
+    <a class="brand" href="{home}"><img src="/favicon.svg" width="24" height="24" alt="">lmon</a>
     <nav class="site-nav" aria-label="{'Разделы' if ru else 'Sections'}">{nav}</nav>
     <div class="header-actions">
-      <a class="gh" href="https://github.com/martiyanov/lmon">{tr['gh']}</a>
-      <a class="lang" href="{tr['langhref']}" lang="{tr['langcode']}">{tr['lang']}</a>
-      <a class="button button--solid button--small" href="{tr['supporthref']}">{tr['support']}</a>
+      <a class="gh" href="https://github.com/martiyanov/lmon">{gh}</a>
+      <a class="lang" href="{lang_href}" lang="{lang_code}">{lang_label}</a>
+      <a class="support-link" href="{support_href}">{support}</a>
     </div>
   </div>
 </header>
 '''
-
 
 def tape(lang='ru'):
     if lang == 'en':
@@ -104,42 +104,33 @@ def tape(lang='ru'):
 
 def footer(lang):
     if lang == "ru":
-        return '''<footer class="site-footer"><div class="wrap">
-  <div class="footer-grid">
-    <div><a class="footer-brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">lmon</a><p class="footer-tag">Один взгляд — и всё понятно. Бесплатно, с открытым кодом, без сбора статистики.</p></div>
-    <div><h2 class="footer-head">Разделы</h2><ul class="footer-links"><li><a href="#modes">Виды</a></li><li><a href="#surfaces">Где работает</a></li><li><a href="#macos">macOS</a></li><li><a href="#windows">Windows</a></li><li><a href="#install">Установка</a></li></ul></div>
-    <div><h2 class="footer-head">Код</h2><ul class="footer-links"><li><a href="https://github.com/martiyanov/lmon">GitHub</a></li><li><a href="https://github.com/martiyanov/lmon/releases">Релизы</a></li><li><a href="https://github.com/martiyanov/lmon/blob/main/README.ru.md">README</a></li></ul></div>
-    <div><h2 class="footer-head">Другое</h2><ul class="footer-links"><li><a href="/donate/">Поддержать lmon</a></li><li><a href="/privacy/">Конфиденциальность</a></li><li><a href="https://github.com/martiyanov/lmon-tmux">Плагин для tmux</a></li><li><a href="/en/" lang="en">English</a></li></ul></div>
-  </div>
-  <div class="footer-bottom"><span>© 2026 martiyanov · MIT</span><span>macOS · Linux · Windows</span></div>
+        links = '<a href="#modes">Виды</a><a href="#install">Установка</a><a href="https://github.com/martiyanov/lmon">GitHub</a><a href="https://github.com/martiyanov/lmon/blob/main/README.ru.md">README</a><a href="/donate/">Поддержать</a><a href="/privacy/">Конфиденциальность</a><a href="/en/" lang="en">English</a>'
+        aria = "Ссылки в подвале"; copy = "© 2026 martiyanov · MIT"
+    else:
+        links = '<a href="#modes">Modes</a><a href="#install">Install</a><a href="https://github.com/martiyanov/lmon">GitHub</a><a href="https://github.com/martiyanov/lmon/blob/main/README.md">README</a><a href="/en/donate/">Support</a><a href="/en/privacy/">Privacy</a><a href="/" lang="ru">Русский</a>'
+        aria = "Footer links"; copy = "© 2026 martiyanov · MIT"
+    return f'''<footer class="site-footer"><div class="wrap footer-inner">
+  <a class="footer-brand" href="{'/' if lang == 'ru' else '/en/'}"><img src="/favicon.svg" width="22" height="22" alt="">lmon</a>
+  <nav class="footer-links" aria-label="{aria}">{links}</nav>
+  <span class="footer-copy">{copy}</span>
 </div></footer>'''
-    return '''<footer class="site-footer"><div class="wrap">
-  <div class="footer-grid">
-    <div><a class="footer-brand" href="/en/"><img src="/favicon.svg" width="28" height="28" alt="">lmon</a><p class="footer-tag">See what’s happening at a glance. Free, open, telemetry-free.</p></div>
-    <div><h2 class="footer-head">Product</h2><ul class="footer-links"><li><a href="#modes">Modes</a></li><li><a href="#surfaces">Surfaces</a></li><li><a href="#macos">macOS</a></li><li><a href="#windows">Windows</a></li><li><a href="#install">Install</a></li></ul></div>
-    <div><h2 class="footer-head">Code</h2><ul class="footer-links"><li><a href="https://github.com/martiyanov/lmon">GitHub</a></li><li><a href="https://github.com/martiyanov/lmon/releases">Releases</a></li><li><a href="https://github.com/martiyanov/lmon/blob/main/README.md">README</a></li></ul></div>
-    <div><h2 class="footer-head">More</h2><ul class="footer-links"><li><a href="/en/donate/">Support lmon</a></li><li><a href="/en/privacy/">Privacy</a></li><li><a href="https://github.com/martiyanov/lmon-tmux">tmux plugin</a></li><li><a href="/" lang="ru">Русский</a></li></ul></div>
-  </div>
-  <div class="footer-bottom"><span>© 2026 martiyanov · MIT</span><span>macOS · Linux · Windows</span></div>
-</div></footer>'''
-
 
 MODES = {
     "ru": [
-        ("digits", "lmon", "Цифры и цвет состояния", "screenshot-digits.png", "lmon: цифры и цвет состояния"),
-        ("bars", "lmon --bars", "Только цвет, без цифр", "screenshot-blocks.png", "lmon --bars: цветные блоки без цифр"),
+        ("digits", "lmon --plain", "Цифры без цветного фона", "screenshot-digits.png", "lmon --plain: цифры без цветного фона"),
+        ("bars", "lmon --bars", "Цветные шкалы без цифр", "screenshot-blocks.png", "lmon --bars: цветные шкалы без цифр"),
         ("hybrid", "lmon --hybrid", "Цифры на цветном фоне", "screenshot-hybrid.png", "lmon --hybrid: цифры на цветном фоне"),
         ("compact", "lmon --compact", "Минимум места", "screenshot-compact.png", "lmon --compact: компактные цветные ячейки"),
-        ("matrix", "lmon --matrix", "Катакана, цифры и латиница", "screenshot-matrix.png", "lmon --matrix: матричный вывод"),
-        ("rain", "lmon --rain --matrix", "Знаки падают вниз", "screenshot-rain.png", "lmon --rain --matrix: падающая матрица"),
+        ("matrix", "lmon --matrix", "Символы катаканы, цифры и латинские буквы", "screenshot-matrix.png", "lmon --matrix: матричный вывод"),
+        ("rain", "lmon --rain --matrix", "Падающие символы", "screenshot-rain.png", "lmon --rain --matrix: падающая матрица"),
     ],
     "en": [
-        ("digits", "lmon", "Digits and state colour", "screenshot-digits.png", "lmon: digits and state colour"),
-        ("bars", "lmon --bars", "Colour only, no numbers", "screenshot-blocks.png", "lmon --bars: colour blocks, no digits"),
+        ("digits", "lmon --plain", "Digits without a coloured background", "screenshot-digits.png", "lmon --plain: digits without a coloured background"),
+        ("bars", "lmon --bars", "Colour bars, no numbers", "screenshot-blocks.png", "lmon --bars: colour bars, no digits"),
         ("hybrid", "lmon --hybrid", "Numbers on a state-coloured background", "screenshot-hybrid.png", "lmon --hybrid: digits on a coloured background"),
         ("compact", "lmon --compact", "Minimum space", "screenshot-compact.png", "lmon --compact: compact coloured cells"),
-        ("matrix", "lmon --matrix", "Katakana, digits, Latin", "screenshot-matrix.png", "lmon --matrix: matrix output"),
-        ("rain", "lmon --rain --matrix", "The matrix falls down", "screenshot-rain.png", "lmon --rain --matrix: falling matrix"),
+        ("matrix", "lmon --matrix", "Katakana symbols, digits and Latin letters", "screenshot-matrix.png", "lmon --matrix: matrix output"),
+        ("rain", "lmon --rain --matrix", "Falling symbols", "screenshot-rain.png", "lmon --rain --matrix: falling matrix"),
     ],
 }
 
@@ -473,11 +464,13 @@ def hero(lang):
 
 def build_home(lang):
     ru = lang == "ru"
-    intro = hero(lang) + why_section(lang) + modes_section(lang) + surfaces_section(lang) + macos_section(lang) + windows_section(lang) + install_section(lang) + '\n</main>\n' + footer(lang) + '\n<script src="/assets/site.js"></script>\n</body>\n</html>\n'
+    intro = (minimal_home.hero(lang) + minimal_home.modes_section(lang, MODES[lang]) + minimal_home.metrics_section(lang)
+             + minimal_home.apps_section(lang) + minimal_home.install_section(lang) + '\n</main>\n' + footer(lang)
+             + '\n<script src="/assets/site.js"></script>\n</body>\n</html>\n')
     if ru:
-        h = head("ru", "lmon — показатели компьютера в одной строке", "lmon показывает сеть, процессор, память, температуру и диск в терминале, строке меню macOS и на панели задач Windows. Бесплатно, с открытым кодом, без телеметрии.", "/", "lmon показывает основные показатели компьютера в одной строке: сеть, процессор, память, температуру и диск. Есть версии для терминала, macOS, Windows, tmux и Omarchy.")
+        h = head("ru", "lmon — показатели компьютера в одной строке", "lmon показывает сеть, процессор, память, температуру и диск в терминале, строке меню macOS и на панели задач Windows. Бесплатная утилита с открытым исходным кодом по лицензии MIT.", "/", "lmon показывает основные показатели компьютера в одной строке: сеть, процессор, память, температуру и диск. Есть версии для терминала, macOS, Windows, tmux и Omarchy.")
         return h + header("ru") + intro
-    h = head("en", "lmon — see what’s happening at a glance", "lmon keeps the system metrics you care about in your terminal or system bar. Colour first, shape next, numbers when you need the details. macOS, Linux and Windows.", "/en/", "lmon shows the system metrics you care about in your terminal or system bar: colour first, shape next, numbers when you need details. A configurable Omarchy bar widget and a tmux plugin.")
+    h = head("en", "lmon — computer metrics in one line", "lmon shows network, CPU, memory, temperature and disk in a terminal, macOS menu bar or Windows taskbar. Free and open source, MIT licence.", "/en/", "lmon shows network, CPU, memory, temperature and disk in one line. Available for the terminal, macOS, Windows, tmux and Omarchy.")
     return h + header("en") + intro
 
 
@@ -593,7 +586,7 @@ def not_found():
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f1eee4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/minimal.css">
 </head>
 <body>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">lmon</a></div></header>
