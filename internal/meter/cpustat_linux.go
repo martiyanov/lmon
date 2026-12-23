@@ -8,35 +8,61 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 )
 
 var (
-	prevCPU  [3]uint64 // busy, idle, iowait — прошлый замер тиков
-	prevHave bool
+	prevCPU            [3]uint64 // busy, idle, iowait — прошлый замер тиков
+	prevHave           bool
+	cpuTicksRead       = cpuTicks
+	cpuFirstSampleWait = sleepCPUWindow
 )
 
+const cpuFirstSampleWindow = 250 * time.Millisecond
+
+func sleepCPUWindow(d time.Duration) { time.Sleep(d) }
+
 // CPUSample возвращает загрузку CPU и iowait в процентах как дельту
-// тиков /proc/stat между вызовами (первый вызов — с момента загрузки,
-// чтобы не выдавать «·» в первой строке).
+// тиков /proc/stat между вызовами. Первый вызов берёт два среза с
+// коротким окном: --once живёт одним вызовом и должен показать текущую
+// загрузку, а не среднюю с момента загрузки Linux.
 func CPUSample() (cpuPercent, iowaitPercent int) {
-	busy, idle, iowait, err := cpuTicks()
+	if !prevHave {
+		beforeBusy, beforeIdle, beforeIowait, err := cpuTicksRead()
+		if err != nil {
+			return -1, -1
+		}
+		cpuFirstSampleWait(cpuFirstSampleWindow)
+		afterBusy, afterIdle, afterIowait, err := cpuTicksRead()
+		if err != nil {
+			return -1, -1
+		}
+		prevCPU = [3]uint64{afterBusy, afterIdle, afterIowait}
+		prevHave = true
+		return cpuDeltaPercent(
+			[3]uint64{beforeBusy, beforeIdle, beforeIowait},
+			[3]uint64{afterBusy, afterIdle, afterIowait},
+		)
+	}
+
+	nowBusy, nowIdle, nowIowait, err := cpuTicksRead()
 	if err != nil {
 		return -1, -1
 	}
-	if !prevHave {
-		prevCPU = [3]uint64{busy, idle, iowait}
-		prevHave = true
-		total := busy + idle + iowait
-		if total == 0 {
-			return -1, -1
-		}
-		return int(busy * 100 / total), int(iowait * 100 / total)
+	nowSample := [3]uint64{nowBusy, nowIdle, nowIowait}
+	cpuPercent, iowaitPercent = cpuDeltaPercent(prevCPU, nowSample)
+	prevCPU = nowSample
+	return cpuPercent, iowaitPercent
+}
+
+func cpuDeltaPercent(before, after [3]uint64) (cpuPercent, iowaitPercent int) {
+	if after[0] < before[0] || after[1] < before[1] || after[2] < before[2] {
+		return -1, -1
 	}
-	dBusy := busy - prevCPU[0]
-	dIdle := idle - prevCPU[1]
-	dIowait := iowait - prevCPU[2]
+	dBusy := after[0] - before[0]
+	dIdle := after[1] - before[1]
+	dIowait := after[2] - before[2]
 	dTotal := dBusy + dIdle + dIowait
-	prevCPU = [3]uint64{busy, idle, iowait}
 	if dTotal == 0 {
 		return -1, -1
 	}
