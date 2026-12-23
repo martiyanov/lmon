@@ -91,9 +91,8 @@ func matrixGlyphFor(sev float64, used map[rune]bool) rune {
 // Сначала берёт целевой уровень, затем соседние — чтобы даже при
 // одинаковых значениях символы в одной строке не повторялись.
 func runeForRow(sev float64, used map[rune]bool) rune {
-	if sev <= 0 {
-		return ' '
-	}
+	// Зелёные значения тоже должны быть видны: для них берём минимальный
+	// ненулевой уровень. Настоящий ноль отдельно рисуется через zeroGlyph.
 	level := int(sev*float64(len(runeLevels)-1) + 0.5)
 	if level < 1 {
 		level = 1 // нулевой уровень зарезервирован под настоящий ноль

@@ -1158,3 +1158,26 @@ func TestRainLinesAreFrozen(t *testing.T) {
 		t.Errorf("строка изменилась при падении: было %q, стало %q", frozen, u.rainLines[1])
 	}
 }
+
+func TestMatrixShowsGreenColumns(t *testing.T) {
+	// sev == 0 — это норма, а не отсутствие значения. В --matrix такая
+	// колонка должна быть заполнена символами минимального уровня.
+	u := &ui{matrix: true, color: false}
+	rs := []reading{
+		{id: "N", head: "NET", v: 20, green: 50, yellow: 150, red: 300},
+		{id: "M", head: "MEM", v: 40, green: 60, yellow: 85, red: 97},
+	}
+	row := u.dataRow(rs)
+	cells := strings.Split(row, " ")
+	if len(cells) != len(rs) {
+		t.Fatalf("matrix row = %q, want %d filled cells", row, len(rs))
+	}
+	for i, cell := range cells {
+		if len([]rune(cell)) != 3 || strings.ContainsRune(cell, ' ') {
+			t.Errorf("matrix cell %d = %q, want 3 non-space glyphs", i, cell)
+		}
+	}
+	if matrixGlyphFor(0, map[rune]bool{}) == ' ' {
+		t.Error("matrix glyph for a green value is a space")
+	}
+}
