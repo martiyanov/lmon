@@ -1,14 +1,14 @@
 :root {
-  color-scheme: light;
-  --bg: #f7f8f4;
-  --surface: #ffffff;
-  --ink: #1a1f1b;
-  --muted: #5d675f;
-  --line: #d8ded7;
-  --line-strong: #b5beb5;
-  --green: #1b6e46;
-  --soft: #eaf1e8;
-  --dark: #101711;
+  color-scheme: dark;
+  --bg: #0e1511;
+  --surface: #151e18;
+  --ink: #e7efe8;
+  --muted: #9eada1;
+  --line: #27352b;
+  --line-strong: #3c4e40;
+  --green: #86d5a0;
+  --soft: #182a1f;
+  --dark: #0a100c;
   --dark-ink: #dce7dd;
   --dark-muted: #8da092;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -34,6 +34,7 @@ body {
   overflow-x: hidden;
 }
 
+::selection { background: var(--green); color: #0b130e; }
 a { color: var(--green); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: .18em; }
 button { font: inherit; }
@@ -59,7 +60,7 @@ p code, .metric-note code {
   padding: 8px 12px;
   border-radius: 6px;
   background: var(--ink);
-  color: #fff;
+  color: #0b130e;
   font-size: 13px;
 }
 .skip-link:focus { top: 12px; }
@@ -78,7 +79,7 @@ p code, .metric-note code {
   top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--line);
-  background: rgba(247, 248, 244, .96);
+  background: rgba(14, 21, 17, .96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -123,8 +124,8 @@ p code, .metric-note code {
   cursor: pointer;
 }
 .button:hover { border-color: var(--green); color: var(--green); text-decoration: none; }
-.button--solid { border-color: var(--ink); background: var(--ink); color: #fff; }
-.button--solid:hover { border-color: var(--green); background: var(--green); color: #fff; }
+.button--solid { border-color: var(--green); background: var(--green); color: #0b130e; font-weight: 600; }
+.button--solid:hover { border-color: #a7e6b8; background: #a7e6b8; color: #0b130e; }
 .button--ghost { border-color: var(--line-strong); }
 
 /* Hero */
@@ -171,7 +172,7 @@ p code, .metric-note code {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid #243328;
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
 }
 .shot figcaption {

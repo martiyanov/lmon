@@ -63,7 +63,7 @@ def head(lang, title, desc, path, graph_desc, page_type="website"):
 <meta name="google-site-verification" content="CVZHTLVwa7RO7exBkYoDkDrB0W9i4xlwwCCE9oTEMdk" />
 <meta name="msvalidate.01" content="8B7FB3EC596461F8845664FC7CC901B8" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/minimal.css">
+<link rel="stylesheet" href="/assets/minimal.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 {ldblock}{METRIKA}
 </head>
@@ -586,7 +586,7 @@ def not_found():
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f1eee4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/minimal.css">
+<link rel="stylesheet" href="/assets/minimal.css?v=2">
 </head>
 <body>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="">lmon</a></div></header>
