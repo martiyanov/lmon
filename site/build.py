@@ -109,7 +109,7 @@ def footer(lang):
     <div><a class="footer-brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">lmon</a><p class="footer-tag">Один взгляд — и всё понятно. Бесплатно, с открытым кодом, без сбора статистики.</p></div>
     <div><h2 class="footer-head">Разделы</h2><ul class="footer-links"><li><a href="#modes">Виды</a></li><li><a href="#surfaces">Где работает</a></li><li><a href="#macos">macOS</a></li><li><a href="#windows">Windows</a></li><li><a href="#install">Установка</a></li></ul></div>
     <div><h2 class="footer-head">Код</h2><ul class="footer-links"><li><a href="https://github.com/martiyanov/lmon">GitHub</a></li><li><a href="https://github.com/martiyanov/lmon/releases">Релизы</a></li><li><a href="https://github.com/martiyanov/lmon/blob/main/README.ru.md">README</a></li></ul></div>
-    <div><h2 class="footer-head">Другое</h2><ul class="footer-links"><li><a href="/donate/">Поддержать lmon</a></li><li><a href="https://github.com/martiyanov/lmon-tmux">Плагин для tmux</a></li><li><a href="/en/" lang="en">English</a></li></ul></div>
+    <div><h2 class="footer-head">Другое</h2><ul class="footer-links"><li><a href="/donate/">Поддержать lmon</a></li><li><a href="/privacy/">Конфиденциальность</a></li><li><a href="https://github.com/martiyanov/lmon-tmux">Плагин для tmux</a></li><li><a href="/en/" lang="en">English</a></li></ul></div>
   </div>
   <div class="footer-bottom"><span>© 2026 martiyanov · MIT</span><span>macOS · Linux · Windows</span></div>
 </div></footer>'''
@@ -118,7 +118,7 @@ def footer(lang):
     <div><a class="footer-brand" href="/en/"><img src="/favicon.svg" width="28" height="28" alt="">lmon</a><p class="footer-tag">See what’s happening at a glance. Free, open, telemetry-free.</p></div>
     <div><h2 class="footer-head">Product</h2><ul class="footer-links"><li><a href="#modes">Modes</a></li><li><a href="#surfaces">Surfaces</a></li><li><a href="#macos">macOS</a></li><li><a href="#windows">Windows</a></li><li><a href="#install">Install</a></li></ul></div>
     <div><h2 class="footer-head">Code</h2><ul class="footer-links"><li><a href="https://github.com/martiyanov/lmon">GitHub</a></li><li><a href="https://github.com/martiyanov/lmon/releases">Releases</a></li><li><a href="https://github.com/martiyanov/lmon/blob/main/README.md">README</a></li></ul></div>
-    <div><h2 class="footer-head">More</h2><ul class="footer-links"><li><a href="/en/donate/">Support lmon</a></li><li><a href="https://github.com/martiyanov/lmon-tmux">tmux plugin</a></li><li><a href="/" lang="ru">Русский</a></li></ul></div>
+    <div><h2 class="footer-head">More</h2><ul class="footer-links"><li><a href="/en/donate/">Support lmon</a></li><li><a href="/en/privacy/">Privacy</a></li><li><a href="https://github.com/martiyanov/lmon-tmux">tmux plugin</a></li><li><a href="/" lang="ru">Русский</a></li></ul></div>
   </div>
   <div class="footer-bottom"><span>© 2026 martiyanov · MIT</span><span>macOS · Linux · Windows</span></div>
 </div></footer>'''
@@ -538,6 +538,51 @@ def donate_page(lang):
     return h + body
 
 
+
+def privacy_page(lang):
+    if lang == "ru":
+        h = head("ru", "Конфиденциальность — lmon", "Какие данные использует lmon для macOS: настройки хранятся на Mac, сетевые запросы идут напрямую с компьютера, статистика использования не собирается.", "/privacy/", None, "website")
+        body = f'''<main id="main" class="wrap" style="padding-bottom:20px">
+  <a class="back-link" href="/">← На главную</a>
+  <p class="eyebrow" style="margin-top:30px">конфиденциальность</p>
+  <h1 class="page-title">Что знает<br><em>lmon.</em></h1>
+  <p class="donate-lede">lmon для macOS не собирает персональные данные, не показывает рекламу и не отправляет разработчику статистику использования.</p>
+  <div class="donate-grid">
+    <article class="install-card"><h3>Что хранится на Mac</h3><p>Только настройки приложения: какие показатели показывать, их порядок и интервал обновления. Эти данные остаются на вашем компьютере и никуда не отправляются.</p></article>
+    <article class="install-card"><h3>Что уходит в сеть</h3><p>Встроенный lmon проверяет задержку до 8.8.8.8 и вашего шлюза с помощью ICMP (ping). Запросы идут напрямую с вашего компьютера в вашу сеть; разработчик их не получает.</p></article>
+    <article class="install-card"><h3>Сайт</h3><p>Сайт lmon.martiyanov.com подключает Яндекс.Метрику. Она собирает обезличенную статистику посещений по cookie. Это относится только к сайту, а не к приложению.</p></article>
+    <article class="install-card"><h3>Вопросы</h3><p>Пишите на <a href="mailto:martiyanov@gmail.com">martiyanov@gmail.com</a> или заводите issue в <a href="https://github.com/martiyanov/lmon-mac/issues">lmon-mac на GitHub</a>.</p></article>
+  </div>
+  <p class="macos-note" style="color:var(--ink-soft); font-size:13px; margin-top:24px">Обновлено 23 декабря 2026 года.</p>
+  <div class="footer-bottom" style="margin-top:52px"><span>© 2026 martiyanov · MIT</span><span><a href="https://github.com/martiyanov/lmon">GitHub</a> · <a href="/en/privacy/" lang="en">English</a></span></div>
+</main>
+<script src="/assets/site.js"></script>
+</body>
+</html>
+'''
+        return h + body
+    h = head("en", "Privacy — lmon", "What lmon for macOS uses: settings stay on your Mac, network probes go directly from your computer, and no usage analytics are collected.", "/en/privacy/", None, "website")
+    body = f'''<main id="main" class="wrap" style="padding-bottom:20px">
+  <a class="back-link" href="/en/">← Home</a>
+  <p class="eyebrow" style="margin-top:30px">privacy</p>
+  <h1 class="page-title">What lmon<br><em>knows.</em></h1>
+  <p class="donate-lede">lmon for macOS does not collect personal data, show ads or send usage analytics to the developer.</p>
+  <div class="donate-grid">
+    <article class="install-card"><h3>What stays on your Mac</h3><p>Only app settings: which indicators to show, their order and refresh interval. This data stays on your computer and is not sent anywhere.</p></article>
+    <article class="install-card"><h3>What goes over the network</h3><p>The bundled lmon measures latency to 8.8.8.8 and your gateway with ICMP (ping). Requests go directly from your computer to your network; the developer does not receive them.</p></article>
+    <article class="install-card"><h3>The website</h3><p>lmon.martiyanov.com uses Yandex.Metrica, which collects anonymised visit statistics with cookies. That applies to the website only, not to the app.</p></article>
+    <article class="install-card"><h3>Questions</h3><p>Email <a href="mailto:martiyanov@gmail.com">martiyanov@gmail.com</a> or open an issue on <a href="https://github.com/martiyanov/lmon-mac/issues">lmon-mac on GitHub</a>.</p></article>
+  </div>
+  <p class="macos-note" style="color:var(--ink-soft); font-size:13px; margin-top:24px">Updated 23 December 2026.</p>
+  <div class="footer-bottom" style="margin-top:52px"><span>© 2026 martiyanov · MIT</span><span><a href="https://github.com/martiyanov/lmon">GitHub</a> · <a href="/privacy/" lang="ru">Русский</a></span></div>
+</main>
+<script src="/assets/site.js"></script>
+</body>
+</html>
+'''
+    return h + body
+
+
 def not_found():
     return '''<!DOCTYPE html>
 <html lang="ru">
@@ -563,9 +608,11 @@ def main():
         if lang == "ru":
             (ROOT / "index.html").write_text(build_home("ru"))
             (ROOT / "donate" / "index.html").write_text(donate_page("ru"))
+            (ROOT / "privacy").mkdir(exist_ok=True); (ROOT / "privacy" / "index.html").write_text(privacy_page("ru"))
         else:
             (ROOT / "en").mkdir(exist_ok=True); (ROOT / "en" / "index.html").write_text(build_home("en"))
             (ROOT / "en" / "donate").mkdir(parents=True, exist_ok=True); (ROOT / "en" / "donate" / "index.html").write_text(donate_page("en"))
+            (ROOT / "en" / "privacy").mkdir(parents=True, exist_ok=True); (ROOT / "en" / "privacy" / "index.html").write_text(privacy_page("en"))
     (ROOT / "404.html").write_text(not_found())
     (ROOT / "sitemap.xml").write_text('''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -573,6 +620,8 @@ def main():
   <url><loc>https://lmon.martiyanov.com/en/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority><xhtml:link rel="alternate" hreflang="ru" href="https://lmon.martiyanov.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://lmon.martiyanov.com/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://lmon.martiyanov.com/en/"/></url>
   <url><loc>https://lmon.martiyanov.com/donate/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.5</priority><xhtml:link rel="alternate" hreflang="ru" href="https://lmon.martiyanov.com/donate/"/><xhtml:link rel="alternate" hreflang="en" href="https://lmon.martiyanov.com/en/donate/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://lmon.martiyanov.com/en/donate/"/></url>
   <url><loc>https://lmon.martiyanov.com/en/donate/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.4</priority><xhtml:link rel="alternate" hreflang="ru" href="https://lmon.martiyanov.com/donate/"/><xhtml:link rel="alternate" hreflang="en" href="https://lmon.martiyanov.com/en/donate/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://lmon.martiyanov.com/en/donate/"/></url>
+  <url><loc>https://lmon.martiyanov.com/privacy/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.3</priority><xhtml:link rel="alternate" hreflang="ru" href="https://lmon.martiyanov.com/privacy/"/><xhtml:link rel="alternate" hreflang="en" href="https://lmon.martiyanov.com/en/privacy/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://lmon.martiyanov.com/en/privacy/"/></url>
+  <url><loc>https://lmon.martiyanov.com/en/privacy/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.3</priority><xhtml:link rel="alternate" hreflang="ru" href="https://lmon.martiyanov.com/privacy/"/><xhtml:link rel="alternate" hreflang="en" href="https://lmon.martiyanov.com/en/privacy/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://lmon.martiyanov.com/en/privacy/"/></url>
 </urlset>
 ''')
     (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://lmon.martiyanov.com/sitemap.xml\n")
