@@ -11,6 +11,8 @@ of truth.
 - theme: colours, typography, corners, padding and bar size follow Omarchy's `Commons.Color` / `Style` tokens;
 - no text labels in the bar in the default `blocks` style.
 
+![lmon v1.2 in Try Omarchy 4.6: theme-aware gauges and themed popup](preview.png)
+
 Public repository: [martiyanov/omarchy-lmon](https://github.com/martiyanov/omarchy-lmon).
 Marketplace listing is submitted at [issue #19306](https://github.com/omacom/omarchy-plugin-marketplace/issues/19306).
 
