@@ -47,6 +47,16 @@ Single static binary for **macOS**, **Linux** and **Windows 10+**
 
 ## Install
 
+### Apps for macOS and Windows
+
+There are also native frontends with lmon inside:
+
+- [lmon-mac](https://github.com/martiyanov/lmon-mac) — the same indicators in the macOS menu bar (macOS 14+, Apple Silicon and Intel);
+- [lmon-windows](https://github.com/martiyanov/lmon-windows) — a Windows 11 taskbar widget and a Windows 10 tray app.
+
+Both are the first GitHub releases (v0.1.0); the terminal interface below remains the main one.
+
+
 **macOS (Homebrew)**:
 
 ```sh

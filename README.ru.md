@@ -50,6 +50,16 @@ NET GTW CPU RUN MEM  C° DSK SWP   ← лента; подложка = цвет �
 
 ## Установка
 
+### Приложения для macOS и Windows
+
+Кроме терминала есть приложения, в которых уже встроен lmon:
+
+- [lmon для macOS](https://github.com/martiyanov/lmon-mac) — те же показатели в строке меню (macOS 14+, Apple Silicon и Intel);
+- [lmon для Windows](https://github.com/martiyanov/lmon-windows) — виджет панели задач Windows 11 и версия для области уведомлений Windows 10.
+
+Это первые релизы на GitHub (v0.1.0); терминальная версия ниже остаётся основной.
+
+
 ### macOS
 
 1. Открой «Терминал»: `Cmd + Пробел` → набери «Терминал» → Enter.
