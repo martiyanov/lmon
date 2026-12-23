@@ -1,7 +1,7 @@
 """Minimal homepage blocks for lmon.martiyanov.com."""
 
 SCREENSHOT = "/assets/img/screenshot-hybrid.png"
-RELEASES = "https://github.com/martiyanov/lmon/releases/tag/v1.57.3"
+RELEASES = "https://github.com/martiyanov/lmon/releases/tag/v1.57.4"
 LMON = "https://github.com/martiyanov/lmon"
 TMUX = "https://github.com/martiyanov/lmon-tmux"
 OMARCHY = "https://plugins.omarchy.org/plugin.html?id=io.github.martiyanov.lmon"
@@ -15,10 +15,10 @@ def hero(lang):
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">lmon 1.57.3</p>
+      <p class="eyebrow">lmon 1.57.4</p>
       <h1>Показатели компьютера<br>в одной строке</h1>
       <p class="hero-lede">Сеть, процессор, память, температура и диск — в терминале, строке меню macOS или на панели задач Windows. Бесплатно. Исходный код открыт.</p>
-      <div class="hero-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.3">Скачать</a><a class="button" href="#install">Установка</a></div>
+      <div class="hero-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.4">Скачать</a><a class="button" href="#install">Установка</a></div>
       <ul class="hero-meta"><li>macOS</li><li>Linux</li><li>Windows</li><li>MIT</li></ul>
     </div>
     <div class="hero-visual">
@@ -34,10 +34,10 @@ def hero(lang):
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">lmon 1.57.3</p>
+      <p class="eyebrow">lmon 1.57.4</p>
       <h1>Computer metrics<br>in one line</h1>
       <p class="hero-lede">Network, CPU, memory, temperature and disk — in your terminal, macOS menu bar or Windows taskbar. Free and open source.</p>
-      <div class="hero-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.3">Download</a><a class="button" href="#install">Install</a></div>
+      <div class="hero-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.4">Download</a><a class="button" href="#install">Install</a></div>
       <ul class="hero-meta"><li>macOS</li><li>Linux</li><li>Windows</li><li>MIT</li></ul>
     </div>
     <div class="hero-visual">

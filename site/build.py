@@ -29,7 +29,7 @@ def head(lang, title, desc, path, graph_desc, page_type="website"):
     if 'Application' in title:
         pass
     if graph_desc:
-        ld = {"@context": "https://schema.org", "@graph": [website, {"@type": "SoftwareApplication", "@id": DOMAIN + "/#software", "name": "lmon", "applicationCategory": "DeveloperApplication", "applicationSubCategory": "System monitoring", "operatingSystem": "macOS, Linux, Windows", "softwareVersion": "1.57.3", "description": graph_desc, "url": DOMAIN + "/", "downloadUrl": "https://github.com/martiyanov/lmon/releases/latest", "codeRepository": "https://github.com/martiyanov/lmon", "screenshot": [DOMAIN + "/assets/img/screenshot-digits.png", DOMAIN + "/assets/img/screenshot-hybrid.png"], "license": "https://opensource.org/license/mit", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "martiyanov", "url": "https://github.com/martiyanov"}, "sameAs": ["https://github.com/martiyanov/omarchy-lmon", "https://github.com/martiyanov/lmon-mac", "https://github.com/martiyanov/lmon-windows", "https://plugins.omarchy.org/plugin.html?id=io.github.martiyanov.lmon"]}]}
+        ld = {"@context": "https://schema.org", "@graph": [website, {"@type": "SoftwareApplication", "@id": DOMAIN + "/#software", "name": "lmon", "applicationCategory": "DeveloperApplication", "applicationSubCategory": "System monitoring", "operatingSystem": "macOS, Linux, Windows", "softwareVersion": "1.57.4", "description": graph_desc, "url": DOMAIN + "/", "downloadUrl": "https://github.com/martiyanov/lmon/releases/latest", "codeRepository": "https://github.com/martiyanov/lmon", "screenshot": [DOMAIN + "/assets/img/screenshot-digits.png", DOMAIN + "/assets/img/screenshot-hybrid.png"], "license": "https://opensource.org/license/mit", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "martiyanov", "url": "https://github.com/martiyanov"}, "sameAs": ["https://github.com/martiyanov/omarchy-lmon", "https://github.com/martiyanov/lmon-mac", "https://github.com/martiyanov/lmon-windows", "https://plugins.omarchy.org/plugin.html?id=io.github.martiyanov.lmon"]}]}
         ldblock = '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, indent=2) + '\n</script>\n'
     else:
         ldblock = ''
@@ -242,7 +242,7 @@ def surfaces_section(lang):
       <div><h2 class="section-title">Тот же lmon —<br><em>в разных местах.</em></h2><p class="section-lede">lmon можно запустить в терминале, добавить в tmux или Omarchy, поставить приложением на macOS или Windows. Везде — одни и те же данные, меняется только место.</p></div>
     </div>
     <div class="surfaces">
-      <article class="surface"><span class="state state--live">v1.57.3</span><h3>Терминал</h3><p>Версия для терминала на macOS, Linux и Windows. Цвет, цифры, профили, вывод в JSON и код возврата для скриптов.</p><a class="arrow" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.3">Релиз</a></article>
+      <article class="surface"><span class="state state--live">v1.57.4</span><h3>Терминал</h3><p>Версия для терминала на macOS, Linux и Windows. Цвет, цифры, профили, вывод в JSON и код возврата для скриптов.</p><a class="arrow" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.4">Релиз</a></article>
       <article class="surface"><span class="state state--live">TPM</span><h3>tmux</h3><p>Всплывающее окно по сочетанию <code>prefix + l</code>. При желании можно добавить сегмент в строку состояния. Внутри — тот же lmon.</p><a class="arrow" href="https://github.com/martiyanov/lmon-tmux">lmon-tmux</a></article>
       <article class="surface surface--omarchy"><span class="state state--live">Виджет</span><h3>Omarchy</h3><img src="/assets/img/omarchy-preview.png" width="1080" height="650" alt="Превью lmon для Omarchy: настраиваемые индикаторы и попап" loading="lazy"><p>Настраиваемые показатели в строке Omarchy. По умолчанию две шкалы, остальные можно добавить. При наведении — цифры, по клику — небольшое окно.</p><a class="arrow" href="https://plugins.omarchy.org/plugin.html?id=io.github.martiyanov.lmon">Omarchy Marketplace</a></article>
     </div>
@@ -260,7 +260,7 @@ def surfaces_section(lang):
       <div><h2 class="section-title">One pulse —<br><em>different screens.</em></h2><p class="section-lede">The same measurements, the same honesty. Only the surface changes; the source of truth stays the same.</p></div>
     </div>
     <div class="surfaces">
-      <article class="surface"><span class="state state--live">v1.57.3</span><h3>Terminal</h3><p>The full TUI for macOS, Linux and Windows. Colour, digits, profiles, JSON and exit-code for scripts.</p><a class="arrow" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.3">Release</a></article>
+      <article class="surface"><span class="state state--live">v1.57.4</span><h3>Terminal</h3><p>The full TUI for macOS, Linux and Windows. Colour, digits, profiles, JSON and exit-code for scripts.</p><a class="arrow" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.4">Release</a></article>
       <article class="surface"><span class="state state--live">TPM</span><h3>tmux</h3><p>A popup on <code>prefix + l</code> and an optional status-line segment. lmon stays the same binary.</p><a class="arrow" href="https://github.com/martiyanov/lmon-tmux">lmon-tmux</a></article>
       <article class="surface surface--omarchy"><span class="state state--live">Bar widget</span><h3>Omarchy</h3><img src="/assets/img/omarchy-preview.png" width="1080" height="650" alt="lmon for Omarchy preview: configurable indicators and a popup" loading="lazy"><p>Configurable indicators in your Omarchy bar: two gauges by default, add the ones you need. Hover for numbers; click for the compact popup.</p><a class="arrow" href="https://plugins.omarchy.org/plugin.html?id=io.github.martiyanov.lmon">Omarchy Marketplace</a></article>
     </div>
@@ -422,10 +422,10 @@ def hero(lang):
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">lmon · v1.57.3</p>
+      <p class="eyebrow">lmon · v1.57.4</p>
       <h1>Один взгляд —<br><em>и всё понятно.</em></h1>
       <p class="hero-lede">lmon показывает, всё ли в порядке с компьютером: сеть, процессор, память, температуру и диск. В терминале или в строке меню — одна строка. Цвет сразу говорит о главном, цифры — если нужно точнее.</p>
-      <div class="hero-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.3">Скачать lmon 1.57.3 <span aria-hidden="true">↓</span></a><a class="button" href="#install">Установить <span aria-hidden="true">→</span></a></div>
+      <div class="hero-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.4">Скачать lmon 1.57.4 <span aria-hidden="true">↓</span></a><a class="button" href="#install">Установить <span aria-hidden="true">→</span></a></div>
       <ul class="hero-meta"><li>macOS</li><li>Linux</li><li>Windows</li><li>MIT</li></ul>
     </div>
     <div class="hero-visual">
@@ -443,10 +443,10 @@ def hero(lang):
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">lmon · v1.57.3</p>
+      <p class="eyebrow">lmon · v1.57.4</p>
       <h1>See what’s happening<br><em>at a glance.</em></h1>
       <p class="hero-lede">lmon keeps the system metrics you care about in your terminal or system bar. Colour first, shape next, numbers when you need the details.</p>
-      <div class="hero-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.3">Download 1.57.3 <span aria-hidden="true">↓</span></a><a class="button" href="#install">Install <span aria-hidden="true">→</span></a></div>
+      <div class="hero-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon/releases/tag/v1.57.4">Download 1.57.4 <span aria-hidden="true">↓</span></a><a class="button" href="#install">Install <span aria-hidden="true">→</span></a></div>
       <ul class="hero-meta"><li>macOS</li><li>Linux</li><li>Windows</li><li>MIT</li></ul>
     </div>
     <div class="hero-visual">

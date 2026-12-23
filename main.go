@@ -24,7 +24,7 @@ import (
 	"github.com/martiyanov/lmon/internal/netping"
 )
 
-const version = "1.57.3"
+const version = "1.57.4"
 
 const helpTextRu = `lmon ` + version + ` — минимальный монитор сети и нагрузки.
 

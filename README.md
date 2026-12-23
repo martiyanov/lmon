@@ -335,8 +335,9 @@ shown as a box.
 
 The matrix alphabet uses halfwidth katakana, digits and Latin letters, with
 a few mirrored Latin forms where the font supports them. The same bright
-green is used for every glyph; repeats inside one value are avoided. The
-terminal cannot geometrically mirror arbitrary glyphs, so mirroring is
+green is used for every glyph; repeats inside one value are avoided. Each
+sample keeps its glyphs when the screen redraws; green values use the lowest
+glyph level and no longer disappear. The terminal cannot geometrically mirror arbitrary glyphs, so mirroring is
 approximated by the selected forms. Reels: [Russian `media/reel-benefit-ru.mp4`](media/reel-benefit-ru.mp4) · [English `media/reel-benefit-en.mp4`](media/reel-benefit-en.mp4) · [matrix teaser](media/reel-matrix.mp4).
 
 ### Rain direction
