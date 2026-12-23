@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/fonts.css">
+<style>
+  :root { --bg:#0a1710; --line:#2b4535; --ink:#e8f1e8; --dim:#8da595; --accent:#b9dc7a; --warn:#ebb367; --crit:#e87060; --mono:"JetBrains Mono",ui-monospace,monospace; --sans:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  html,body{margin:0;background:#152218;}
+  body{width:360px; font-family:var(--sans); color:var(--ink);}
+  .popup { width:360px; background:var(--bg); border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 20px 55px rgba(0,0,0,.55); }
+  .head { display:flex; align-items:center; gap:9px; padding:13px 16px 11px; }
+  .mark { width:22px; height:22px; border-radius:6px; display:block; }
+  .name { font:600 18px/1 var(--mono); letter-spacing:.02em; }
+  .meta { margin-left:auto; color:var(--dim); font:500 8px var(--mono); letter-spacing:.11em; text-transform:uppercase; }
+  .close { color:var(--dim); font:400 18px/1 var(--sans); margin-left:7px; }
+  .rule { height:1px; background:var(--line); margin:0 16px; }
+  .status {display:flex; justify-content:space-between; gap:16px; padding:10px 16px 11px; color:var(--dim); font:500 9px/1.4 var(--mono); letter-spacing:.04em; text-transform:uppercase;}
+  .status b {font-weight:500; color:var(--accent);} .status i {font-style:normal; color:var(--warn);}
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:0 12px 12px; }
+  .tile { min-height:62px; display:flex; flex-direction:column; justify-content:space-between; padding:8px 9px 8px; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.025); }
+  .tile.active { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; background:rgba(185,220,122,.055); }
+  .top {display:flex; justify-content:space-between; align-items:center; color:var(--dim); font:500 8px var(--mono); letter-spacing:.08em;}
+  .dot {width:5px;height:5px;border-radius:50%;background:var(--accent);} .warn .dot{background:var(--warn);} .muted .dot{background:var(--dim);}
+  .val {font:500 23px/1 var(--mono); letter-spacing:-.04em;} .val small {font-size:12px; font-weight:400; letter-spacing:0;} .warn .val{color:var(--warn);} .muted .val{color:var(--dim);}
+  .foot {display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding:10px 16px 12px; color:var(--dim); font:500 9px var(--mono); letter-spacing:.04em; text-transform:uppercase;}
+  .go {color:var(--accent); font-size:11px;} .keys {letter-spacing:.05em;}
+</style></head>
+<body>
+<div class="popup" role="dialog" aria-label="lmon popup mockup">
+  <div class="head"><img class="mark" src="/favicon.svg" alt=""><span class="name">lmon</span><span class="meta">system snapshot</span><span class="close">×</span></div>
+  <div class="rule"></div>
+  <div class="status"><span><b>● all ok</b> · 1 note</span><span>now · 4s ago</span></div>
+  <div class="grid">
+    <div class="tile active"><div class="top"><span>CPU</span><i class="dot"></i></div><div class="val">27<small>%</small></div></div>
+    <div class="tile"><div class="top"><span>MEM</span><i class="dot"></i></div><div class="val">58<small>%</small></div></div>
+    <div class="tile"><div class="top"><span>NET</span><i class="dot"></i></div><div class="val">24<small>ms</small></div></div>
+    <div class="tile"><div class="top"><span>GTW</span><i class="dot"></i></div><div class="val">3<small>ms</small></div></div>
+    <div class="tile"><div class="top"><span>RUN</span><i class="dot"></i></div><div class="val">2</div></div>
+    <div class="tile"><div class="top"><span>C°</span><i class="dot"></i></div><div class="val">64<small>°</small></div></div>
+    <div class="tile"><div class="top"><span>SWP</span><i class="dot"></i></div><div class="val">12<small>%</small></div></div>
+    <div class="tile warn"><div class="top"><span>DSK</span><i class="dot"></i></div><div class="val">72<small>%</small></div></div>
+    <div class="tile"><div class="top"><span>BAT</span><i class="dot"></i></div><div class="val">91<small>%</small></div></div>
+  </div>
+  <div class="foot"><span class="keys">Esc close · ← → move</span><span class="go">lmon →</span></div>
+</div>
+</body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/fonts.css">
+<style>
+  :root { --bg:#0a1710; --line:#263f31; --ink:#e7f0e7; --dim:#8ea594; --accent:#b8dc77; --warn:#edb266; --crit:#e97562; --mono:"JetBrains Mono",ui-monospace,monospace; --sans:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  html,body{margin:0;background:#152218;} body{width:360px;font-family:var(--sans);color:var(--ink);}
+  .popup{width:360px;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 20px 55px rgba(0,0,0,.55);}
+  .head{display:flex;align-items:center;gap:9px;padding:13px 16px 11px}.mark{width:22px;height:22px;border-radius:6px}.name{font:600 18px/1 var(--mono)}.meta{margin-left:auto;color:var(--dim);font:500 8px var(--mono);letter-spacing:.1em;text-transform:uppercase}.close{color:var(--dim);font:400 18px/1 var(--sans);margin-left:7px}
+  .rule{height:1px;background:var(--line);margin:0 16px}.summary{display:flex;justify-content:space-between;align-items:center;padding:9px 16px 8px;color:var(--dim);font:500 8px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}.summary b{font-weight:500;color:var(--warn)}
+  .rows{padding:0 8px 6px}.row{display:grid;grid-template-columns:1fr 128px 50px;align-items:center;gap:10px;min-height:34px;padding:3px 8px;border-radius:7px}.row.active{background:rgba(184,220,119,.07);outline:1px solid rgba(184,220,119,.55);outline-offset:-1px}
+  .label{display:flex;align-items:center;gap:7px;font:600 12px var(--mono);letter-spacing:.03em}.shape{width:7px;height:7px;border-radius:50%;background:var(--accent)}.warn .shape{background:var(--warn);border-radius:1px;transform:rotate(45deg)}.crit .shape{background:var(--crit);clip-path:polygon(50% 0,100% 100%,0 100%)}.muted .shape{background:transparent;border:1px solid var(--dim)}
+  .meter{height:14px;background:repeating-linear-gradient(90deg,var(--line) 0 7px,transparent 7px 10px);border-radius:2px;overflow:hidden}.fill{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--accent) 0 7px,transparent 7px 10px)}.warn .fill{background:repeating-linear-gradient(90deg,var(--warn) 0 7px,transparent 7px 10px)}.crit .fill{background:repeating-linear-gradient(90deg,var(--crit) 0 7px,transparent 7px 10px)}.muted .fill{background:transparent}
+  .value{text-align:right;color:var(--ink);font:500 12px var(--mono);letter-spacing:-.02em}.value small{font-size:9px;color:var(--dim);font-weight:400}.warn .value{color:var(--warn)}.muted .value{color:var(--dim)}
+  .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:10px 16px 12px;color:var(--dim);font:500 8px var(--mono);letter-spacing:.05em;text-transform:uppercase}.go{color:var(--accent);font-size:11px}
+</style></head><body>
+<div class="popup" role="dialog" aria-label="lmon mini popup mockup">
+  <div class="head"><img class="mark" src="/favicon.svg" alt=""><span class="name">lmon</span><span class="meta">system snapshot</span><span class="close">×</span></div>
+  <div class="rule"></div>
+  <div class="summary"><span>Обновлено сейчас</span><span><b>1 предупреждение</b></span></div>
+  <div class="rows">
+    <div class="row active"><div class="label"><i class="shape"></i>CPU</div><div class="meter"><i class="fill" style="width:27%"></i></div><div class="value">27<small>%</small></div></div>
+    <div class="row"><div class="label"><i class="shape"></i>MEM</div><div class="meter"><i class="fill" style="width:58%"></i></div><div class="value">58<small>%</small></div></div>
+    <div class="row"><div class="label"><i class="shape"></i>SWP</div><div class="meter"><i class="fill" style="width:8%"></i></div><div class="value">12<small>%</small></div></div>
+    <div class="row warn"><div class="label"><i class="shape"></i>DSK</div><div class="meter"><i class="fill" style="width:72%"></i></div><div class="value">72<small>%</small></div></div>
+    <div class="row"><div class="label"><i class="shape"></i>NET</div><div class="meter"><i class="fill" style="width:44%"></i></div><div class="value">24<small> ms</small></div></div>
+    <div class="row"><div class="label"><i class="shape"></i>GTW</div><div class="meter"><i class="fill" style="width:44%"></i></div><div class="value">3<small> ms</small></div></div>
+    <div class="row"><div class="label"><i class="shape"></i>RUN</div><div class="meter"><i class="fill" style="width:44%"></i></div><div class="value">2</div></div>
+    <div class="row"><div class="label"><i class="shape"></i>TEMP</div><div class="meter"><i class="fill" style="width:64%"></i></div><div class="value">64<small>°</small></div></div>
+    <div class="row"><div class="label"><i class="shape"></i>GPU</div><div class="meter"><i class="fill" style="width:18%"></i></div><div class="value">18<small>%</small></div></div>
+    <div class="row"><div class="label"><i class="shape"></i>BAT</div><div class="meter"><i class="fill" style="width:91%"></i></div><div class="value">91<small>%</small></div></div>
+    <div class="row muted"><div class="label"><i class="shape"></i>FAN</div><div class="meter"><i class="fill"></i></div><div class="value">·</div></div>
+  </div>
+  <div class="foot"><span>Esc закрыть · ↑↓ выбрать</span><span class="go">enter — lmon →</span></div>
+</div>
+</body></html>
