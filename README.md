@@ -2,20 +2,20 @@
 
 **The pulse of your computer, in one line.**
 
-**English** · [По-русски / Russian](README.ru.md) · [Website](https://martiyanov.github.io/lmon/)
+**English** · [По-русски / Russian](README.ru.md) · [Website](https://lmon.martiyanov.com/)
 
 <p align="center">
-  <a href="https://martiyanov.github.io/lmon/"><img src="docs/img/screenshot-digits.png" width="340" alt="lmon: digits colored by state above the pinned colored header ribbon"></a>
+  <a href="https://lmon.martiyanov.com/"><img src="docs/img/screenshot-digits.png" width="340" alt="lmon: digits colored by state above the pinned colored header ribbon"></a>
   &nbsp;
-  <a href="https://martiyanov.github.io/lmon/"><img src="docs/img/screenshot-blocks.png" width="340" alt="lmon --bars: colored blocks, no digits"></a>
+  <a href="https://lmon.martiyanov.com/"><img src="docs/img/screenshot-blocks.png" width="340" alt="lmon --bars: colored blocks, no digits"></a>
   &nbsp;
-  <a href="https://martiyanov.github.io/lmon/"><img src="docs/img/screenshot-hybrid.png" width="340" alt="lmon --hybrid: digits on state-colored backgrounds"></a>
+  <a href="https://lmon.martiyanov.com/"><img src="docs/img/screenshot-hybrid.png" width="340" alt="lmon --hybrid: digits on state-colored backgrounds"></a>
   &nbsp;
-  <a href="https://martiyanov.github.io/lmon/"><img src="docs/img/screenshot-matrix.png" width="340" alt="lmon --matrix: green film-style glyphs (katakana, digits, Latin)"></a>
+  <a href="https://lmon.martiyanov.com/"><img src="docs/img/screenshot-matrix.png" width="340" alt="lmon --matrix: green film-style glyphs (katakana, digits, Latin)"></a>
 </p>
 <p align="center"><sub>Six display modes — plain digits, color blocks (<code>--bars</code>), hybrid (<code>--hybrid</code>), compact (<code>--compact</code>), horizontal (<code>--horizontal</code>) and matrix/rain (<code>--matrix</code>, <code>--rain</code>) — real values captured on macOS. The window can shrink to the width of the indicators:</sub></p>
 <p align="center">
-  <a href="https://martiyanov.github.io/lmon/"><img src="docs/img/screenshot-corner.png" width="330" alt="compact lmon window sized to the indicators, tucked into a screen corner"></a>
+  <a href="https://lmon.martiyanov.com/"><img src="docs/img/screenshot-corner.png" width="330" alt="compact lmon window sized to the indicators, tucked into a screen corner"></a>
 </p>
 
 Ever want to just know your machine is okay — without opening a task

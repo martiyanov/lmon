@@ -2,20 +2,20 @@
 
 **Пульс компьютера — в одной строке.**
 
-**[English](README.md)** · Русский · [Сайт с живой демкой](https://martiyanov.github.io/lmon/)
+**[English](README.md)** · Русский · [Сайт с живой демкой](https://lmon.martiyanov.com/)
 
 <p align="center">
-  <a href="https://martiyanov.github.io/lmon/"><img src="docs/img/screenshot-digits.png" width="340" alt="lmon: цифры цветом состояния над закреплённой снизу цветной лентой"></a>
+  <a href="https://lmon.martiyanov.com/"><img src="docs/img/screenshot-digits.png" width="340" alt="lmon: цифры цветом состояния над закреплённой снизу цветной лентой"></a>
   &nbsp;
-  <a href="https://martiyanov.github.io/lmon/"><img src="docs/img/screenshot-blocks.png" width="340" alt="lmon --bars: цветные квадраты без цифр"></a>
+  <a href="https://lmon.martiyanov.com/"><img src="docs/img/screenshot-blocks.png" width="340" alt="lmon --bars: цветные квадраты без цифр"></a>
   &nbsp;
-  <a href="https://martiyanov.github.io/lmon/"><img src="docs/img/screenshot-hybrid.png" width="340" alt="lmon --hybrid: цифры на цветной подложке"></a>
+  <a href="https://lmon.martiyanov.com/"><img src="docs/img/screenshot-hybrid.png" width="340" alt="lmon --hybrid: цифры на цветной подложке"></a>
   &nbsp;
-  <a href="https://martiyanov.github.io/lmon/"><img src="docs/img/screenshot-matrix.png" width="340" alt="lmon --matrix: зелёные символы в стиле фильма (катакана, цифры, латиница)"></a>
+  <a href="https://lmon.martiyanov.com/"><img src="docs/img/screenshot-matrix.png" width="340" alt="lmon --matrix: зелёные символы в стиле фильма (катакана, цифры, латиница)"></a>
 </p>
 <p align="center"><sub>Шесть режимов — цифры, цветные квадраты (<code>--bars</code>), гибрид (<code>--hybrid</code>), компактный (<code>--compact</code>), горизонтальный (<code>--horizontal</code>) и матрица/дождь (<code>--matrix</code>, <code>--rain</code>); значения настоящие, снятые на macOS. Окно можно ужать до ширины индикаторов:</sub></p>
 <p align="center">
-  <a href="https://martiyanov.github.io/lmon/"><img src="docs/img/screenshot-corner.png" width="330" alt="компактное окно lmon по ширине индикаторов, в углу экрана"></a>
+  <a href="https://lmon.martiyanov.com/"><img src="docs/img/screenshot-corner.png" width="330" alt="компактное окно lmon по ширине индикаторов, в углу экрана"></a>
 </p>
 
 Хочется просто видеть, всё ли с компьютером в порядке — не открывая

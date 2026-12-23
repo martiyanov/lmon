@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lmon — the pulse of your computer, in one line</title>
-<meta name="description" content="Minimal computer monitoring in the terminal: network, CPU, memory, temperature and disk. One binary for macOS, Linux and Windows.">
-<link rel="canonical" href="https://martiyanov.github.io/lmon/en/">
-<link rel="alternate" hreflang="ru" href="https://martiyanov.github.io/lmon/">
-<link rel="alternate" hreflang="en" href="https://martiyanov.github.io/lmon/en/">
-<link rel="alternate" hreflang="x-default" href="https://martiyanov.github.io/lmon/en/">
+<meta name="description" content="Minimal computer monitoring in the terminal: network, CPU, memory, temperature and disk. One binary for macOS, Linux and Windows, a tmux plugin and an Omarchy bar widget.">
+<link rel="canonical" href="https://lmon.martiyanov.com/en/">
+<link rel="alternate" hreflang="ru" href="https://lmon.martiyanov.com/">
+<link rel="alternate" hreflang="en" href="https://lmon.martiyanov.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://lmon.martiyanov.com/en/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://martiyanov.github.io/lmon/">
+<meta property="og:url" content="https://lmon.martiyanov.com/en/">
 <meta property="og:title" content="lmon — the pulse of your computer, in one line">
 <meta property="og:description" content="Network, CPU, memory, temperature and disk — as color in your terminal. macOS, Linux, Windows.">
-<meta property="og:image" content="https://martiyanov.github.io/lmon/img/og.png">
+<meta property="og:image" content="https://lmon.martiyanov.com/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --bg:#0b0f0d; --panel:#111713; --line:#243027; --ink:#d9e6dc; --dim:#7f9185; --green:#7ee787; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
@@ -41,6 +41,9 @@
   .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
   .card p { color:var(--dim); font-size:14px; }
   .card b { color:var(--green); font:600 13px var(--mono); }
+  .surfaces .card { display:flex; flex-direction:column; gap:8px; }
+  .status { color:var(--green); font:600 10px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+  .status.soon { color:var(--dim); }
   footer { border-top:1px solid var(--line); margin-top:56px; padding-top:18px; color:var(--dim); font-size:13px; display:flex; gap:14px; flex-wrap:wrap; }
   @media (max-width:640px) { main { padding-top:40px; } .two { grid-template-columns:1fr; } }
 </style>
@@ -54,7 +57,19 @@
     <code>brew install martiyanov/tap/lmon</code>
     <code>sudo dpkg -i lmon_amd64.deb</code>
   </div>
-  <p class="links"><a href="https://github.com/martiyanov/lmon">GitHub</a> · <a href="https://github.com/martiyanov/lmon/blob/main/README.md">README</a> · <a href="#install">install</a> · <a href="#modes">modes</a> · <a href="#quick">quick start</a></p>
+  <p class="links"><a href="https://github.com/martiyanov/lmon">GitHub</a> · <a href="https://github.com/martiyanov/lmon/blob/main/README.md">README</a> · <a href="#interfaces">interfaces</a> · <a href="#install">install</a> · <a href="#modes">modes</a> · <a href="#quick">quick start</a></p>
+
+  <section id="interfaces">
+    <h2>One utility — every surface</h2>
+    <div class="grid surfaces">
+      <div class="card"><span class="status">available</span><b>lmon · terminal</b><p>Full TUI for macOS, Linux and Windows. Latest version — 1.57.3.</p></div>
+      <div class="card"><span class="status">available</span><b>tmux · TPM</b><p>Popup on <code>prefix + l</code> and an optional status-line segment.</p></div>
+      <div class="card"><span class="status">listed</span><b>Omarchy · bar widget</b><p>Version 1.2.0: two five-segment CPU/MEM gauges, tooltip and a compact popup. <a href="https://plugins.omarchy.org/plugin.html?id=io.github.martiyanov.lmon">On Omarchy Marketplace</a>.</p></div>
+      <div class="card"><span class="status soon">planned</span><b>macOS · menu bar</b><p>Native five-segment indicators in the menu bar; data from <code>lmon --once --json</code>.</p></div>
+      <div class="card"><span class="status soon">researching</span><b>Windows · taskbar</b><p>System tray and compact gauges. Windows 11 has no official taskbar-toolbar API.</p></div>
+    </div>
+    <p class="links">Releases: <a href="https://github.com/martiyanov/lmon/releases/tag/v1.57.3">lmon 1.57.3</a> · <a href="https://github.com/martiyanov/lmon/releases">all versions</a> · <a href="https://plugins.omarchy.org/plugin.html?id=io.github.martiyanov.lmon">Omarchy plugin 1.2.0</a></p>
+  </section>
 
   <section id="install">
     <h2>Install</h2>
