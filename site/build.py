@@ -76,8 +76,8 @@ def header(lang):
     home = "/" if ru else "/en/"
     pre = "" if ru else "/"
     tr = {
-        "ru": dict(nav=[("why", "Зачем"), ("modes", "Режимы"), ("surfaces", "Поверхности"), ("macos", "macOS"), ("install", "Установка")], gh="GitHub ↗", lang="EN", langhref="/en/", langcode="en", support="Поддержать", supporthref="/donate/"),
-        "en": dict(nav=[("why", "Why"), ("modes", "Modes"), ("surfaces", "Surfaces"), ("macos", "macOS"), ("install", "Install")], gh="GitHub ↗", lang="RU", langhref="/", langcode="ru", support="Support", supporthref="/en/donate/"),
+        "ru": dict(nav=[("why", "Зачем"), ("modes", "Режимы"), ("surfaces", "Поверхности"), ("macos", "macOS"), ("windows", "Windows"), ("install", "Установка")], gh="GitHub ↗", lang="EN", langhref="/en/", langcode="en", support="Поддержать", supporthref="/donate/"),
+        "en": dict(nav=[("why", "Why"), ("modes", "Modes"), ("surfaces", "Surfaces"), ("macos", "macOS"), ("windows", "Windows"), ("install", "Install")], gh="GitHub ↗", lang="RU", langhref="/", langcode="ru", support="Support", supporthref="/en/donate/"),
     }[lang]
     nav = "".join(f'<a href="{pre}#{k}">{v}</a>' for k, v in tr["nav"])
     return f'''<header class="site-header">
@@ -107,7 +107,7 @@ def footer(lang):
         return '''<footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><a class="footer-brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">lmon</a><p class="footer-tag">Один взгляд — и всё понятно. Бесплатно, открыто, без телеметрии.</p></div>
-    <div><h2 class="footer-head">Продукт</h2><ul class="footer-links"><li><a href="#modes">Режимы</a></li><li><a href="#surfaces">Поверхности</a></li><li><a href="#macos">macOS</a></li><li><a href="#install">Установка</a></li></ul></div>
+    <div><h2 class="footer-head">Продукт</h2><ul class="footer-links"><li><a href="#modes">Режимы</a></li><li><a href="#surfaces">Поверхности</a></li><li><a href="#macos">macOS</a></li><li><a href="#windows">Windows</a></li><li><a href="#install">Установка</a></li></ul></div>
     <div><h2 class="footer-head">Код</h2><ul class="footer-links"><li><a href="https://github.com/martiyanov/lmon">GitHub</a></li><li><a href="https://github.com/martiyanov/lmon/releases">Релизы</a></li><li><a href="https://github.com/martiyanov/lmon/blob/main/README.ru.md">README</a></li></ul></div>
     <div><h2 class="footer-head">Ещё</h2><ul class="footer-links"><li><a href="/donate/">Поддержать lmon</a></li><li><a href="https://github.com/martiyanov/lmon-tmux">tmux plugin</a></li><li><a href="/en/" lang="en">English</a></li></ul></div>
   </div>
@@ -116,7 +116,7 @@ def footer(lang):
     return '''<footer class="site-footer"><div class="wrap">
   <div class="footer-grid">
     <div><a class="footer-brand" href="/en/"><img src="/favicon.svg" width="28" height="28" alt="">lmon</a><p class="footer-tag">See what’s happening at a glance. Free, open, telemetry-free.</p></div>
-    <div><h2 class="footer-head">Product</h2><ul class="footer-links"><li><a href="#modes">Modes</a></li><li><a href="#surfaces">Surfaces</a></li><li><a href="#macos">macOS</a></li><li><a href="#install">Install</a></li></ul></div>
+    <div><h2 class="footer-head">Product</h2><ul class="footer-links"><li><a href="#modes">Modes</a></li><li><a href="#surfaces">Surfaces</a></li><li><a href="#macos">macOS</a></li><li><a href="#windows">Windows</a></li><li><a href="#install">Install</a></li></ul></div>
     <div><h2 class="footer-head">Code</h2><ul class="footer-links"><li><a href="https://github.com/martiyanov/lmon">GitHub</a></li><li><a href="https://github.com/martiyanov/lmon/releases">Releases</a></li><li><a href="https://github.com/martiyanov/lmon/blob/main/README.md">README</a></li></ul></div>
     <div><h2 class="footer-head">More</h2><ul class="footer-links"><li><a href="/en/donate/">Support lmon</a></li><li><a href="https://github.com/martiyanov/lmon-tmux">tmux plugin</a></li><li><a href="/" lang="ru">Русский</a></li></ul></div>
   </div>
@@ -257,7 +257,7 @@ def surfaces_section(lang):
     </div>
     <div class="roadmap">
       <span class="label">дальше</span>
-      <div class="road-item"><h3>Windows · tray / taskbar</h3><p>Системный трей и компактные шкалы. Официального taskbar-toolbar API в Windows 11 нет.</p><span class="state state--soon">следующий</span></div>
+      <div class="road-item"><h3>Windows · установщик</h3><p>Публичный preview уже есть. Дальше — установщик, подпись и автообновление.</p><span class="state state--soon">preview</span></div>
       <div class="road-item"><h3>macOS · Mac App Store</h3><p>App Sandbox, подпись и ревью — после первого GitHub-релиза.</p><span class="state state--soon">позже</span></div>
     </div>
   </div>
@@ -275,7 +275,7 @@ def surfaces_section(lang):
     </div>
     <div class="roadmap">
       <span class="label">next</span>
-      <div class="road-item"><h3>Windows · tray / taskbar</h3><p>System tray and compact gauges. Windows 11 has no official taskbar-toolbar API.</p><span class="state state--soon">next</span></div>
+      <div class="road-item"><h3>Windows · installer</h3><p>Public preview is out. Next: installer, signing and auto-update.</p><span class="state state--soon">preview</span></div>
       <div class="road-item"><h3>macOS · Mac App Store</h3><p>App Sandbox, signing and review — after the first GitHub release.</p><span class="state state--soon">later</span></div>
     </div>
   </div>
@@ -324,13 +324,55 @@ def macos_section(lang):
 </section>'''
 
 
+def windows_section(lang):
+    if lang == "ru":
+        return '''<section class="section" id="windows">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index">05 / windows</span>
+      <div><h2 class="section-title">Тот же взгляд —<br><em>и в Windows.</em></h2><p class="section-lede">В Windows 11 три шкалы живут прямо в панели задач рядом с погодой, в Windows 10 — в области уведомлений. На панели только цвет и форма; цифры и подробности — при наведении и по клику.</p></div>
+    </div>
+    <div class="macos-release windows-release">
+      <figure class="macos-shot"><img src="/assets/img/windows-taskbar.png" width="1920" height="105" loading="lazy" alt="Шкалы lmon в панели задач Windows 11 рядом с погодой"></figure>
+      <div class="macos-copy">
+        <span class="state state--live">v0.1.0 · GitHub Release</span>
+        <h3>lmon для Windows</h3>
+        <p>Windows 11: виджет в taskbar без цифр и подписей. Windows 10: та же логика в трее. Наведение — один tooltip, клик — мини-lmon со всеми значениями, настройками и кнопкой запуска терминала.</p>
+        <ul><li>Windows 11 · taskbar-виджет</li><li>Windows 10 · tray</li><li>lmon 1.57.3 уже внутри</li></ul>
+        <div class="macos-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon-windows/releases/download/v0.1.0/lmon-windows-0.1.0.zip">Скачать для Windows <span aria-hidden="true">↓</span></a><a class="button button--ghost" href="https://github.com/martiyanov/lmon-windows/releases/tag/v0.1.0">Что нового</a></div>
+        <p class="macos-note">Ранний preview: сборка не подписана, SmartScreen может предупредить. Taskbar-виджет Windows 11 использует открытую Deskband11Lib и неофициальную поверхность панели задач — может сломаться после обновления Windows. Инструкция — в <a href="https://github.com/martiyanov/lmon-windows#readme">README</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>'''
+    return '''<section class="section" id="windows">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index">05 / windows</span>
+      <div><h2 class="section-title">The same glance —<br><em>on Windows too.</em></h2><p class="section-lede">On Windows 11 three gauges live directly in the taskbar next to the weather; on Windows 10 they sit in the notification area. Colour and shape on the bar — numbers and details on hover and click.</p></div>
+    </div>
+    <div class="macos-release windows-release">
+      <figure class="macos-shot"><img src="/assets/img/windows-taskbar.png" width="1920" height="105" loading="lazy" alt="lmon gauges in the Windows 11 taskbar next to the weather widget"></figure>
+      <div class="macos-copy">
+        <span class="state state--live">v0.1.0 · GitHub Release</span>
+        <h3>lmon for Windows</h3>
+        <p>Windows 11: a taskbar widget with no numbers or labels. Windows 10: the same idea in the tray. Hover for one tooltip; click for a mini-lmon with all values, Settings and a terminal launch button.</p>
+        <ul><li>Windows 11 · taskbar widget</li><li>Windows 10 · tray</li><li>lmon 1.57.3 is already inside</li></ul>
+        <div class="macos-actions"><a class="button button--solid" href="https://github.com/martiyanov/lmon-windows/releases/download/v0.1.0/lmon-windows-0.1.0.zip">Download for Windows <span aria-hidden="true">↓</span></a><a class="button button--ghost" href="https://github.com/martiyanov/lmon-windows/releases/tag/v0.1.0">What's new</a></div>
+        <p class="macos-note">Early preview: the build is unsigned and SmartScreen may warn. The Windows 11 taskbar widget uses the open-source Deskband11Lib and an undocumented taskbar surface — a Windows update may break it. See the <a href="https://github.com/martiyanov/lmon-windows#readme">README</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>'''
+
+
 def install_section(lang):
     ru = lang == "ru"
     if ru:
         return '''<section class="section" id="install">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-index">05 / установка</span>
+      <span class="section-index">06 / установка</span>
       <div><h2 class="section-title">В свой угол —<br><em>за одну команду.</em></h2><p class="section-lede">lmon — один бинарник. Выберите платформу; остальные варианты и подробности — в README.</p></div>
     </div>
     <div class="install-grid">
@@ -357,7 +399,7 @@ lmon --version</code></pre></details><div class="install-foot"><small>Windows Te
     return '''<section class="section" id="install">
   <div class="wrap">
     <div class="section-head">
-      <span class="section-index">05 / install</span>
+      <span class="section-index">06 / install</span>
       <div><h2 class="section-title">Into your corner —<br><em>in one command.</em></h2><p class="section-lede">lmon is one binary. Choose your platform; other options and details live in the README.</p></div>
     </div>
     <div class="install-grid">
@@ -431,7 +473,7 @@ def hero(lang):
 
 def build_home(lang):
     ru = lang == "ru"
-    intro = hero(lang) + why_section(lang) + modes_section(lang) + surfaces_section(lang) + macos_section(lang) + install_section(lang) + '\n</main>\n' + footer(lang) + '\n<script src="/assets/site.js"></script>\n</body>\n</html>\n'
+    intro = hero(lang) + why_section(lang) + modes_section(lang) + surfaces_section(lang) + macos_section(lang) + windows_section(lang) + install_section(lang) + '\n</main>\n' + footer(lang) + '\n<script src="/assets/site.js"></script>\n</body>\n</html>\n'
     if ru:
         h = head("ru", "lmon — один взгляд, и всё понятно", "lmon показывает нужные показатели прямо в терминале и баре: сначала цвет, потом форма, цифры — если хочется точности. Настраиваемые индикаторы, macOS, Linux, Windows.", "/", "lmon показывает нужные показатели в терминале и баре: сначала цвет, потом форма, цифры — если хочется точности. Настраиваемый bar-виджет Omarchy и tmux-плагин.")
         return h + header("ru") + intro
