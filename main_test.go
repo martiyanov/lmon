@@ -1181,3 +1181,21 @@ func TestMatrixShowsGreenColumns(t *testing.T) {
 		t.Error("matrix glyph for a green value is a space")
 	}
 }
+
+func TestMatrixGlyphsStayFrozen(t *testing.T) {
+	u := &ui{matrix: true}
+	rs := []reading{
+		{id: "N", head: "NET", v: 20, green: 50, yellow: 150, red: 300},
+		{id: "M", head: "MEM", v: 40, green: 60, yellow: 85, red: 97},
+	}
+	u.freezeMatrixGlyphs(rs)
+	first := u.dataRow(rs)
+	for i := 0; i < 30; i++ {
+		if got := u.dataRow(rs); got != first {
+			t.Fatalf("matrix glyphs changed on redraw %d: %q -> %q", i, first, got)
+		}
+	}
+	if got := strings.Count(first, " "); got != 1 {
+		t.Errorf("frozen row %q has %d separators, want 1", first, got)
+	}
+}

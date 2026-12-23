@@ -1545,8 +1545,9 @@ type reading struct {
 	head               string
 	v                  int
 	green, yellow, red int
-	invert             bool // больше — лучше (батарея)
-	blank              bool // пустой столбик-разделитель из --cols (NG,,M)
+	invert             bool   // больше — лучше (батарея)
+	blank              bool   // пустой столбик-разделитель из --cols (NG,,M)
+	glyph              string // --matrix: замороженные символы этого замера
 }
 
 // colRegistry — все известные колонки; ключ — однобуквенный id из --cols.
@@ -2267,6 +2268,61 @@ func hLabel(r reading, full bool) string {
 	return r.id
 }
 
+// freezeMatrixGlyphs фиксирует случайные символы один раз на замер.
+// Без этого drawGrid перерисовывает старые строки и перегенерирует
+// матричные символы на каждом тике — колонки мерцают.
+func (u *ui) freezeMatrixGlyphs(rs []reading) {
+	if !u.matrix {
+		return
+	}
+	width := 3
+	if u.compact {
+		width = 1
+	}
+	used := map[rune]bool{}
+	for i := range rs {
+		r := &rs[i]
+		if r.glyph != "" {
+			for _, g := range r.glyph {
+				if g != ' ' {
+					used[g] = true
+				}
+			}
+			continue
+		}
+		if r.blank || r.v < 0 {
+			continue
+		}
+		sev := r.severity()
+		if r.v == 999 {
+			sev = 1
+		}
+		var s string
+		if r.v == 0 {
+			z := zeroGlyph()
+			if width >= 3 {
+				s = " " + string(z) + " "
+			} else {
+				s = string(z)
+			}
+		} else if width >= 3 {
+			s = string([]rune{
+				runeForRow(sev, used),
+				runeForRow(sev, used),
+				runeForRow(sev, used),
+			})
+		} else {
+			s = string(matrixGlyphFor(sev, used))
+		}
+		r.glyph = s
+		for _, g := range s {
+			if g != ' ' {
+				used[g] = true
+			}
+		}
+	}
+}
+
 // dataRow — строка значений (цифры или квадраты) без служебных символов.
 func (u *ui) dataRow(rs []reading) string {
 	if u.matrix {
@@ -2281,27 +2337,35 @@ func (u *ui) dataRow(rs []reading) string {
 				cells[j] = strings.Repeat(" ", width)
 				continue
 			}
-			sev := r.severity()
-			if r.v == 999 {
-				sev = 1
-			}
-			var s string
-			if r.v == 0 {
-				z := zeroGlyph()
-				if width >= 3 {
-					s = " " + string(z) + " "
-				} else {
-					s = string(z)
+			s := r.glyph
+			if s != "" {
+				for _, g := range s {
+					if g != ' ' {
+						used[g] = true
+					}
 				}
-			} else if width >= 3 {
-				// три разных символа уровня из матричного набора
-				s = string([]rune{
-					runeForRow(sev, used),
-					runeForRow(sev, used),
-					runeForRow(sev, used),
-				})
 			} else {
-				s = string(matrixGlyphFor(sev, used))
+				sev := r.severity()
+				if r.v == 999 {
+					sev = 1
+				}
+				if r.v == 0 {
+					z := zeroGlyph()
+					if width >= 3 {
+						s = " " + string(z) + " "
+					} else {
+						s = string(z)
+					}
+				} else if width >= 3 {
+					// три разных символа уровня из матричного набора
+					s = string([]rune{
+						runeForRow(sev, used),
+						runeForRow(sev, used),
+						runeForRow(sev, used),
+					})
+				} else {
+					s = string(matrixGlyphFor(sev, used))
+				}
 			}
 			if u.color {
 				s = "\x1b[38;5;46m" + s + reset
@@ -2565,6 +2629,7 @@ func compactLabel(r reading) string {
 
 // emit выводит строку значений и обновляет цвет нижнего заголовка.
 func (u *ui) emit(rs []reading) {
+	u.freezeMatrixGlyphs(rs)
 	u.lastRS = rs
 	if !u.tty {
 		fmt.Fprintln(u.w, u.dataRow(rs))
