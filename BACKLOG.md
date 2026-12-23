@@ -10,6 +10,33 @@
 
 ## Продукт / UI
 
+- [ ] **lmon для macOS: релиз в Mac App Store.** *(владелец, 23.12.2026)*
+  Цель — выпустить `lmon-mac` (SwiftUI menu bar app) в Mac App Store, а не
+  только локальным `dist/lmon.app`. Локальный MVP уже есть в отдельном
+  репозитории `/Users/a123/Проекты/lmon-mac` (SwiftUI `MenuBarExtra`,
+  единый tooltip, попап-мини-lmon, Settings). Перед релизом проверить
+  главный блокер: **App Sandbox**. Приложению нужен фоновый запуск
+  `lmon --once --json`; для магазина CLI-бинарник нужно встроить в
+  `lmon.app/Contents/Resources` (не искать Homebrew-путь), подписать той
+  же командой и проверить, что sandbox пропускает ping/сеть и чтение
+  всех датчиков. Если `/sbin/ping` или системные датчики под sandbox
+  недоступны — переходить на нативные Swift-измерения или XPC-helper,
+  не пытаться обходить sandbox.
+  Обязательные шаги релиза: Apple Developer Program (платный аккаунт
+  владельца) → App Store Connect (Mac App Store app, bundle id
+  `com.martiyanov.lmon`) → App Sandbox entitlements/хардненинг →
+  Distribution certificate + provisioning profile → архив/Xcode Build →
+  `PrivacyInfo.xcprivacy` (UserDefaults и другие required-reason API;
+  сбор данных — проверить фактически) → иконка приложения и скриншоты
+  (popup и menu bar) → описание, support/privacy URL, категория
+  Utilities → TestFlight → App Review. Учесть, что App Store-версия
+  должна быть самодостаточной (нельзя требовать отдельной установки
+  Homebrew) и что после релиза придётся обновлять свою сборку lmon
+  внутри app bundle. Отдельная проверка: `lmon →` должен открывать
+  Terminal/полный TUI в sandbox-разрешённом сценарии. До релиза MVP
+  остаётся ad-hoc signed. После App Store — добавить иконку, внешнюю
+  notarization-сборку и Windows-версию.
+
 - [x] **RUN: цвет по числу ядер** *(исследование проведено 31.10.2026)*.
   Пороги сейчас фиксированные (зелёный ≤4, жёлтый ≤8) — на MacBook Pro
   M1 Pro (8 ядер) load 4–6 держится постоянно и вечно жёлтый, хотя это
@@ -88,8 +115,9 @@
   подходит: это PowerShell на Linux, без Windows API.
   Приёмка: `lmon --once` на Windows выдаёт NET GTW MEM, подсказки
   появляются в stderr, `go test` в ВМ зелёный.
-- [ ] **Индексация: верификация** в Google Search Console и Яндекс.Вебмастере
-  — владелец создаёт свойство и даёт метатег, агент вставляет в оба index.html.
+- [x] **Индексация: верификация** в Google Search Console и Яндекс.Вебмастере
+  — сделано 23.12.2026: оба свойства подтверждены, sitemap отправлен;
+  Bing Webmaster Tools также подтверждён и sitemap принят.
 
 ## Продвижение
 
