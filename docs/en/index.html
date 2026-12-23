@@ -46,6 +46,14 @@
   .status.soon { color:var(--dim); }
   footer { border-top:1px solid var(--line); margin-top:56px; padding-top:18px; color:var(--dim); font-size:13px; display:flex; gap:14px; flex-wrap:wrap; }
   @media (max-width:640px) { main { padding-top:40px; } .two { grid-template-columns:1fr; } }
+  .support-card { display:flex; gap:18px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .support-card img { width:132px; height:132px; border-radius:8px; background:#fff; padding:6px; flex:none; }
+  .support-copy { min-width:0; flex:1; }
+  .donate-row { display:flex; gap:8px; flex-wrap:wrap; align-items:stretch; margin:10px 0; }
+  .donate-row code { flex:1; min-width:200px; word-break:break-all; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font:13px var(--mono); color:var(--ink); }
+  .copy-btn { border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--green); padding:8px 12px; font:13px var(--mono); cursor:pointer; }
+  .copy-btn:hover { border-color:var(--green); }
+  @media (max-width:640px) { .support-card { flex-direction:column; align-items:flex-start; } }
 </style>
 </head>
 <body>
@@ -57,7 +65,7 @@
     <code>brew install martiyanov/tap/lmon</code>
     <code>sudo dpkg -i lmon_amd64.deb</code>
   </div>
-  <p class="links"><a href="https://github.com/martiyanov/lmon">GitHub</a> · <a href="https://github.com/martiyanov/lmon/blob/main/README.md">README</a> · <a href="#interfaces">interfaces</a> · <a href="#install">install</a> · <a href="#modes">modes</a> · <a href="#quick">quick start</a></p>
+  <p class="links"><a href="https://github.com/martiyanov/lmon">GitHub</a> · <a href="https://github.com/martiyanov/lmon/blob/main/README.md">README</a> · <a href="#interfaces">interfaces</a> · <a href="#install">install</a> · <a href="#modes">modes</a> · <a href="#quick">quick start</a> · <a href="#support">support</a></p>
 
   <section id="interfaces">
     <h2>One utility — every surface</h2>
@@ -143,6 +151,19 @@ lmon --top 10</pre></div>
     <code>lmon --save-config</code>, then edit <code>~/.config/lmon/config</code>.</p>
   </section>
 
+  <section id="support">
+    <h2>Support lmon</h2>
+    <p class="lead">lmon is free, open source and telemetry-free. If it helps you every day, you can support its development — voluntarily and with no obligations. A donation is not a payment for a service.</p>
+    <div class="support-card">
+      <img src="../img/donate-ton.png" width="132" height="132" alt="QR code for the lmon TON address" loading="lazy">
+      <div class="support-copy">
+        <b>TON</b>
+        <p class="note">TON and USDT on the TON network. Send only on the TON network.</p>
+        <div class="donate-row"><code id="ton-address">UQBK5vbqkwy_DPyRUkKeNhTxgf7wzl4Bp2k0BHIntrowGBVi</code><button type="button" class="copy-btn" data-copy="ton-address" data-copied="Copied">Copy address</button></div>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <span>macOS · Linux · Windows · MIT</span>
     <a href="../">Русский</a>
@@ -150,5 +171,39 @@ lmon --top 10</pre></div>
     <a href="../media/reel-benefit-en.mp4">real TUI</a>
   </footer>
 </main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var value = document.getElementById(button.getAttribute('data-copy')).textContent;
+    function done() {
+      var old = button.textContent;
+      button.textContent = button.getAttribute('data-copied');
+      setTimeout(function () { button.textContent = old; }, 1500);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(value).then(done).catch(function () {
+        var range = document.createRange();
+        range.selectNodeContents(document.getElementById(button.getAttribute('data-copy')));
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        document.execCommand('copy');
+        selection.removeAllRanges();
+        done();
+      });
+    } else {
+      var range = document.createRange();
+      range.selectNodeContents(document.getElementById(button.getAttribute('data-copy')));
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      document.execCommand('copy');
+      selection.removeAllRanges();
+      done();
+    }
+  });
+});
+</script>
+
 </body>
 </html>
