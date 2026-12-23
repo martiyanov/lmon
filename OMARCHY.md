@@ -149,34 +149,44 @@ first-party каталог. Обычный путь сообщества — mar
 - Не хранить секреты и не выполнять пользовательские команды без явного
   согласия.
 
-### Manifest-заготовка
+### Актуальный manifest
 
 ```json
 {
   "schemaVersion": 1,
   "id": "io.github.martiyanov.lmon",
   "name": "lmon — system pulse",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "martiyanov",
   "description": "Minimal terminal-grade system diagnostics in the Omarchy bar.",
-  "kinds": ["bar-widget", "panel"],
-  "entryPoints": { "barWidget": "BarWidget.qml", "panel": "Panel.qml" },
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
   "barWidget": {
     "displayName": "lmon",
+    "description": "System pulse from lmon",
     "category": "System",
     "allowMultiple": false,
     "defaultSection": "right",
-    "defaults": { "cols": "NGCMTUS", "interval": 3 },
+    "defaults": {
+      "items": "CM",
+      "style": "text",
+      "cols": "NGLMTC",
+      "interval": 5
+    },
     "schema": [
-      { "key": "cols", "type": "string", "label": "Columns" },
-      { "key": "interval", "type": "number", "label": "Poll interval (s)" }
+      { "key": "items", "type": "string", "label": "Bar items", "description": "lmon column letters, e.g. CM or CLM", "defaultValue": "CM" },
+      { "key": "style", "type": "string", "label": "Bar style", "description": "text or blocks", "defaultValue": "text" },
+      { "key": "cols", "type": "string", "label": "Panel columns", "description": "lmon columns shown in the popup", "defaultValue": "NGLMTC" },
+      { "key": "interval", "type": "integer", "label": "Poll interval (seconds)", "min": 1, "max": 60, "step": 1, "defaultValue": 5 }
     ]
   }
 }
 ```
 
-Это заготовка; точные поля manifest и API QML надо проверить на актуальной
-Omarchy 4.5/4.6 и `omarchy-shell shell rescanPlugins` в Linux-ВМ.
+Точные поля manifest и API QML проверены на Omarchy 4.6 (Try Omarchy): bar-widget,
+встроенный KeyboardPanel, настройки через `omarchy bar set` / `shell.json`.
 
 ## План пакета `lmon` для omarchy-pkgs
 
@@ -202,8 +212,7 @@ Omarchy 4.5/4.6 и `omarchy-shell shell rescanPlugins` в Linux-ВМ.
    panel → TUI), скриншоты всех режимов.
 3. **P0:** пройти marketplace submission/validation; получить listing до
    открытия конкурса; проверить ID.
-4. **P1:** bar-widget + panel + кнопка открытия TUI; конфиг cols/interval;
-   graceful error states; no sudo; тест на Omarchy 4.5 и 4.6.
+4. **P1:** bar-widget + встроенный KeyboardPanel + кнопка открытия TUI; настройки items/style/cols/interval; CPU/MEM по умолчанию; graceful error states; no sudo; тест на Omarchy 4.6.
 5. **P1:** README/лендинг с одной фразой «lmon — не ещё один CPU-виджет,
    а полноценный терминальный монитор в баре»; короткое демо.
 6. **P2:** когда contest.omarchy.org анонсирует следующий конкурс — подать
