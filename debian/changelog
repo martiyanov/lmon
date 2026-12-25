@@ -1,5 +1,13 @@
-lmon (1.57.2-1) UNRELEASED; urgency=medium
+lmon (1.57.4-1) unstable; urgency=medium
 
-  * Initial packaging for Debian. (Closes: #1158732)
+  * New upstream release 1.57.4. (Closes: #1158732)
+  * Build-Depends: drop gcc (already in build-essential); require
+    golang-go >= 1.22.
+  * Use ${shlibs:Depends} instead of a hardcoded libc6 dependency.
+  * Add Static-Built-Using for the Go binary.
+  * Drop deprecated DH_GOPKG export; keep GO111MODULE=on for vendored build.
+  * Clean the go-built lmon binary via debian/clean.
+  * Bump Standards-Version to 4.7.4.
+  * Update the manual page to 1.57.4; use debhelper compat 14.
 
- -- martiyanov <martiyanov@gmail.com>  Tue, 22 Dec 2026 14:20:00 +0300
+ -- martiyanov <martiyanov@gmail.com>  Fri, 25 Dec 2026 15:16:24 +0300

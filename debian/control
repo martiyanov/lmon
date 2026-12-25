@@ -2,8 +2,8 @@ Source: lmon
 Section: utils
 Priority: optional
 Maintainer: martiyanov <martiyanov@gmail.com>
-Build-Depends: debhelper-compat (= 13), dh-golang, golang-go, gcc
-Standards-Version: 4.6.2
+Build-Depends: debhelper-compat (= 14), dh-golang, golang-go (>= 1.22~)
+Standards-Version: 4.7.4
 Homepage: https://github.com/martiyanov/lmon
 Vcs-Git: https://github.com/martiyanov/lmon.git
 Vcs-Browser: https://github.com/martiyanov/lmon
@@ -12,7 +12,8 @@ XS-Go-Import-Path: github.com/martiyanov/lmon
 
 Package: lmon
 Architecture: any
-Depends: ${misc:Depends}, libc6
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Static-Built-Using: ${misc:Static-Built-Using}
 Description: minimal terminal system monitor
  lmon is a lightweight terminal monitor for Linux and macOS. It shows
  network latency, gateway latency, CPU usage, load average, memory, swap,

@@ -1,7 +1,5 @@
 #!/usr/bin/make -f
-export DH_GOPKG := github.com/martiyanov/lmon
 export GO111MODULE := on
-
 %:
 	dh $@ --with golang
 
