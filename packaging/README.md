@@ -75,9 +75,14 @@ sudo dnf install lmon
 ## ITP
 
 - Debian ITP bug: [#1158732](https://bugs.debian.org/1158732) и RFS
-  [#1158734](https://bugs.debian.org/1158734) были закрыты мейнтейнером
-  22.12.2026, но **переоткрыты 25.12.2026** после исправления packaging.
-  RFS retitled в `RFS: lmon/1.57.4-1 [ITP] -- minimal terminal system monitor`.
+  [#1158734](https://bugs.debian.org/1158734): 22.12.2026 закрыты мейнтейнером;
+  25.12.2026 переоткрыты после исправления packaging (RFS retitled в
+  `RFS: lmon/1.57.4-1 [ITP] -- minimal terminal system monitor`).
+- **25.12.2026 16:18** Tobias Frost снова закрыл оба бага: проект слишком новый
+  (первый коммит — октябрь 2026), нет доказанной пользовательской базы и
+  долгосрочной жизнеспособности; Debian — не PPA для свежих проектов.
+  Возвращаться с ITP/RFS — только после роста проекта и появления
+  доказательств реального использования.
 - Исправления после ревью 25.12.2026: убран `gcc` из Build-Depends,
   `${shlibs:Depends}` вместо жёсткого `libc6`, добавлен
   `Static-Built-Using: ${misc:Static-Built-Using}`, Standards-Version 4.7.4,
