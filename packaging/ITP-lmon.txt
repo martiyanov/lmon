@@ -6,7 +6,7 @@ Owner: martiyanov <martiyanov@gmail.com>
 X-Debbugs-Cc: debian-devel@lists.debian.org
 
 * Package name    : lmon
-  Version         : 1.57.2
+  Version         : 1.57.4
   Upstream Author : martiyanov <martiyanov@gmail.com>
 * URL             : https://github.com/martiyanov/lmon
 * License         : Expat

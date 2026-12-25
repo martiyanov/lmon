@@ -1,4 +1,4 @@
-Subject: RFS: lmon/1.57.2-1 [ITP] -- minimal terminal system monitor
+Subject: RFS: lmon/1.57.4-1 [ITP] -- minimal terminal system monitor
 
 Package: sponsorship-requests
 Severity: wishlist
@@ -8,7 +8,7 @@ Dear mentors,
 I am looking for a sponsor for my package "lmon":
 
  * Package name    : lmon
-   Version         : 1.57.2-1
+   Version         : 1.57.4-1
    Upstream Author : martiyanov <martiyanov@gmail.com>
  * URL             : https://github.com/martiyanov/lmon
  * License         : Expat
@@ -25,10 +25,17 @@ following URL:
 
 Alternatively, one can download the package with dget using this command:
 
-  dget -x https://mentors.debian.net/debian/pool/main/l/lmon/lmon_1.57.2-1.dsc
+  dget -x https://mentors.debian.net/debian/pool/main/l/lmon/lmon_1.57.4-1.dsc
 
 Changes since the last upload:
-  * Initial packaging. (Closes: #1158732)
+  * Update to upstream 1.57.4.
+  * Drop gcc from Build-Depends; require golang-go >= 1.22.
+  * Use ${shlibs:Depends} instead of hardcoding libc6.
+  * Add Static-Built-Using: ${misc:Static-Built-Using}.
+  * Bump Standards-Version to 4.7.4 and debhelper compat to 14.
+  * Drop the deprecated DH_GOPKG export.
+  * Add debian/clean to remove the go-built lmon binary.
+  * Update the manual page to 1.57.4.
 
 Regards,
 Stepan Martianov

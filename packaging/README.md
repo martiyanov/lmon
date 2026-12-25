@@ -7,7 +7,7 @@
 ```sh
 # из клона lmon
 gbp buildpackage -us -uc       # или dpkg-buildpackage -us -uc
-lintian lmon_1.57.1-1_amd64.changes
+lintian lmon_1.57.4-1_amd64.changes
 ```
 
 - Debian: [ITP/RFS](https://www.debian.org/devel/wnpp/) → загрузка на
@@ -17,8 +17,8 @@ lintian lmon_1.57.1-1_amd64.changes
 - Перед отправкой `Maintainer` уже содержит martiyanov@gmail.com; подпишите
   изменения GPG-ключом.
 
-Нужны внешние аккаунты: Debian contributor/mentors и Launchpad. Автор
-репозитория их не имеет; заявка без них не отправляется.
+Нужны внешние аккаунты: Debian Salsa (`stef2k`, одобрен 25.12.2026),
+Mentors и Launchpad.
 
 Готовый текст ITP: `packaging/ITP-lmon.txt`.
 Инструкция для PPA: `packaging/ubuntu-ppa.md`.
@@ -74,12 +74,21 @@ sudo dnf install lmon
 
 ## ITP
 
-- Debian ITP bug: [#1158732](https://bugs.debian.org/1158732) — **закрыт мейнтейнером 22.12.2026** вместе с RFS #1158734; повторно не отправлять без исправления замечаний и без спонсора. Пакет остаётся на Mentors как история.
-- Исправлено после закрытия: `debian/copyright` теперь содержит BSD-3-Clause для `vendor/golang.org/x/sys`, а не только MIT.
+- Debian ITP bug: [#1158732](https://bugs.debian.org/1158732) и RFS
+  [#1158734](https://bugs.debian.org/1158734) были закрыты мейнтейнером
+  22.12.2026, но **переоткрыты 25.12.2026** после исправления packaging.
+  RFS retitled в `RFS: lmon/1.57.4-1 [ITP] -- minimal terminal system monitor`.
+- Исправления после ревью 25.12.2026: убран `gcc` из Build-Depends,
+  `${shlibs:Depends}` вместо жёсткого `libc6`, добавлен
+  `Static-Built-Using: ${misc:Static-Built-Using}`, Standards-Version 4.7.4,
+  debhelper compat 14, убран deprecated `DH_GOPKG`, добавлен `debian/clean`,
+  manpage обновлён до 1.57.4.
+- Lintian на `1.57.4-1`: без errors/warnings (только pedantic tags).
 - Mentors account: martiyanov@gmail.com; GPG key fingerprint `09F8 F482 1CCE 0BCE 5AB4  47D1 4C8D C406 37B7 3B30`.
-- Signed source package `lmon 1.57.2-1` uploaded to mentors.debian.net on 2026-12-22:
-  https://mentors.debian.net/package/lmon/
+- Signed source package `lmon 1.57.4-1` uploaded to mentors.debian.net on
+  2026-12-25 (Upload #2): https://mentors.debian.net/package/lmon/
 - RFS-запрос: https://bugs.debian.org/1158734 (Bug#1158732 — ITP).
+- Salsa account `stef2k` одобрен 25.12.2026; репозиторий и SSH-ключ пока не настроены.
 - Ubuntu PPA: https://launchpad.net/~symsym/+archive/ubuntu/lmon
   (`lmon 1.57.2-1ubuntu1`, `noble`; source uploaded, build pending).
   PPA остаётся на 1.57.2: новый source 1.57.3 туда не загружали, пока очередь не разберётся.
